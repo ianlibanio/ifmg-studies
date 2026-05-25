@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetAcademy | Preparatório Completo de Redes de Computadores</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS v4 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind v4 Customizations -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                            950: '#1e1b4b',
+                        },
+                        dark: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #020617;
+            color: #f1f5f9;
+            font-family: 'Outfit', sans-serif;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.4);
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 w-full glass border-b border-slate-800/80 px-4 lg:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-gradient-to-tr from-brand-600 to-violet-500 rounded-xl shadow-lg shadow-brand-500/20">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-brand-300 bg-clip-text text-transparent">
+                        NETACADEMY
+                    </h1>
+                    <p class="text-xs text-slate-400 font-medium">Guia Definitivo e Revisão para Prova de Redes</p>
+                </div>
+            </div>
+            
+            <nav class="flex items-center gap-1 bg-slate-950/60 p-1 rounded-xl border border-slate-800">
+                <button onclick="switchTab('teoria')" id="tab-teoria" class="tab-btn px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 bg-brand-600 text-white shadow-md shadow-brand-600/10">
+                    Estudo Teórico
+                </button>
+                <button onclick="switchTab('referencia')" id="tab-referencia" class="tab-btn px-4 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-white transition-all duration-200">
+                    Modelos OSI / TCP-IP
+                </button>
+                <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn px-4 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-white transition-all duration-200">
+                    Laboratório Interativo
+                </button>
+                <button onclick="switchTab('simulador')" id="tab-simulador" class="tab-btn px-4 py-2 text-sm font-medium rounded-lg text-slate-400 hover:text-white transition-all duration-200">
+                    Simulador (56 Questões)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 lg:px-8 py-8">
+        
+        <!-- SECTION 1: ESTUDO TEÓRICO (TEMAS 1 A 8 + REVISÃO) -->
+        <section id="section-teoria" class="tab-content block animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- Sidebar Menu (Desktop) / Horizontal Scroll (Mobile) -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-24 space-y-3 glass p-4 rounded-2xl border border-slate-800">
+                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 px-3">Temas Disponíveis</h3>
+                        <div class="flex flex-row lg:flex-col overflow-x-auto lg:overflow-visible gap-2 pb-2 lg:pb-0 scrollbar-none custom-scrollbar">
+                            <button onclick="showTheme(1)" id="theme-btn-1" class="theme-menu-btn flex-shrink-0 text-left w-full px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 bg-slate-800/80 text-brand-400 border border-brand-500/20">
+                                Tema 1: Fundamentos
+                            </button>
+                            <button onclick="showTheme(2)" id="theme-btn-2" class="theme-menu-btn flex-shrink-0 text-left w-full px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 text-slate-400 hover:bg-slate-900/60 hover:text-slate-200">
+                                Tema 2: Meios & Dispositivos
+                            </button>
+                            <button onclick="showTheme(3)" id="theme-btn-3" class="theme-menu-btn flex-shrink-0 text-left w-full px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 text-slate-400 hover:bg-slate-900/60 hover:text-slate-200">
+                                Tema 3: Modelos Referência
+                            </button>
+                            <button onclick="showTheme(4)" id="theme-btn-4" class="theme-menu-btn flex-shrink-0 text-left w-full px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 text-slate-400 hover:bg-slate-900/60 hover:text-slate-200">
+                                Tema 4: Camada de Aplicação
+                            </button>
+                            <button onclick="showTheme(5)" id="theme-btn-5" class="theme-menu-btn flex-shrink-0 text-left w-full px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 text-slate-400 hover:bg-slate-900/60 hover:text-slate-200">
+                                Tema 5: Plano de Controle (Transporte)
+                            </button>
+                            <button onclick="showTheme(6)" id="theme-btn-6" class="theme-menu-btn flex-shrink-0 text-left w-full px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 text-slate-400 hover:bg-slate-900/60 hover:text-slate-200">
+                                Tema 6: Plano de Dados & Enlace
+                            </button>
+                            <button onclick="showTheme(7)" id="theme-btn-7" class="theme-menu-btn flex-shrink-0 text-left w-full px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 text-slate-400 hover:bg-slate-900/60 hover:text-slate-200">
+                                Tema 7: Camada de Enlace
+                            </button>
+                            <button onclick="showTheme(8)" id="theme-btn-8" class="theme-menu-btn flex-shrink-0 text-left w-full px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 text-slate-400 hover:bg-slate-900/60 hover:text-slate-200">
+                                Tema 8: Camada Física
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Reading Area -->
+                <div class="lg:col-span-3">
+                    
+                    <!-- Theme 1 Panel -->
+                    <div id="theme-panel-1" class="theme-panel space-y-6 block">
+                        <div class="bg-gradient-to-r from-brand-900/50 to-slate-900/50 p-6 rounded-2xl border border-brand-500/20 shadow-xl">
+                            <span class="px-2.5 py-1 text-xs font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/20 rounded-full">Tema 1</span>
+                            <h2 class="text-2xl font-bold mt-3 mb-2 text-white">Introdução às Redes de Computadores</h2>
+                            <p class="text-sm text-slate-300">Conceitos fundamentais, classificações geográficas, arquiteturas cliente-servidor e P2P, topologias lógicas e físicas, além de técnicas de comutação e transmissão.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                                <h3 class="text-lg font-bold text-brand-400 flex items-center gap-2">
+                                    <span>🌐 O que é uma Rede?</span>
+                                </h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    É um conjunto de dispositivos (hosts, periféricos, intermediários) interconectados por meios físicos ou lógicos que compartilham dados, recursos e serviços.
+                                </p>
+                                <ul class="text-sm text-slate-300 space-y-2">
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
+                                        <strong>PAN (Personal):</strong> Bluetooth (~metros).
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
+                                        <strong>LAN (Local):</strong> Salas, prédios, campi (Alta velocidade).
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
+                                        <strong>MAN (Metropolitan):</strong> Cidades.
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
+                                        <strong>WAN (Wide):</strong> Países ou continentes (Internet).
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                                <h3 class="text-lg font-bold text-violet-400">🔄 Arquitetura: Cliente-Servidor vs P2P</h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+                                        <h4 class="text-xs font-bold text-violet-300 uppercase mb-1">Cliente-Servidor</h4>
+                                        <p class="text-xs text-slate-400">Servidor centralizado gerencia recursos; clientes solicitam. Alta segurança e backup centralizado.</p>
+                                    </div>
+                                    <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+                                        <h4 class="text-xs font-bold text-violet-300 uppercase mb-1">P2P (Peer-to-Peer)</h4>
+                                        <p class="text-xs text-slate-400">Sem servidor central. Nós agem de forma igual (cliente e servidor simultâneos). Baixo custo.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Topologies Showcase -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-6">
+                            <h3 class="text-lg font-bold text-brand-400">📐 Topologias Físicas</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                <div class="p-4 bg-slate-900/50 rounded-xl border border-slate-800 hover:border-brand-500/30 transition-all">
+                                    <h4 class="font-bold text-sm text-slate-200 mb-1">Estrela (Star)</h4>
+                                    <p class="text-xs text-slate-400">Todos os hosts ligam-se a um dispositivo central (Switch/Hub). Se um cabo falha, a rede continua. Se o central falha, cai tudo.</p>
+                                </div>
+                                <div class="p-4 bg-slate-900/50 rounded-xl border border-slate-800 hover:border-brand-500/30 transition-all">
+                                    <h4 class="font-bold text-sm text-slate-200 mb-1">Barramento (Bus)</h4>
+                                    <p class="text-xs text-slate-400">Cabo central compartilhado (backbone). Se o cabo falhar, toda a rede falha. Altamente vulnerável.</p>
+                                </div>
+                                <div class="p-4 bg-slate-900/50 rounded-xl border border-slate-800 hover:border-brand-500/30 transition-all">
+                                    <h4 class="font-bold text-sm text-slate-200 mb-1">Anel (Ring)</h4>
+                                    <p class="text-xs text-slate-400">Configuração em circuito fechado. Fluxo unidirecional. Falha de um nó interrompe a comunicação geral.</p>
+                                </div>
+                                <div class="p-4 bg-slate-900/50 rounded-xl border border-slate-800 hover:border-brand-500/30 transition-all">
+                                    <h4 class="font-bold text-sm text-slate-200 mb-1">Malha (Mesh)</h4>
+                                    <p class="text-xs text-slate-400">Redundância total de cabos. Altamente tolerante a falhas, excelente confiabilidade, porém custo elevado.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- switching and transmission -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+                                <h3 class="text-base font-bold text-brand-300">🔀 Comutação</h3>
+                                <p class="text-xs text-slate-400">
+                                    <strong>Circuito:</strong> Alocação estática dedicada (ex: Telefonia tradicional). Desperdício de recursos.
+                                </p>
+                                <p class="text-xs text-slate-400">
+                                    <strong>Pacote:</strong> Divisão em fragmentos autônomos. Uso inteligente de banda larga (ex: Internet).
+                                </p>
+                            </div>
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+                                <h3 class="text-base font-bold text-violet-300">🎛️ Multiplexação</h3>
+                                <p class="text-xs text-slate-400">
+                                    Transmissão múltipla por um único canal físico.
+                                </p>
+                                <ul class="text-xs text-slate-400 space-y-1.5">
+                                    <li><strong>FDM:</strong> Divisão por frequência.</li>
+                                    <li><strong>TDM:</strong> Divisão por tempo/slots.</li>
+                                    <li><strong>WDM:</strong> Divisão de cor/luz (fibras).</li>
+                                    <li><strong>CDM:</strong> Divisão por códigos.</li>
+                                </ul>
+                            </div>
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+                                <h3 class="text-base font-bold text-pink-300">📡 Modos de Transmissão</h3>
+                                <ul class="text-xs text-slate-400 space-y-1.5">
+                                    <li><strong>Simplex:</strong> Unidirecional (TV, rádio).</li>
+                                    <li><strong>Half-Duplex:</strong> Bidirecional alternada (Walkie-Talkie).</li>
+                                    <li><strong>Full-Duplex:</strong> Bidirecional simultânea (Telefone, Ethernet moderna).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme 2 Panel -->
+                    <div id="theme-panel-2" class="theme-panel space-y-6 hidden">
+                        <div class="bg-gradient-to-r from-violet-900/50 to-slate-900/50 p-6 rounded-2xl border border-violet-500/20 shadow-xl">
+                            <span class="px-2.5 py-1 text-xs font-semibold bg-violet-500/10 text-violet-400 border border-violet-500/20 rounded-full">Tema 2</span>
+                            <h2 class="text-2xl font-bold mt-3 mb-2 text-white">Meios de Transmissão e Equipamentos</h2>
+                            <p class="text-sm text-slate-300">Diferenciação de mídias com fio (par trançado, coaxial, fibra) e sem fio. Comparativo definitivo de Hubs, Switches e Roteadores.</p>
+                        </div>
+
+                        <!-- Guided Media -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <h3 class="text-lg font-bold text-violet-400">🔌 Meios Guiados (Físicos)</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 space-y-2">
+                                    <h4 class="font-bold text-sm text-slate-200">Par Trançado (UTP / STP)</h4>
+                                    <p class="text-xs text-slate-400">Combate ruídos e interferência eletromagnética (EMI) por torção de pares de cobre.</p>
+                                    <ul class="text-xs text-slate-400 space-y-1">
+                                        <li><strong>UTP:</strong> Sem blindagem, baixo custo.</li>
+                                        <li><strong>STP:</strong> Com blindagem, mais caro.</li>
+                                        <li><strong>Categorias:</strong> Cat 5e (1 Gbps), Cat 6 (10 Gbps a 55m), Cat 6a (10 Gbps a 100m).</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 space-y-2">
+                                    <h4 class="font-bold text-sm text-slate-200">Fibra Óptica</h4>
+                                    <p class="text-xs text-slate-400">Totalmente imune a EMI. Velocidade extrema, longas distâncias.</p>
+                                    <ul class="text-xs text-slate-400 space-y-1">
+                                        <li><strong>Monomodo (SMF):</strong> Núcleo fino, feixe laser único, altíssima distância (Km).</li>
+                                        <li><strong>Multimodo (MMF):</strong> Núcleo espesso, feixe LED múltiplo, curtas distâncias (~2km).</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80 space-y-2">
+                                    <h4 class="font-bold text-sm text-slate-200">Cabo Coaxial</h4>
+                                    <p class="text-xs text-slate-400">Usado em redes legadas e TV a cabo (DOCSIS). Apresenta ótima blindagem comparado ao UTP básico.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Devices comparison -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <h3 class="text-lg font-bold text-brand-400">🛠️ Equipamentos de Rede: Hub vs Switch vs Roteador</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm text-left text-slate-300">
+                                    <thead class="text-xs uppercase bg-slate-900/80 text-brand-400 border-b border-slate-800">
+                                        <tr>
+                                            <th class="px-6 py-3">Dispositivo</th>
+                                            <th class="px-6 py-3">Camada (OSI)</th>
+                                            <th class="px-6 py-3">Decisão de Encaminhamento</th>
+                                            <th class="px-6 py-3">Domínio de Colisão / Broadcast</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800 bg-slate-950/20">
+                                        <tr>
+                                            <td class="px-6 py-4 font-bold text-white">Hub</td>
+                                            <td class="px-6 py-4">Física (C1)</td>
+                                            <td class="px-6 py-4">Broadcast irracional (repete em todas as portas).</td>
+                                            <td class="px-6 py-4">1 Domínio de colisão / 1 Domínio de broadcast.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 font-bold text-white">Switch</td>
+                                            <td class="px-6 py-4">Enlace (C2)</td>
+                                            <td class="px-6 py-4">Endereço MAC de destino (Tabela de Comutação).</td>
+                                            <td class="px-6 py-4">Múltiplos domínios de colisão / 1 Domínio de broadcast.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-6 py-4 font-bold text-white">Roteador</td>
+                                            <td class="px-6 py-4">Rede (C3)</td>
+                                            <td class="px-6 py-4">Endereço IP de destino (Tabela de Roteamento).</td>
+                                            <td class="px-6 py-4">Isola totalmente os domínios de colisão e broadcast.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme 3 Panel -->
+                    <div id="theme-panel-3" class="theme-panel space-y-6 hidden">
+                        <div class="bg-gradient-to-r from-emerald-900/50 to-slate-900/50 p-6 rounded-2xl border border-emerald-500/20 shadow-xl">
+                            <span class="px-2.5 py-1 text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full">Tema 3</span>
+                            <h2 class="text-2xl font-bold mt-3 mb-2 text-white">Modelos de Referência (OSI vs TCP/IP)</h2>
+                            <p class="text-sm text-slate-300">Diferenças fundamentais entre o modelo de referência ideal (OSI - 7 camadas) e a implementação prática de mercado (TCP/IP - 4 camadas).</p>
+                        </div>
+                        
+                        <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 text-center">
+                            <p class="text-sm text-slate-300 mb-4">Desenvolvemos uma área interativa inteira dedicada a este assunto! Clique no link abaixo para alternar para a aba visual interativa.</p>
+                            <button onclick="switchTab('referencia')" class="px-5 py-2.5 bg-gradient-to-r from-brand-600 to-violet-600 text-white font-bold rounded-xl shadow-lg hover:shadow-brand-500/20 transition-all text-sm">
+                                📑 Abrir Visualizador dos Modelos de Referência
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Theme 4 Panel -->
+                    <div id="theme-panel-4" class="theme-panel space-y-6 hidden">
+                        <div class="bg-gradient-to-r from-indigo-900/50 to-slate-900/50 p-6 rounded-2xl border border-indigo-500/20 shadow-xl">
+                            <span class="px-2.5 py-1 text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-full">Tema 4</span>
+                            <h2 class="text-2xl font-bold mt-3 mb-2 text-white">Camada de Aplicação e Protocolos</h2>
+                            <p class="text-sm text-slate-300">A camada mais alta da pilha de protocolos. Aqui operam os serviços que interagem diretamente com o usuário final e realizam tarefas específicas.</p>
+                        </div>
+
+                        <!-- Protocols Card Deck -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+                                <h3 class="text-base font-bold text-indigo-300 flex items-center justify-between">
+                                    <span>🌐 HTTP / HTTPS</span>
+                                    <span class="text-xs bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-md">Porta 80/443</span>
+                                </h3>
+                                <p class="text-xs text-slate-300">
+                                    Protocolo baseado em requisição-resposta. O HTTPS adiciona uma camada de segurança SSL/TLS, criptografando todas as transações da web.
+                                </p>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+                                <h3 class="text-base font-bold text-emerald-300 flex items-center justify-between">
+                                    <span>🔤 DNS (Domain Name System)</span>
+                                    <span class="text-xs bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-md">Porta 53 (UDP/TCP)</span>
+                                </h3>
+                                <p class="text-xs text-slate-300">
+                                    O "serviço de catálogo telefônico" da Internet. Traduz URLs legíveis (ex: google.com) em IPs. Registros essenciais: A (IPv4), AAAA (IPv6), MX (Mail server), CNAME (Apelido), NS (Servidor de nomes).
+                                </p>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+                                <h3 class="text-base font-bold text-amber-300 flex items-center justify-between">
+                                    <span>⚙️ DHCP (Configuração Dinâmica)</span>
+                                    <span class="text-xs bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-md">Portas 67 / 68</span>
+                                </h3>
+                                <p class="text-xs text-slate-300">
+                                    Automatiza a distribuição de parâmetros de rede (IP, Máscara, Gateway, DNS). Utiliza o processo DORA: <strong>D</strong>iscover (Broadcast), <strong>O</strong>ffer (Unicast), <strong>R</strong>equest (Broadcast), <strong>A</strong>cknowledge (Unicast).
+                                </p>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+                                <h3 class="text-base font-bold text-rose-300 flex items-center justify-between">
+                                    <span>📧 Serviços de E-mail (SMTP/POP3/IMAP)</span>
+                                    <span class="text-xs bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-md">Portas 25, 110, 143</span>
+                                </h3>
+                                <p class="text-xs text-slate-300">
+                                    <strong>SMTP:</strong> Envio (push) de mensagens de e-mail. <br>
+                                    <strong>POP3:</strong> Baixa mensagens no cliente local e exclui do servidor por padrão. <br>
+                                    <strong>IMAP:</strong> Sincronização dinâmica no servidor, ideal para múltiplos dispositivos.
+                                </p>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+                                <h3 class="text-base font-bold text-violet-300 flex items-center justify-between">
+                                    <span>🔒 Acesso e Arquivos (SSH vs Telnet / FTP)</span>
+                                    <span class="text-xs bg-violet-500/10 text-violet-400 px-2 py-0.5 rounded-md">Portas 22, 23, 20/21</span>
+                                </h3>
+                                <p class="text-xs text-slate-300">
+                                    <strong>SSH (22):</strong> Canal seguro criptografado de terminal remoto. Substitui o inseguro **Telnet (23)** que envia tudo em texto plano. <br>
+                                    <strong>FTP (20/21):</strong> Protocolo de arquivos tradicional (Porta 21 Controle, Porta 20 Dados).
+                                </p>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+                                <h3 class="text-base font-bold text-cyan-300 flex items-center justify-between">
+                                    <span>📊 SNMP (Gerenciamento)</span>
+                                    <span class="text-xs bg-cyan-500/10 text-cyan-400 px-2 py-0.5 rounded-md">Portas 161 / 162</span>
+                                </h3>
+                                <p class="text-xs text-slate-300">
+                                    Monitora e configura roteadores, switches e outros elementos de rede. Utiliza **MIB** (Base de informações do dispositivo), enviando requisições (Get/Set) ou recebendo alertas instantâneos (**Traps**).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme 5 Panel -->
+                    <div id="theme-panel-5" class="theme-panel space-y-6 hidden">
+                        <div class="bg-gradient-to-r from-violet-900/50 to-slate-900/50 p-6 rounded-2xl border border-violet-500/20 shadow-xl">
+                            <span class="px-2.5 py-1 text-xs font-semibold bg-violet-500/10 text-violet-400 border border-violet-500/20 rounded-full">Tema 5</span>
+                            <h2 class="text-2xl font-bold mt-3 mb-2 text-white">Camada de Transporte e Plano de Controle</h2>
+                            <p class="text-sm text-slate-300">Comparação clássica entre TCP e UDP, além do aprofundamento das políticas e algoritmos do Plano de Controle (Kurose & Ross).</p>
+                        </div>
+
+                        <!-- TCP vs UDP -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                                <h3 class="text-lg font-bold text-brand-400">🛡️ Protocolo TCP</h3>
+                                <p class="text-sm text-slate-300">
+                                    <strong>Orientado à Conexão:</strong> Exige o aperto de mão inicial (Three-Way Handshake: SYN &rarr; SYN-ACK &rarr; ACK).
+                                </p>
+                                <ul class="text-xs text-slate-400 space-y-2">
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
+                                        <strong>Entrega Confiável:</strong> Confirma recebimento via ACKs. Se houver perda, retransmite (timeout/duplicado).
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
+                                        <strong>Controle de Fluxo:</strong> Evita receptor sobrecarregado (Janela Deslizante).
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
+                                        <strong>Controle de Congestionamento:</strong> Reduz taxa em caso de perda na rede (Janela de Congestionamento).
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                                <h3 class="text-lg font-bold text-amber-400">⚡ Protocolo UDP</h3>
+                                <p class="text-sm text-slate-300">
+                                    <strong>Sem Conexão (Best-Effort):</strong> Apenas dispara datagramas na rede sem garantir entrega ou ordem.
+                                </p>
+                                <ul class="text-xs text-slate-400 space-y-2">
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                        <strong>Sem Overhead:</strong> Cabeçalho mínimo (apenas 8 bytes contra 20 bytes do TCP).
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                                        <strong>Máxima Velocidade:</strong> Perfeito para transmissões em tempo real (VoIP, streaming, jogos online) e consultas curtas (DNS, DHCP).
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Routing Algorithms (Kurose Chapter 5) -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <h3 class="text-lg font-bold text-violet-400">🗺️ Algoritmos e Protocolos de Roteamento</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+                                    <h4 class="font-bold text-sm text-slate-200">Estado de Enlace (Link State - LS)</h4>
+                                    <p class="text-xs text-slate-400">
+                                        Cada nó possui o mapa completo da rede (inundação global/flooding) e computa individualmente a árvore de caminhos mais curtos com o algoritmo de <strong>Dijkstra</strong>.
+                                    </p>
+                                    <p class="text-xs text-brand-400 font-bold">Exemplo prático: OSPF (Intra-AS).</p>
+                                </div>
+                                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800 space-y-2">
+                                    <h4 class="font-bold text-sm text-slate-200">Vetor de Distância (Distance Vector - DV)</h4>
+                                    <p class="text-xs text-slate-400">
+                                        Algoritmo distribuído e iterativo baseado na equação de <strong>Bellman-Ford</strong>. Os nós trocam vetores contendo estimativas de distância somente com vizinhos diretos.
+                                    </p>
+                                    <p class="text-xs text-brand-400 font-bold">Problema: Convergência lenta (Count-to-Infinity).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BGP / OSPF Specifics -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <h3 class="text-lg font-bold text-emerald-400">🌍 Roteamento na Escala da Internet: OSPF vs BGP</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-800 space-y-2">
+                                    <h4 class="font-bold text-sm text-emerald-300">OSPF (Intra-AS)</h4>
+                                    <p class="text-xs text-slate-400 leading-relaxed">
+                                        Opera dentro de um único Sistema Autônomo. Para manter a escalabilidade, suporta a divisão em **Áreas**, com o tráfego passando obrigatoriamente pela **Área 0 (Backbone)**. Reduz processamento local.
+                                    </p>
+                                </div>
+                                <div class="p-4 bg-slate-950/60 rounded-xl border border-slate-800 space-y-2">
+                                    <h4 class="font-bold text-sm text-emerald-300">BGP (Inter-AS)</h4>
+                                    <p class="text-xs text-slate-400 leading-relaxed">
+                                        O "adesivo" que une a internet inteira. Opera sobre políticas administrativas. Seus principais atributos de rota são o **AS-PATH** (lista de ASs percorridos para detecção de loops) e **NEXT-HOP** (gateway de borda).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme 6 Panel -->
+                    <div id="theme-panel-6" class="theme-panel space-y-6 hidden">
+                        <div class="bg-gradient-to-r from-emerald-900/50 to-slate-900/50 p-6 rounded-2xl border border-emerald-500/20 shadow-xl">
+                            <span class="px-2.5 py-1 text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full">Tema 6</span>
+                            <h2 class="text-2xl font-bold mt-3 mb-2 text-white">Plano de Dados (Rede) & Enlace</h2>
+                            <p class="text-sm text-slate-300">Análise de endereçamento IP (IPv4 vs IPv6), sub-redes/CIDR, ferramentas de rede (ICMP, ARP) e comutadores Ethernet.</p>
+                        </div>
+
+                        <!-- IPv4 vs IPv6 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+                                <h3 class="text-base font-bold text-brand-400">📝 Endereçamento IP</h3>
+                                <div class="space-y-3 text-xs text-slate-300">
+                                    <p>
+                                        <strong>IPv4 (32 bits):</strong> Representado em decimal separado por pontos (ex: 192.168.1.1). Espaço finito em esgotamento.
+                                    </p>
+                                    <p>
+                                        <strong>IPv6 (128 bits):</strong> Representado em hexadecimal (8 blocos). Soluciona o esgotamento, simplifica cabeçalhos e introduz IPSec nativo.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-3">
+                                <h3 class="text-base font-bold text-violet-400">🛠️ Ferramentas Fundamentais</h3>
+                                <div class="space-y-3 text-xs text-slate-300">
+                                    <p>
+                                        <strong>ARP (Address Resolution):</strong> Traduz endereço IP de destino em endereço MAC físico para encaminhamento na rede local.
+                                    </p>
+                                    <p>
+                                        <strong>ICMP (Control Message):</strong> Reporta falhas de entrega e erros de IP. Usado nativamente pelo **ping** (eco) e **traceroute** (TTL expirado).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subnets and NAT -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <h3 class="text-lg font-bold text-emerald-400">🧩 Divisão de Redes: CIDR & NAT</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-2">
+                                    <h4 class="font-bold text-sm text-slate-200">Sub-redes e Notação CIDR</h4>
+                                    <p class="text-xs text-slate-400 leading-relaxed">
+                                        Divide uma rede física em sub-redes menores. A máscara de sub-rede define a barreira lógica entre o identificador da **Rede** e os identificadores dos **Hosts** (ex: /24 indica 24 bits de rede e 8 bits de host).
+                                    </p>
+                                </div>
+                                <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-2">
+                                    <h4 class="font-bold text-sm text-slate-200">NAT (Network Address Translation)</h4>
+                                    <p class="text-xs text-slate-400 leading-relaxed">
+                                        Economiza IPs públicos traduzindo uma faixa inteira de IPs privados (RFC 1918: ex 192.168.x.x) para um único ou pequeno conjunto de IPs públicos na internet.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Switch learning mechanism -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <h3 class="text-lg font-bold text-brand-400">🤖 Auto-aprendizagem dos Switches</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                O Switch constrói sua **tabela MAC** de forma dinâmica: lê o **MAC de Origem** de qualquer quadro recebido e o associa à respectiva porta física. Se não conhecer a porta do MAC de destino, realiza **inundação (flooding)**, enviando o quadro para todas as portas exceto a de origem.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Theme 7 Panel -->
+                    <div id="theme-panel-7" class="theme-panel space-y-6 hidden">
+                        <div class="bg-gradient-to-r from-teal-900/50 to-slate-900/50 p-6 rounded-2xl border border-teal-500/20 shadow-xl">
+                            <span class="px-2.5 py-1 text-xs font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20 rounded-full">Tema 7</span>
+                            <h2 class="text-2xl font-bold mt-3 mb-2 text-white">Camada de Enlace de Dados</h2>
+                            <p class="text-sm text-slate-300">Enquadramento, detecção de erros via CRC, subcamadas LLC/MAC e encapsulamento Ethernet.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                                <h3 class="text-lg font-bold text-teal-300">🖇️ Subcamadas da Camada de Enlace</h3>
+                                <ul class="text-xs text-slate-300 space-y-3">
+                                    <li>
+                                        <strong>LLC (Logical Link Control):</strong> Funciona como interface com a camada superior (Rede), provendo controle de fluxo lógico e detecção primária de erros.
+                                    </li>
+                                    <li>
+                                        <strong>MAC (Media Access Control):</strong> Gerencia as regras físicas de compartilhamento do meio de transmissão de dados e define o endereçamento físico (MAC Address).
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                                <h3 class="text-lg font-bold text-brand-400">🛡️ Detecção e Correção de Erros</h3>
+                                <p class="text-xs text-slate-300">
+                                    Utiliza esquemas de redundância para verificar a integridade da transmissão:
+                                </p>
+                                <ul class="text-xs text-slate-400 space-y-2">
+                                    <li><strong>Bit de Paridade:</strong> Extremamente simples. Detecta erro em apenas 1 bit.</li>
+                                    <li><strong>Checksum:</strong> Tratamento binário em formato de soma de inteiros.</li>
+                                    <li><strong>CRC (Cyclic Redundancy Check):</strong> Divisão polinomial de bits. Excelente robustez, muito utilizado nas tramas Ethernet.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Ethernet Frame Structure -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <h3 class="text-lg font-bold text-violet-400">📦 Estrutura de um Quadro Ethernet (IEEE 802.3)</h3>
+                            <div class="grid grid-cols-6 gap-2 text-center text-xs font-semibold">
+                                <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                                    <span class="block text-slate-400 text-[10px]">Preâmbulo</span>
+                                    <span>8 Bytes</span>
+                                </div>
+                                <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                                    <span class="block text-slate-400 text-[10px]">Dest MAC</span>
+                                    <span>6 Bytes</span>
+                                </div>
+                                <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                                    <span class="block text-slate-400 text-[10px]">Orig MAC</span>
+                                    <span>6 Bytes</span>
+                                </div>
+                                <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                                    <span class="block text-slate-400 text-[10px]">Tipo</span>
+                                    <span>2 Bytes</span>
+                                </div>
+                                <div class="bg-brand-650/40 p-2.5 rounded-lg border border-brand-500/25 col-span-2">
+                                    <span class="block text-brand-300 text-[10px]">Dados (Payload)</span>
+                                    <span>46 - 1500 B</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme 8 Panel -->
+                    <div id="theme-panel-8" class="theme-panel space-y-6 hidden">
+                        <div class="bg-gradient-to-r from-pink-900/50 to-slate-900/50 p-6 rounded-2xl border border-pink-500/20 shadow-xl">
+                            <span class="px-2.5 py-1 text-xs font-semibold bg-pink-500/10 text-pink-400 border border-pink-500/20 rounded-full">Tema 8</span>
+                            <h2 class="text-2xl font-bold mt-3 mb-2 text-white">Camada Física</h2>
+                            <p class="text-sm text-slate-300">Codificação de bits brutos em sinais elétricos/ópticos, padrões Ethernet cabeados e evolução das frequências Wi-Fi.</p>
+                        </div>
+
+                        <!-- Coding and signaling -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                                <h3 class="text-lg font-bold text-pink-300">📡 Codificação e Sinalização</h3>
+                                <p class="text-xs text-slate-300">
+                                    Transforma fluxos binários abstratos em pulsações interpretáveis nos meios:
+                                </p>
+                                <ul class="text-xs text-slate-400 space-y-3">
+                                    <li>
+                                        <strong>NRZ (Non-Return to Zero):</strong> Níveis de voltagem constantes mantêm o valor do bit. Dificuldade de sincronização a longo prazo.
+                                    </li>
+                                    <li>
+                                        <strong>Manchester:</strong> Garante sincronismo perfeito gerando uma transição obrigatória no meio de cada intervalo de bit.
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                                <h3 class="text-lg font-bold text-brand-400">🔌 Padrões e Velocidades Ethernet (IEEE 802.3)</h3>
+                                <div class="grid grid-cols-2 gap-3 text-xs text-slate-300">
+                                    <div class="bg-slate-950/40 p-3 rounded-lg border border-slate-900">
+                                        <strong>10Base-T:</strong> 10 Mbps UTP.
+                                    </div>
+                                    <div class="bg-slate-950/40 p-3 rounded-lg border border-slate-900">
+                                        <strong>100Base-TX:</strong> 100 Mbps (Fast).
+                                    </div>
+                                    <div class="bg-slate-950/40 p-3 rounded-lg border border-slate-900">
+                                        <strong>1000Base-T:</strong> 1 Gbps (Gigabit).
+                                    </div>
+                                    <div class="bg-slate-950/40 p-3 rounded-lg border border-slate-900">
+                                        <strong>10GBase-T:</strong> 10 Gbps (Cat 6A/7).
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Wi-Fi standards table -->
+                        <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                            <h3 class="text-lg font-bold text-violet-300">📶 Evolução dos Padrões Sem Fio (IEEE 802.11)</h3>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs text-left text-slate-300">
+                                    <thead class="bg-slate-900 text-slate-400 font-semibold border-b border-slate-800 uppercase">
+                                        <tr>
+                                            <th class="px-4 py-2.5">Padrão</th>
+                                            <th class="px-4 py-2.5">Geração Comercial</th>
+                                            <th class="px-4 py-2.5">Velocidade Máxima teórica</th>
+                                            <th class="px-4 py-2.5">Frequência de Operação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/60">
+                                        <tr>
+                                            <td class="px-4 py-3 font-bold">802.11b</td>
+                                            <td class="px-4 py-3 text-slate-400">Wi-Fi 1</td>
+                                            <td class="px-4 py-3">11 Mbps</td>
+                                            <td class="px-4 py-3">2.4 GHz</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-bold">802.11g</td>
+                                            <td class="px-4 py-3 text-slate-400">Wi-Fi 3</td>
+                                            <td class="px-4 py-3">54 Mbps</td>
+                                            <td class="px-4 py-3">2.4 GHz</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-bold">802.11n</td>
+                                            <td class="px-4 py-3 text-slate-400">Wi-Fi 4</td>
+                                            <td class="px-4 py-3">600 Mbps</td>
+                                            <td class="px-4 py-3">2.4 GHz / 5 GHz</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-bold">802.11ac</td>
+                                            <td class="px-4 py-3 text-slate-400">Wi-Fi 5</td>
+                                            <td class="px-4 py-3">6.9 Gbps</td>
+                                            <td class="px-4 py-3">5 GHz</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-bold">802.11ax</td>
+                                            <td class="px-4 py-3 text-slate-400">Wi-Fi 6</td>
+                                            <td class="px-4 py-3">9.6 Gbps</td>
+                                            <td class="px-4 py-3">2.4 GHz / 5 GHz / 6 GHz</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE REFERÊNCIA MODEL (OSI vs TCP/IP) -->
+        <section id="section-referencia" class="tab-content hidden animate-fadeIn space-y-8">
+            <div class="bg-gradient-to-r from-brand-900/40 to-violet-950/40 p-6 rounded-2xl border border-brand-500/20 text-center max-w-3xl mx-auto">
+                <h2 class="text-2xl font-bold text-white mb-2">Modelos de Referência OSI vs TCP/IP</h2>
+                <p class="text-sm text-slate-300">Selecione uma das camadas para inspecionar em detalhes suas funções corporativas, protocolos e unidades de dados associadas.</p>
+            </div>
+
+            <!-- Interative OSI Table grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- The Stack visual representation -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-400 px-2 uppercase">
+                        <span>Modelo OSI (7 Camadas)</span>
+                        <span>Modelo TCP/IP (4 Camadas)</span>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <!-- Application Layer -->
+                        <div onclick="selectLayer('aplicacao')" id="layer-row-aplicacao" class="layer-item cursor-pointer flex items-stretch h-14 rounded-xl border border-brand-500/20 bg-slate-900/40 hover:bg-slate-900/80 transition-all p-1">
+                            <div class="w-1/2 flex items-center px-4 bg-brand-950/40 rounded-lg text-brand-300 font-bold text-sm">7. Aplicação</div>
+                            <div class="w-1/2 flex items-center justify-end px-4 text-brand-400 font-bold text-sm">Aplicação (C4)</div>
+                        </div>
+
+                        <!-- Presentation Layer -->
+                        <div onclick="selectLayer('apresentacao')" id="layer-row-apresentacao" class="layer-item cursor-pointer flex items-stretch h-14 rounded-xl border border-brand-500/10 bg-slate-900/30 hover:bg-slate-900/60 transition-all p-1">
+                            <div class="w-1/2 flex items-center px-4 bg-violet-950/30 rounded-lg text-violet-300 font-semibold text-sm">6. Apresentação</div>
+                            <div class="w-1/2 flex items-center justify-end px-4 text-slate-500 text-xs">Incluída na Aplicação</div>
+                        </div>
+
+                        <!-- Session Layer -->
+                        <div onclick="selectLayer('sessao')" id="layer-row-sessao" class="layer-item cursor-pointer flex items-stretch h-14 rounded-xl border border-brand-500/10 bg-slate-900/30 hover:bg-slate-900/60 transition-all p-1">
+                            <div class="w-1/2 flex items-center px-4 bg-violet-950/30 rounded-lg text-violet-300 font-semibold text-sm">5. Sessão</div>
+                            <div class="w-1/2 flex items-center justify-end px-4 text-slate-500 text-xs">Incluída na Aplicação</div>
+                        </div>
+
+                        <!-- Transport Layer -->
+                        <div onclick="selectLayer('transporte')" id="layer-row-transporte" class="layer-item cursor-pointer flex items-stretch h-14 rounded-xl border border-indigo-500/20 bg-slate-900/40 hover:bg-slate-900/80 transition-all p-1">
+                            <div class="w-1/2 flex items-center px-4 bg-indigo-950/40 rounded-lg text-indigo-300 font-bold text-sm">4. Transporte</div>
+                            <div class="w-1/2 flex items-center justify-end px-4 text-indigo-400 font-bold text-sm">Transporte (C3)</div>
+                        </div>
+
+                        <!-- Network Layer -->
+                        <div onclick="selectLayer('rede')" id="layer-row-rede" class="layer-item cursor-pointer flex items-stretch h-14 rounded-xl border border-emerald-500/20 bg-slate-900/40 hover:bg-slate-900/80 transition-all p-1">
+                            <div class="w-1/2 flex items-center px-4 bg-emerald-950/40 rounded-lg text-emerald-300 font-bold text-sm">3. Rede</div>
+                            <div class="w-1/2 flex items-center justify-end px-4 text-emerald-400 font-bold text-sm">Internet (C2)</div>
+                        </div>
+
+                        <!-- Data Link Layer -->
+                        <div onclick="selectLayer('enlace')" id="layer-row-enlace" class="layer-item cursor-pointer flex items-stretch h-14 rounded-xl border border-amber-500/20 bg-slate-900/40 hover:bg-slate-900/80 transition-all p-1">
+                            <div class="w-1/2 flex items-center px-4 bg-amber-950/40 rounded-lg text-amber-300 font-bold text-sm">2. Enlace</div>
+                            <div class="w-1/2 flex items-center justify-end px-4 text-amber-400 font-bold text-sm" rowspan="2">Acesso à Rede (C1)</div>
+                        </div>
+
+                        <!-- Physical Layer -->
+                        <div onclick="selectLayer('fisica')" id="layer-row-fisica" class="layer-item cursor-pointer flex items-stretch h-14 rounded-xl border border-amber-500/10 bg-slate-900/30 hover:bg-slate-900/60 transition-all p-1">
+                            <div class="w-1/2 flex items-center px-4 bg-amber-950/20 rounded-lg text-amber-400 font-semibold text-sm">1. Física</div>
+                            <div class="w-1/2 flex items-center justify-end px-4 text-slate-500 text-xs">Incluída no Acesso à Rede</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Encapsulation simulation button -->
+                    <div class="pt-4 text-center">
+                        <button onclick="runEncapsulationDemo()" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 rounded-xl transition-all text-xs font-bold tracking-wide">
+                            🚀 Simular Encapsulamento de Pacote
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Info detail Card -->
+                <div class="lg:col-span-5">
+                    <div id="layer-detail-card" class="glass p-6 rounded-2xl border border-brand-500/30 bg-slate-900/60 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h3 id="detail-layer-name" class="text-xl font-bold text-brand-300">Selecione uma Camada</h3>
+                            <span id="detail-layer-pdu" class="px-2.5 py-1 text-[11px] font-bold uppercase rounded-md bg-brand-500/10 text-brand-400 border border-brand-500/20">PDU: Dados</span>
+                        </div>
+                        
+                        <div class="space-y-4 text-sm text-slate-300">
+                            <div>
+                                <h4 class="text-xs uppercase text-slate-500 font-bold mb-1">Principais Funções:</h4>
+                                <p id="detail-layer-functions" class="leading-relaxed">
+                                    Selecione qualquer uma das camadas à esquerda para visualizar sua descrição acadêmica, suas responsabilidades e como atua na rede de computadores.
+                                </p>
+                            </div>
+
+                            <div>
+                                <h4 class="text-xs uppercase text-slate-500 font-bold mb-1">Protocolos Associados:</h4>
+                                <div id="detail-layer-protocols" class="flex flex-wrap gap-1.5 pt-1">
+                                    <span class="px-2 py-0.5 bg-slate-800 text-slate-400 rounded text-xs">-</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="text-xs uppercase text-slate-500 font-bold mb-1">Dispositivos Correspondentes:</h4>
+                                <p id="detail-layer-devices" class="text-xs text-slate-400 font-medium">Nenhum selecionado.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic encapsulation flow viewer -->
+                    <div id="encap-flow-box" class="hidden mt-4 glass p-4 rounded-2xl border border-slate-800 space-y-3">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wide">Fluxo de Encapsulamento</h4>
+                        <div class="space-y-1.5 font-mono text-[11px]">
+                            <div id="encap-app" class="p-1 rounded bg-slate-950/60 border border-slate-850">Dados: [Olá Mundo]</div>
+                            <div id="encap-trans" class="p-1 rounded bg-slate-950/60 border border-slate-850 opacity-30">Segmento: [TCP Header] + Dados</div>
+                            <div id="encap-net" class="p-1 rounded bg-slate-950/60 border border-slate-850 opacity-30">Pacote: [IP Header] + Segmento</div>
+                            <div id="encap-link" class="p-1 rounded bg-slate-950/60 border border-slate-850 opacity-30">Quadro: [Eth Header] + Pacote + [CRC]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LAB INTERATIVO (SUBNET & DHCP DORA) -->
+        <section id="section-lab" class="tab-content hidden animate-fadeIn space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Subnet Calculator -->
+                <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-brand-350">🧩 Calculadora de Sub-redes IPv4</h2>
+                        <p class="text-xs text-slate-400">Entre com um endereço IP e o tamanho da máscara CIDR para obter os dados de segmentação lógicos.</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-450 uppercase mb-1">Endereço IP</label>
+                            <input type="text" id="calc-ip" value="192.168.1.100" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-500 text-white font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-450 uppercase mb-1">Máscara (CIDR)</label>
+                            <select id="calc-mask" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-500 text-white font-mono">
+                                <option value="8">/8</option>
+                                <option value="16">/16</option>
+                                <option value="24" selected>/24</option>
+                                <option value="25">/25</option>
+                                <option value="26">/26</option>
+                                <option value="27">/27</option>
+                                <option value="28">/28</option>
+                                <option value="29">/29</option>
+                                <option value="30">/30</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button onclick="calculateSubnet()" class="w-full py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-brand-650/10">
+                        Calcular Rede
+                    </button>
+
+                    <div class="pt-4 border-t border-slate-800/80 space-y-2 text-xs font-mono">
+                        <div class="flex justify-between p-2 bg-slate-950/40 rounded">
+                            <span class="text-slate-400">Rede:</span>
+                            <span id="subnet-network" class="text-white font-bold">-</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-slate-950/40 rounded">
+                            <span class="text-slate-400">Máscara Decimal:</span>
+                            <span id="subnet-decimal-mask" class="text-white">-</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-slate-950/40 rounded">
+                            <span class="text-slate-400">Faixa de Hosts:</span>
+                            <span id="subnet-range" class="text-white">-</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-slate-950/40 rounded">
+                            <span class="text-slate-400">Broadcast:</span>
+                            <span id="subnet-broadcast" class="text-white font-bold text-violet-300">-</span>
+                        </div>
+                        <div class="flex justify-between p-2 bg-slate-950/40 rounded">
+                            <span class="text-slate-400">Hosts Válidos:</span>
+                            <span id="subnet-capacity" class="text-emerald-400 font-bold">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DHCP DORA Visualizer -->
+                <div class="glass p-6 rounded-2xl border border-slate-800 space-y-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-violet-350">📡 Simulador DHCP (DORA)</h2>
+                        <p class="text-xs text-slate-400">Assista à troca de pacotes entre o Cliente (sem IP) e o Servidor DHCP local para receber a configuração.</p>
+                    </div>
+
+                    <!-- Diagram Container -->
+                    <div class="relative bg-slate-950/80 p-4 rounded-2xl border border-slate-900 flex justify-between items-center h-48 overflow-hidden">
+                        <div class="text-center z-10">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mx-auto text-sm">💻</div>
+                            <span class="text-[10px] text-slate-400 font-bold block mt-1">Host Cliente</span>
+                        </div>
+                        
+                        <!-- Animated Packet -->
+                        <div id="dhcp-packet" class="absolute left-12 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-gradient-to-tr from-brand-500 to-violet-500 border border-white/10 flex items-center justify-center text-xs opacity-0 transition-all duration-1000 z-20">
+                            ✉️
+                        </div>
+
+                        <div class="text-center z-10">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mx-auto text-sm">🗄️</div>
+                            <span class="text-[10px] text-slate-400 font-bold block mt-1">Servidor DHCP</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="startDhcpSimulation()" class="w-full py-2 bg-violet-600 hover:bg-violet-500 text-white rounded-xl text-xs font-bold transition-all">
+                            ▶️ Iniciar Handshake DHCP
+                        </button>
+                    </div>
+
+                    <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-900 text-xs font-mono space-y-1 max-h-24 overflow-y-auto" id="dhcp-console">
+                        <div class="text-slate-500">> Clique para iniciar a simulação...</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: SIMULADOR DE PROVAS (56 QUESTÕES) -->
+        <section id="section-simulador" class="tab-content hidden animate-fadeIn space-y-6">
+            
+            <!-- Welcome Configuration screen -->
+            <div id="quiz-config-screen" class="max-w-2xl mx-auto glass p-8 rounded-3xl border border-brand-500/25 space-y-6 text-center">
+                <div class="w-16 h-16 bg-gradient-to-tr from-brand-600 to-violet-500 rounded-2xl flex items-center justify-center text-2xl mx-auto shadow-lg shadow-brand-500/25">
+                    📝
+                </div>
+                <div>
+                    <h2 class="text-2xl font-black text-white">Simulador Geral de Redes</h2>
+                    <p class="text-sm text-slate-350 mt-1">Treine com a base completa de 56 questões oficiais extraídas diretamente dos questionários do professor!</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                    <button onclick="startQuiz(10)" class="p-4 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-brand-500/40 rounded-2xl transition-all">
+                        <div class="text-lg font-bold text-white">Rápido</div>
+                        <div class="text-[11px] text-slate-500">10 Questões Aleatórias</div>
+                    </button>
+                    <button onclick="startQuiz(25)" class="p-4 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-brand-500/40 rounded-2xl transition-all">
+                        <div class="text-lg font-bold text-brand-400">Intermediário</div>
+                        <div class="text-[11px] text-slate-500">25 Questões Aleatórias</div>
+                    </button>
+                    <button onclick="startQuiz(56)" class="p-4 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-brand-500/40 rounded-2xl transition-all">
+                        <div class="text-lg font-bold text-violet-400">Completo</div>
+                        <div class="text-[11px] text-slate-500">Todas as 56 Questões</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Play screen -->
+            <div id="quiz-play-screen" class="hidden max-w-3xl mx-auto space-y-6">
+                <!-- Header Stats bar -->
+                <div class="glass px-6 py-3 rounded-2xl border border-slate-800 flex justify-between items-center text-sm font-semibold">
+                    <span class="text-slate-400">Questão <strong id="current-question-num" class="text-white">1</strong> de <strong id="total-questions-num" class="text-white">10</strong></span>
+                    <div class="flex items-center gap-4">
+                        <span class="text-slate-400">Acertos: <strong id="current-score-num" class="text-emerald-400">0</strong></span>
+                        <div class="w-24 bg-slate-950 h-2 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="bg-brand-500 h-full w-0 transition-all duration-300"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The Question Card -->
+                <div class="glass p-8 rounded-3xl border border-slate-800 space-y-6">
+                    <span id="question-theme-badge" class="px-2.5 py-1 text-xs font-bold rounded-md bg-brand-500/10 text-brand-400 border border-brand-500/20">Camada de Rede</span>
+                    <h3 id="question-text" class="text-lg md:text-xl font-bold leading-relaxed text-white"></h3>
+
+                    <div id="question-options" class="space-y-3">
+                        <!-- Options injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- Actions buttons -->
+                <div class="flex justify-end">
+                    <button onclick="nextQuestion()" id="next-btn" class="hidden px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl text-sm transition-all">
+                        Próxima Questão ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Results screen -->
+            <div id="quiz-result-screen" class="hidden max-w-2xl mx-auto glass p-8 rounded-3xl border border-brand-500/25 space-y-6 text-center">
+                <div class="w-16 h-16 bg-gradient-to-tr from-emerald-600 to-teal-500 rounded-2xl flex items-center justify-center text-2xl mx-auto shadow-lg shadow-emerald-500/25">
+                    🏆
+                </div>
+                <div>
+                    <h2 class="text-2xl font-black text-white">Desempenho Final</h2>
+                    <p class="text-sm text-slate-350 mt-1">Parabéns por completar o teste! Confira seu resultado.</p>
+                </div>
+
+                <div class="bg-slate-950/60 p-6 rounded-2xl border border-slate-900 inline-block px-12">
+                    <div id="result-score-text" class="text-4xl font-extrabold text-brand-400">8 / 10</div>
+                    <div id="result-percent-text" class="text-xs text-slate-500 mt-1 font-semibold uppercase tracking-wider">Aproveitamento: 80%</div>
+                </div>
+
+                <p id="result-motivational-msg" class="text-sm text-slate-300 leading-relaxed"></p>
+
+                <div class="pt-4 flex gap-3 justify-center">
+                    <button onclick="resetQuiz()" class="px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl text-sm transition-all">
+                        Tentar Novamente
+                    </button>
+                    <button onclick="switchTab('teoria')" class="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 rounded-xl text-sm transition-all">
+                        Estudar Teoria
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-6 mt-12 bg-slate-950/80 border-t border-slate-900 text-center text-xs text-slate-500 font-medium">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <span>© 2026 NetAcademy. Preparação completa para provas de Redes de Computadores.</span>
+            <span>Estude com foco. Feito em HTML e TailwindCSS.</span>
+        </div>
+    </footer>
+
+    <!-- Comprehensive Base de Dados do Quiz (Todas as 56 Questões Oficiais) -->
+    <script>
+        const questoesBase = [
+            {
+                q: "Qual é a velocidade de transmissão de uma interface Fast Ethernet?",
+                options: [
+                    "10 Mbit/s",
+                    "1 Gbit/s",
+                    "10 Gbit/s",
+                    "100 Mbit/s",
+                    "100 Gbit/s"
+                ],
+                correct: 3,
+                theme: "Meios de Transmissão"
+            },
+            {
+                q: "Qual é a principal função do ICMP no conjunto de protocolos?",
+                options: [
+                    "Transportar dados de aplicativos de voz.",
+                    "Transportar dados de vídeo em tempo real.",
+                    "Relatar erros de entrega de IP.",
+                    "Controlar o fluxo de dados em uma rede."
+                ],
+                correct: 2,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "O que o protocolo de rede DHCP realiza?",
+                options: [
+                    "Ele atribui dinamicamente endereços IP e outras configurações de rede para computadores.",
+                    "Ele transfere arquivos de dados com segurança.",
+                    "Ele envia mensagens de e-mail com segurança.",
+                    "Ele traduz nomes de domínio legíveis por humanos."
+                ],
+                correct: 0,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual é a função do DHCP no gerenciamento de redes de computadores?",
+                options: [
+                    "Monitorar e registrar o tráfego de dados na rede.",
+                    "Traduzir nomes de domínio em IPs.",
+                    "Controlar o acesso físico aos dispositivos.",
+                    "Atribuir IPs de forma dinâmica a dispositivos."
+                ],
+                correct: 3,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual protocolo é usado para transferir arquivos de um computador para outro de forma segura?",
+                options: [
+                    "HTTPS",
+                    "SSH",
+                    "SMTP",
+                    "FTP"
+                ],
+                correct: 1,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual é o principal protocolo usado para envio e recebimento de mensagens de e-mail?",
+                options: [
+                    "SMTP",
+                    "HTTP",
+                    "FTP",
+                    "DHCP",
+                    "SNMP"
+                ],
+                correct: 0,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual é a função do DNS (Domain Name System) em redes de computadores?",
+                options: [
+                    "Traduzir nomes de domínio legíveis por humanos em endereços IP.",
+                    "Roteador de pacotes entre diferentes redes.",
+                    "Estabelecer conexões seguras de VPN.",
+                    "Criptografia de dados."
+                ],
+                correct: 0,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual camada do modelo TCP/IP é responsável por garantir a entrega confiável e ordenada de pacotes de dados?",
+                options: [
+                    "Aplicação",
+                    "Transporte",
+                    "Internet",
+                    "Rede"
+                ],
+                correct: 1,
+                theme: "Modelos de Referência"
+            },
+            {
+                q: "Qual é a diferença entre um endereço IP IPv4 e um endereço IPv6?",
+                options: [
+                    "O IPv4 usa 32 bits para endereçamento, enquanto o IPv6 usa 128 bits.",
+                    "O IPv4 usa 64 bits para endereçamento, enquanto o IPv6 usa 128 bits.",
+                    "O IPv4 usa 32 bits para endereçamento, enquanto o IPv6 usa 64 bits.",
+                    "O IPv4 usa 128 bits para endereçamento, enquanto o IPv6 usa 256 bits."
+                ],
+                correct: 0,
+                theme: "Endereçamento IP"
+            },
+            {
+                q: "O que o SNMP (Simple Network Management Protocol) é?",
+                options: [
+                    "Um protocolo para gerenciar e monitorar dispositivos de rede em redes IP.",
+                    "Um protocolo de roteamento.",
+                    "Um protocolo de envio de e-mail.",
+                    "Um sistema de arquivos de rede.",
+                    "Um protocolo de segurança de rede."
+                ],
+                correct: 0,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual é a principal diferença de DHCP e NAT?",
+                options: [
+                    "DHCP atribui endereços IP dinamicamente; NAT traduz IPs.",
+                    "DHCP traduz endereços IP; NAT atribui IPs.",
+                    "Ambos realizam o roteamento de pacotes.",
+                    "DHCP é para segurança; NAT é para velocidade."
+                ],
+                correct: 0,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual é a principal diferença entre um switch e um hub?",
+                options: [
+                    "O switch envia dados apenas para a porta do dispositivo destinatário; o hub envia para todas as portas.",
+                    "O hub é mais rápido que o switch.",
+                    "O hub envia dados de forma segura; o switch não.",
+                    "Não há diferença entre switch e hub."
+                ],
+                correct: 0,
+                theme: "Equipamentos de Rede"
+            },
+            {
+                q: "Qual é a diferença entre um switch e um roteador em redes de computadores?",
+                options: [
+                    "O switch conecta dispositivos em uma única rede local; o roteador conecta diferentes redes.",
+                    "O switch conecta diferentes redes locais; o roteador conecta dispositivos em uma única rede local.",
+                    "O switch realiza o roteamento de pacotes; o roteador apenas envia pacotes.",
+                    "O roteador é mais rápido que o switch."
+                ],
+                correct: 0,
+                theme: "Equipamentos de Rede"
+            },
+            {
+                q: "O que é o DNS (Domain Name System) em redes de computadores?",
+                options: [
+                    "Um cabo de rede.",
+                    "Um tipo de computador.",
+                    "Um protocolo de segurança.",
+                    "Um sistema de nomes que traduz nomes de domínios legíveis em endereços IP."
+                ],
+                correct: 3,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "O que o protocolo de rede HTTP realiza?",
+                options: [
+                    "Ele atribui dinamicamente endereços IP.",
+                    "Ele transfere arquivos de dados de hipertexto, como páginas da web.",
+                    "Ele envia mensagens de e-mail.",
+                    "Ele traduz nomes de domínio.",
+                    "Ele gerencia e monitora dispositivos de rede."
+                ],
+                correct: 1,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual é a principal diferença de Switch e Roteador em redes?",
+                options: [
+                    "Switch conecta dispositivos na mesma rede local; Roteador conecta diferentes redes.",
+                    "Switch conecta diferentes redes; Roteador conecta dispositivos na mesma rede local.",
+                    "Não há diferença, ambos realizam a mesma função de roteamento.",
+                    "Switch é sem fio; Roteador é com fio."
+                ],
+                correct: 0,
+                theme: "Equipamentos de Rede"
+            },
+            {
+                q: "Qual é a função do protocolo DHCP em redes?",
+                options: [
+                    "Traduzir nomes de domínio.",
+                    "Enviar e-mails.",
+                    "Atribuir endereços IP dinamicamente.",
+                    "Transferir arquivos."
+                ],
+                correct: 2,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual é a principal diferença de redes de computadores baseadas em Cliente-Servidor e P2P?",
+                options: [
+                    "Redes Cliente-Servidor são mais baratas de implementar do que redes P2P.",
+                    "Redes Cliente-Servidor possuem um servidor central para gerenciar recursos; redes P2P não possuem um servidor central e todos os computadores agem de forma igual.",
+                    "Redes Cliente-Servidor usam cabos coaxiais; redes P2P usam cabos de par trançado.",
+                    "Redes Cliente-Servidor são apenas locais; redes P2P são apenas globais."
+                ],
+                correct: 1,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "O que o protocolo de rede ARP realiza?",
+                options: [
+                    "Ele atribui dinamicamente endereços IP.",
+                    "Ele transfere arquivos de dados.",
+                    "Ele traduz endereços IP em endereços MAC.",
+                    "Ele envia mensagens de e-mail."
+                ],
+                correct: 2,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "O que a topologia em estrela de uma rede realiza?",
+                options: [
+                    "Todos os computadores são conectados a um cabo central comum.",
+                    "Cada computador é conectado a outros dois computadores, formando um anel.",
+                    "Todos os computadores são conectados a um dispositivo central (como switch ou hub).",
+                    "Todos os computadores são conectados uns aos outros."
+                ],
+                correct: 2,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "Qual é a principal diferença de redes de computadores sem fio e com fio?",
+                options: [
+                    "Redes sem fio usam ondas de rádio para transmitir dados; redes com fio usam cabos físicos.",
+                    "Redes sem fio são sempre mais rápidas do que redes com fio.",
+                    "Redes com fio não usam switch ou roteador.",
+                    "Redes sem fio são mais seguras do que redes com fio."
+                ],
+                correct: 0,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "Em redes de computadores, o que significa a sigla WAN?",
+                options: [
+                    "Wide Area Network",
+                    "Wireless Area Network",
+                    "Web Access Network",
+                    "Wide Access Node"
+                ],
+                correct: 0,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "Qual é a principal diferença de cabos UTP e de fibra óptica?",
+                options: [
+                    "Cabos UTP usam sinais elétricos; cabos de fibra óptica usam sinais de luz.",
+                    "Cabos UTP são mais rápidos do que cabos de fibra óptica.",
+                    "Cabos de fibra óptica são mais baratos do que cabos UTP.",
+                    "Cabos UTP são usados apenas para redes sem fio."
+                ],
+                correct: 0,
+                theme: "Meios de Transmissão"
+            },
+            {
+                q: "Qual das seguintes topologias de rede é a mais tolerante a falhas?",
+                options: [
+                    "Topologia em estrela.",
+                    "Topologia em anel.",
+                    "Topologia em malha (mesh).",
+                    "Topologia em barramento.",
+                    "Topologia em árvore."
+                ],
+                correct: 2,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "Qual é o principal tipo de cabo de par trançado usado em redes?",
+                options: [
+                    "Coaxial",
+                    "Fibra óptica",
+                    "UTP",
+                    "STP"
+                ],
+                correct: 2,
+                theme: "Meios de Transmissão"
+            },
+            {
+                q: "Na rede local, o endereço MAC é usado para identificar de forma exclusiva um dispositivo na camada de enlace do modelo OSI. Quantos bits tem um endereço MAC?",
+                options: [
+                    "32 bits",
+                    "48 bits",
+                    "64 bits",
+                    "128 bits",
+                    "256 bits"
+                ],
+                correct: 1,
+                theme: "Endereçamento IP"
+            },
+            {
+                q: "Considere a situação em que um dispositivo na rede precisa enviar dados a outro dispositivo na mesma rede. Para que os dados sejam enviados com sucesso, é necessário que o remetente saiba o endereço MAC do destinatário. No entanto, o remetente só sabe o endereço IP do destinatário. Qual protocolo o remetente usaria para descobrir o endereço MAC do destinatário?",
+                options: [
+                    "ARP (Address Resolution Protocol)",
+                    "DNS (Domain Name System)",
+                    "DHCP (Dynamic Host Configuration Protocol)",
+                    "ICMP (Internet Control Message Protocol)",
+                    "SNMP (Simple Network Management Protocol)"
+                ],
+                correct: 0,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual protocolo é usado para monitorar e gerenciar dispositivos de rede, como roteadores e switches, em uma rede IP?",
+                options: [
+                    "SNMP",
+                    "SMTP",
+                    "HTTP",
+                    "FTP",
+                    "DHCP"
+                ],
+                correct: 0,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual é a principal função do protocolo SMTP no conjunto de protocolos de internet (TCP/IP)?",
+                options: [
+                    "Ele atribui dinamicamente endereços IP.",
+                    "Ele transfere arquivos de dados com segurança.",
+                    "Ele envia mensagens de e-mail de um cliente para um servidor ou entre servidores.",
+                    "Ele traduz nomes de domínio legíveis por humanos em endereços IP.",
+                    "Ele gerencia e monitora dispositivos de rede."
+                ],
+                correct: 2,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual protocolo de rede é usado para traduzir nomes de domínio legíveis por humanos (como www.google.com) em endereços IP?",
+                options: [
+                    "DNS",
+                    "DHCP",
+                    "HTTP",
+                    "FTP",
+                    "SMTP"
+                ],
+                correct: 0,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "O modelo OSI é composto por sete camadas, cada uma com funções específicas. Qual das seguintes opções descreve corretamente a função da camada física?",
+                options: [
+                    "Ela é responsável pelo roteamento de pacotes através de diferentes redes.",
+                    "Ela é responsável pela transmissão de bits brutos através de um meio físico.",
+                    "Ela é responsável pelo controle de fluxo de dados.",
+                    "Ela é responsável pelo estabelecimento e encerramento de conexões lógicas.",
+                    "Ela é responsável pela criptografia e compactação de dados."
+                ],
+                correct: 1,
+                theme: "Modelos de Referência"
+            },
+            {
+                q: "Qual das seguintes opções descreve a função do protocolo DHCP em uma rede de computadores?",
+                options: [
+                    "Ele traduz nomes de domínio em endereços IP.",
+                    "Ele atribui endereços IP dinamicamente a dispositivos em uma rede.",
+                    "Ele envia mensagens de e-mail.",
+                    "Ele gerencia e monitora dispositivos de rede.",
+                    "Ele transfere arquivos de dados."
+                ],
+                correct: 1,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual é a principal função do protocolo HTTP em redes de computadores?",
+                options: [
+                    "Transferir arquivos de hipertexto, como páginas da web, entre um cliente (navegador) e um servidor web.",
+                    "Enviar mensagens de e-mail.",
+                    "Atribuir endereços IP dinamicamente.",
+                    "Traduzir nomes de domínio.",
+                    "Monitorar dispositivos de rede."
+                ],
+                correct: 0,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "O modelo OSI possui sete camadas. Qual é a ordem correta dessas camadas, da camada mais baixa para a camada mais alta?",
+                options: [
+                    "Física, Enlace, Rede, Transporte, Sessão, Apresentação, Aplicação.",
+                    "Física, Rede, Enlace, Transporte, Sessão, Apresentação, Aplicação.",
+                    "Enlace, Física, Rede, Transporte, Sessão, Apresentação, Aplicação.",
+                    "Física, Enlace, Rede, Transporte, Apresentação, Sessão, Aplicação.",
+                    "Física, Enlace, Transporte, Rede, Sessão, Apresentação, Aplicação."
+                ],
+                correct: 0,
+                theme: "Modelos de Referência"
+            },
+            {
+                q: "Qual é a principal função da camada de transporte do modelo OSI?",
+                options: [
+                    "Ela é responsável pelo roteamento de pacotes através de diferentes redes.",
+                    "Ela é responsável pela transmissão de bits brutos através de um meio físico.",
+                    "Ela garante a entrega confiável e ordenada de dados de ponta a ponta.",
+                    "Ela é responsável pelo controle de fluxo de dados na camada de enlace.",
+                    "Ela é responsável pelo estabelecimento e encerramento de conexões lógicas de sessão."
+                ],
+                correct: 2,
+                theme: "Modelos de Referência"
+            },
+            {
+                q: "Qual das seguintes opções descreve a função do protocolo FTP?",
+                options: [
+                    "Ele atribui dinamicamente endereços IP.",
+                    "Ele transfere arquivos de dados entre um cliente e um servidor.",
+                    "Ele envia mensagens de e-mail.",
+                    "Ele traduz nomes de domínio.",
+                    "Ele gerencia e monitora dispositivos de rede."
+                ],
+                correct: 1,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "O que a topologia em anel de uma rede realiza?",
+                options: [
+                    "Todos os computadores são conectados a um cabo central comum.",
+                    "Todos os computadores são conectados uns aos outros.",
+                    "Cada computador é conectado a outros dois computadores, formando um anel.",
+                    "Todos os computadores são conectados a um dispositivo central (como switch ou hub)."
+                ],
+                correct: 2,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "Como é a topologia de barramento de uma rede?",
+                options: [
+                    "Todos os computadores são conectados a um cabo central comum.",
+                    "Todos os computadores são conectados a um dispositivo central (como switch ou hub).",
+                    "Todos os computadores são conectados uns aos outros, formando uma malha.",
+                    "Cada computador é conectado a outros dois computadores, formando um anel.",
+                    "Todos os computadores são conectados a uma antena central comum para redes sem fio."
+                ],
+                correct: 0,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "O que o protocolo de rede ARP (Address Resolution Protocol) realiza?",
+                options: [
+                    "Ele atribui dinamicamente endereços IP.",
+                    "Ele traduz endereços IP em endereços MAC.",
+                    "Ele transfere arquivos de dados com segurança.",
+                    "Ele envia mensagens de e-mail com segurança."
+                ],
+                correct: 1,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual é a diferença de cabos par trançado UTP e STP?",
+                options: [
+                    "Cabos UTP possuem blindagem para proteção contra interferência eletromagnética; cabos STP não possuem blindagem.",
+                    "Cabos STP possuem blindagem para proteção contra interferência eletromagnética; cabos UTP não possuem blindagem.",
+                    "Cabos UTP são usados apenas para fibra óptica; cabos STP para redes sem fio.",
+                    "Cabos UTP são mais rápidos do que cabos STP."
+                ],
+                correct: 1,
+                theme: "Meios de Transmissão"
+            },
+            {
+                q: "Qual é uma vantagem de usar topologia em estrela in uma rede?",
+                options: [
+                    "Se um cabo falhar, toda a rede falha.",
+                    "É mais barata do que a topologia em barramento.",
+                    "Fácil de adicionar novos dispositivos sem interromper a rede.",
+                    "Não há necessidade de dispositivo central."
+                ],
+                correct: 2,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "Qual é a função do roteador em redes de computadores?",
+                options: [
+                    "Conectar dispositivos na mesma rede local.",
+                    "Roteador de pacotes entre diferentes redes locais ou de longa distância.",
+                    "Criptografia de dados na rede.",
+                    "Atribuir dinamicamente endereços IP."
+                ],
+                correct: 1,
+                theme: "Equipamentos de Rede"
+            },
+            {
+                q: "Por que os protocolos UDP não garantem a entrega confiável de dados?",
+                options: [
+                    "Porque eles usam criptografia de chave pública e privada.",
+                    "Porque eles enviam pacotes sem estabelecer uma conexão direta e sem verificar se o destinatário recebeu.",
+                    "Porque eles são usados apenas para redes com fio.",
+                    "Porque eles são mais lentos do que os protocolos TCP."
+                ],
+                correct: 1,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Em redes de computadores, o que significa a sigla LAN?",
+                options: [
+                    "Local Area Network",
+                    "Long Area Network",
+                    "Local Access Node",
+                    "Light Area Network"
+                ],
+                correct: 0,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "Qual protocolo de rede opera na camada de rede do modelo TCP/IP?",
+                options: [
+                    "HTTP",
+                    "TCP",
+                    "IP",
+                    "FTP"
+                ],
+                correct: 2,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Qual das opções abaixo é uma função da camada de transporte?",
+                options: [
+                    "Roteamento de pacotes.",
+                    "Controle de fluxo e correção de erros de ponta a ponta.",
+                    "Transmissão física de bits.",
+                    "Controle de acesso ao meio físico."
+                ],
+                correct: 1,
+                theme: "Modelos de Referência"
+            },
+            {
+                q: "Qual é a função da camada de enlace no modelo TCP/IP?",
+                options: [
+                    "Roteamento de pacotes através de diferentes redes.",
+                    "Controle de fluxo e correção de erros.",
+                    "Garantir a entrega confiável e ordenada de dados.",
+                    "Controle de acesso ao meio físico e detecção de erros de transmissão na rede local."
+                ],
+                correct: 3,
+                theme: "Modelos de Referência"
+            },
+            {
+                q: "Qual é a função da camada de aplicação no modelo TCP/IP?",
+                options: [
+                    "Roteamento de pacotes.",
+                    "Controle de acesso ao meio físico.",
+                    "Oferecer serviços de rede diretamente aos aplicativos do usuário.",
+                    "Controle de fluxo de dados."
+                ],
+                correct: 2,
+                theme: "Modelos de Referência"
+            },
+            {
+                q: "Qual é a diferença entre comutação de circuitos e comutação de pacotes?",
+                options: [
+                    "A comutação de circuitos é usada apenas para redes sem fio.",
+                    "A comutação de circuitos reserva um canal de comunicação dedicado para a transmissão; a comutação de pacotes divide os dados em pacotes que são enviados de forma independente.",
+                    "A comutação de pacotes é mais lenta do que a comutação de circuitos.",
+                    "Não há diferença entre comutação de circuitos e comutação de pacotes."
+                ],
+                correct: 1,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "O modelo de TCP/IP é composto por quantas camadas de acordo com a literatura moderna?",
+                options: [
+                    "5 camadas.",
+                    "4 camadas.",
+                    "7 camadas.",
+                    "3 camadas."
+                ],
+                correct: 1,
+                theme: "Modelos de Referência"
+            },
+            {
+                q: "O que a técnica de multiplexação em redes de computadores realiza?",
+                options: [
+                    "A criptografia de pacotes de dados.",
+                    "O roteamento de pacotes entre diferentes redes.",
+                    "A transmissão de múltiplos sinais de dados em um único canal físico de comunicação.",
+                    "A tradução de endereços IP em endereços MAC."
+                ],
+                correct: 2,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "Qual é a função da camada física no modelo TCP/IP?",
+                options: [
+                    "Roteamento de pacotes através de diferentes redes.",
+                    "Transmissão de bits brutos através de um meio físico.",
+                    "Controle de fluxo e correção de erros.",
+                    "Controle de acesso ao meio físico."
+                ],
+                correct: 1,
+                theme: "Modelos de Referência"
+            },
+            {
+                q: "O modelo de rede OSI (Open Systems Interconnection) é composto por sete camadas. Qual é a camada responsável por estabelecer, gerenciar e terminar sessões de comunicação entre dispositivos?",
+                options: [
+                    "Transporte",
+                    "Sessão",
+                    "Apresentação",
+                    "Rede",
+                    "Física"
+                ],
+                correct: 1,
+                theme: "Modelos de Referência"
+            },
+            {
+                q: "Qual é a diferença de transmissão Simplex, Half-Duplex e Full-Duplex?",
+                options: [
+                    "Simplex é de uma via; Half-Duplex é de duas vias; Full-Duplex é de duas vias simultâneas.",
+                    "Simplex é de uma via; Half-Duplex é de duas vias, mas apenas uma por vez; Full-Duplex é de duas vias simultâneas.",
+                    "Simplex é de duas vias; Half-Duplex é de uma via; Full-Duplex é de duas vias simultâneas.",
+                    "Não há diferença entre esses modos."
+                ],
+                correct: 1,
+                theme: "Conceitos Básicos"
+            },
+            {
+                q: "O protocolo DHCP (Dynamic Host Configuration Protocol) opera na camada de aplicação del modelo TCP/IP. Qual é a sua principal função em uma rede de computadores?",
+                options: [
+                    "Traduzir nomes de domínio legíveis por humanos em endereços IP.",
+                    "Atribuir dinamicamente endereços IP e outras configurações de rede para computadores na rede.",
+                    "Enviar mensagens de e-mail com segurança.",
+                    "Transferir arquivos de dados com segurança entre computadores.",
+                    "Gerenciar e monitorar dispositivos de rede, como roteadores e switches."
+                ],
+                correct: 1,
+                theme: "Protocolos de Rede"
+            },
+            {
+                q: "Associe corretamente a respectiva função de cada camada do modelo OSI.",
+                options: [
+                    "Física: bits brutos; Enlace: acesso ao meio/detecção de erro local; Rede: roteamento; Transporte: fluxo de ponta a ponta.",
+                    "Física: pacotes; Enlace: bits brutos; Rede: detecção local; Transporte: controle global.",
+                    "Física: bits brutos; Enlace: roteamento; Rede: acesso ao meio; Transporte: fluxo.",
+                    "Nenhuma das opções descreve corretamente."
+                ],
+                correct: 0,
+                theme: "Modelos de Referência"
+            }
+        ];
+
+        // Tabs Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/10');
+                btn.classList.add('text-slate-400', 'hover:text-white');
+            });
+
+            document.getElementById('section-' + tabId).classList.remove('hidden');
+            const targetBtn = document.getElementById('tab-' + tabId);
+            targetBtn.classList.add('bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/10');
+            targetBtn.classList.remove('text-slate-400', 'hover:text-white');
+        }
+
+        // Theory Themes Logic
+        function showTheme(themeIndex) {
+            document.querySelectorAll('.theme-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById('theme-panel-' + themeIndex).classList.remove('hidden');
+
+            document.querySelectorAll('.theme-menu-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-800/80', 'text-brand-400', 'border', 'border-brand-500/20');
+                btn.classList.add('text-slate-400', 'hover:bg-slate-900/60', 'hover:text-slate-200');
+            });
+
+            const activeBtn = document.getElementById('theme-btn-' + themeIndex);
+            activeBtn.classList.add('bg-slate-800/80', 'text-brand-400', 'border', 'border-brand-500/20');
+            activeBtn.classList.remove('text-slate-400', 'hover:bg-slate-900/60', 'hover:text-slate-200');
+        }
+
+        // Layer Details Reference Database
+        const layersDB = {
+            aplicacao: {
+                name: "Camada de Aplicação",
+                pdu: "PDU: Dados",
+                functions: "Interface direta com os softwares aplicativos do usuário final. Provê protocolos semânticos específicos para transferência de hipertextos, segurança de terminal, envio/recebimento de e-mails, autoconfigurações dinâmicas e gerenciamento/monitoramento geral do parque de ativos de TI.",
+                protocols: ["HTTP", "HTTPS", "DNS", "DHCP", "SSH", "FTP", "SMTP", "POP3", "IMAP", "SNMP"],
+                devices: "Hosts Finais (Servidores, Computadores, Impressoras), Gateways de Aplicação, Proxies Web."
+            },
+            apresentacao: {
+                name: "Camada de Apresentação",
+                pdu: "PDU: Dados",
+                functions: "Responsável pela formatação, compressão de imagens/vídeos e criptografia de chaves (camada SSL/TLS). Traduz a linguagem e sintaxe local de diferentes arquiteturas de computadores em uma codificação comum aceita internacionalmente no meio de tráfego de rede.",
+                protocols: ["SSL / TLS", "ASCII", "JPEG", "MPEG", "MIDI"],
+                devices: "Software / Bibliotecas de Processamento no Host Emissor/Receptor."
+            },
+            sessao: {
+                name: "Camada de Sessão",
+                pdu: "PDU: Dados",
+                functions: "Estabelece, sincroniza, controla diálogos e encerra as conexões lógicas ativas entre sistemas clientes e servidores. Provê marcas de checagem (checkpoints) para recuperação de transferências interrompidas sem perdas completas do progresso realizado.",
+                protocols: ["NetBIOS", "RPC", "SQL", "NFS"],
+                devices: "Gerenciador de Sessões de Sistemas Operacionais."
+            },
+            transporte: {
+                name: "Camada de Transporte",
+                pdu: "PDU: Segmento (TCP) / Datagrama (UDP)",
+                functions: "Garante a comunicação confiável (TCP) ou o disparo ultra rápido (UDP) de fluxo de ponta a ponta das aplicações locais. Realiza segmentação eficiente de pacotes gigantescos, controle de fluxo por janelas deslizantes e modulação de tráfego contra congestionamentos do canal.",
+                protocols: ["TCP", "UDP"],
+                devices: "Drivers e Kernel do SO, Firewalls de Camada 4."
+            },
+            rede: {
+                name: "Camada de Rede",
+                pdu: "PDU: Pacote",
+                functions: "Determina o melhor caminho geográfico (Plano de Controle) e realiza o encaminhamento de pacotes a longas distâncias cruzando diferentes redes (Plano de Dados). Provê endereçamento lógico IPv4/IPv6, tratamento dinâmico de ICMP e o controle de tradução de IPs privados (NAT).",
+                protocols: ["IP (IPv4/IPv6)", "ICMP", "ARP (trânsito)", "OSPF", "BGP", "RIP"],
+                devices: "Roteadores, Firewalls corporativos Layer 3, Switches Multilayer."
+            },
+            enlace: {
+                name: "Camada de Enlace",
+                pdu: "PDU: Quadro (Frame)",
+                functions: "Regula o acesso físico ao canal físico de transmissão de dados locais, mapeando os endereços lógicos em físicos (MAC) dentro da mesma sub-rede física. Provê o enquadramento de bits (framing) e algoritmos robustos de detecção de erros locais (CRC).",
+                protocols: ["Ethernet (802.3)", "Wi-Fi (802.11)", "ARP (local)", "PPP", "VLAN (802.1Q)", "MPLS"],
+                devices: "Switches Inteligentes Layer 2, Placas de Interface de Rede (NICs), Bridges lógicas."
+            },
+            fisica: {
+                name: "Camada Física",
+                pdu: "PDU: Bits",
+                functions: "Codifica e converte bits brutos digitais (0s e 1s) em pulsos elétricos no cobre, feixes de luz nas fibras de vidro ou ondas de rádio nos canais de difusão de rádio. Define padrões elétricos, voltagem, conectores de cabos e pinagem.",
+                protocols: ["Fast/Gigabit Ethernet", "NRZ / Manchester", "10Base-T / 100Base-TX", "FDM / TDM"],
+                devices: "Hubs, Repetidores, Modems, Cabos de Par Trançado (UTP), Fibras Ópticas, Conectores RJ45."
+            }
+        };
+
+        function selectLayer(layerId) {
+            document.querySelectorAll('.layer-item').forEach(el => {
+                el.classList.remove('border-brand-500/60', 'bg-brand-950/20');
+            });
+            
+            const activeRow = document.getElementById('layer-row-' + layerId);
+            activeRow.classList.add('border-brand-500/60', 'bg-brand-950/20');
+            
+            const layerData = layersDB[layerId];
+            document.getElementById('detail-layer-name').innerText = layerData.name;
+            document.getElementById('detail-layer-pdu').innerText = layerData.pdu;
+            document.getElementById('detail-layer-functions').innerText = layerData.functions;
+            document.getElementById('detail-layer-devices').innerText = layerData.devices;
+            
+            const protoContainer = document.getElementById('detail-layer-protocols');
+            protoContainer.innerHTML = '';
+            layerData.protocols.forEach(proto => {
+                const badge = document.createElement('span');
+                badge.className = "px-2.5 py-0.5 bg-brand-500/10 text-brand-350 border border-brand-500/20 rounded font-semibold text-xs";
+                badge.innerText = proto;
+                protoContainer.appendChild(badge);
+            });
+        }
+
+        // Encapsulation Animation Demo
+        function runEncapsulationDemo() {
+            const flowBox = document.getElementById('encap-flow-box');
+            flowBox.classList.remove('hidden');
+            
+            const app = document.getElementById('encap-app');
+            const trans = document.getElementById('encap-trans');
+            const net = document.getElementById('encap-net');
+            const link = document.getElementById('encap-link');
+            
+            app.className = "p-1 rounded bg-slate-950 border border-brand-500/40 text-brand-300 transition-all font-mono";
+            trans.className = "p-1 rounded bg-slate-950/60 border border-slate-850 opacity-30 transition-all font-mono";
+            net.className = "p-1 rounded bg-slate-950/60 border border-slate-850 opacity-30 transition-all font-mono";
+            link.className = "p-1 rounded bg-slate-950/60 border border-slate-850 opacity-30 transition-all font-mono";
+            
+            setTimeout(() => {
+                trans.className = "p-1 rounded bg-slate-950 border border-brand-500/40 text-brand-300 transition-all font-mono";
+                app.className = "p-1 rounded bg-slate-950/30 border border-slate-850 opacity-40 font-mono";
+            }, 800);
+            
+            setTimeout(() => {
+                net.className = "p-1 rounded bg-slate-950 border border-brand-500/40 text-brand-300 transition-all font-mono";
+                trans.className = "p-1 rounded bg-slate-950/30 border border-slate-850 opacity-40 font-mono";
+            }, 1600);
+            
+            setTimeout(() => {
+                link.className = "p-1 rounded bg-slate-950 border border-emerald-500/40 text-emerald-400 transition-all font-mono";
+                net.className = "p-1 rounded bg-slate-950/30 border border-slate-850 opacity-40 font-mono";
+            }, 2400);
+        }
+
+        // Subnet Calculator logic
+        function calculateSubnet() {
+            const ip = document.getElementById('calc-ip').value.trim();
+            const cidr = parseInt(document.getElementById('calc-mask').value);
+            
+            // Simple validation helper
+            const ipParts = ip.split('.');
+            if (ipParts.length !== 4) {
+                alert('Entre com um IP válido (ex: 192.168.1.100)');
+                return;
+            }
+            
+            // Decimal Mask
+            let mask = 0;
+            for (let i = 0; i < cidr; i++) {
+                mask |= (1 << (31 - i));
+            }
+            const maskStr = [
+                (mask >>> 24) & 255,
+                (mask >>> 16) & 255,
+                (mask >>> 8) & 255,
+                mask & 255
+            ].join('.');
+            
+            // IP as 32-bit int
+            let ipInt = 0;
+            for (let i = 0; i < 4; i++) {
+                ipInt = (ipInt << 8) + parseInt(ipParts[i]);
+            }
+            
+            // Network & Broadcast
+            const netInt = ipInt & mask;
+            const wildCard = ~mask;
+            const broadInt = netInt | wildCard;
+            
+            const netStr = [
+                (netInt >>> 24) & 255,
+                (netInt >>> 16) & 255,
+                (netInt >>> 8) & 255,
+                netInt & 255
+            ].join('.');
+            
+            const broadStr = [
+                (broadInt >>> 24) & 255,
+                (broadInt >>> 16) & 255,
+                (broadInt >>> 8) & 255,
+                broadInt & 255
+            ].join('.');
+            
+            const firstHost = [
+                (netInt >>> 24) & 255,
+                (netInt >>> 16) & 255,
+                (netInt >>> 8) & 255,
+                (netInt & 255) + 1
+            ].join('.');
+            
+            const lastHost = [
+                (broadInt >>> 24) & 255,
+                (broadInt >>> 16) & 255,
+                (broadInt >>> 8) & 255,
+                (broadInt & 255) - 1
+            ].join('.');
+            
+            const capacity = Math.pow(2, 32 - cidr) - 2;
+            
+            document.getElementById('subnet-network').innerText = netStr + ' /' + cidr;
+            document.getElementById('subnet-decimal-mask').innerText = maskStr;
+            document.getElementById('subnet-range').innerText = firstHost + ' - ' + lastHost;
+            document.getElementById('subnet-broadcast').innerText = broadStr;
+            document.getElementById('subnet-capacity').innerText = capacity + ' hosts úteis';
+        }
+
+        // DHCP DORA handshaking visual animation
+        function startDhcpSimulation() {
+            const packet = document.getElementById('dhcp-packet');
+            const consoleEl = document.getElementById('dhcp-console');
+            consoleEl.innerHTML = '';
+            
+            const log = (msg, color = 'text-slate-300') => {
+                const item = document.createElement('div');
+                item.className = color;
+                item.innerText = '> ' + msg;
+                consoleEl.appendChild(item);
+                consoleEl.scrollTop = consoleEl.scrollHeight;
+            };
+
+            // Stage 1: Discover
+            log('Iniciando DHCP Discover...', 'text-amber-400');
+            packet.className = "absolute top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center text-xs opacity-100 z-20 transition-all duration-700 left-12";
+            
+            setTimeout(() => {
+                packet.style.left = 'calc(100% - 80px)';
+                log('Discover enviado em Broadcast (FF:FF:FF:FF:FF:FF:67)...', 'text-slate-450');
+            }, 100);
+
+            // Stage 2: Offer
+            setTimeout(() => {
+                log('DHCP Offer recebido do Servidor!', 'text-emerald-400 font-bold');
+                log('Oferecendo IP: 192.168.1.150...', 'text-slate-400');
+                packet.className = "absolute top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-xs opacity-100 z-20 transition-all duration-700";
+                packet.style.left = 'calc(100% - 80px)';
+                
+                setTimeout(() => {
+                    packet.style.left = '48px';
+                }, 100);
+            }, 1200);
+
+            // Stage 3: Request
+            setTimeout(() => {
+                log('Enviando DHCP Request: confirmando IP desejado...', 'text-blue-400');
+                packet.className = "absolute top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-xs opacity-100 z-20 transition-all duration-700";
+                packet.style.left = '48px';
+                
+                setTimeout(() => {
+                    packet.style.left = 'calc(100% - 80px)';
+                }, 100);
+            }, 2500);
+
+            // Stage 4: ACK
+            setTimeout(() => {
+                log('DHCP Acknowledge (ACK) confirmado pelo Servidor!', 'text-violet-400 font-bold');
+                log('Host autoconfigurado com Sucesso!', 'text-emerald-400 font-bold');
+                packet.className = "absolute top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-violet-500 flex items-center justify-center text-xs opacity-100 z-20 transition-all duration-700";
+                packet.style.left = 'calc(100% - 80px)';
+                
+                setTimeout(() => {
+                    packet.style.left = '48px';
+                    packet.classList.add('scale-150');
+                }, 100);
+            }, 3800);
+        }
+
+        // Quiz Simulator Engine
+        let quizQuestions = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+
+        function startQuiz(amount) {
+            // Shuffle
+            const shuffled = [...questoesBase].sort(() => 0.5 - Math.random());
+            quizQuestions = shuffled.slice(0, amount);
+            
+            currentQuestionIdx = 0;
+            score = 0;
+            
+            document.getElementById('quiz-config-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-play-screen').classList.remove('hidden');
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const qData = quizQuestions[currentQuestionIdx];
+            document.getElementById('current-question-num').innerText = currentQuestionIdx + 1;
+            document.getElementById('total-questions-num').innerText = quizQuestions.length;
+            document.getElementById('current-score-num').innerText = score;
+            
+            // Progress Bar
+            const percent = ((currentQuestionIdx) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = percent + '%';
+            
+            document.getElementById('question-theme-badge').innerText = qData.theme;
+            document.getElementById('question-text').innerText = qData.q;
+            
+            const optionsBox = document.getElementById('question-options');
+            optionsBox.innerHTML = '';
+            
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-brand-500/35 rounded-2xl transition-all text-sm font-semibold flex items-center justify-between text-slate-200 option-btn";
+                btn.onclick = () => selectOption(idx, btn);
+                
+                const spanText = document.createElement('span');
+                spanText.innerText = opt;
+                btn.appendChild(spanText);
+                
+                optionsBox.appendChild(btn);
+            });
+            
+            document.getElementById('next-btn').classList.add('hidden');
+        }
+
+        function selectOption(selectedIdx, btnEl) {
+            const qData = quizQuestions[currentQuestionIdx];
+            const correctIdx = qData.correct;
+            
+            // Disable further clicks
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-brand-500/35');
+            });
+            
+            if (selectedIdx === correctIdx) {
+                btnEl.className = "w-full text-left p-4 bg-emerald-500/10 border border-emerald-500/50 rounded-2xl text-emerald-350 text-sm font-semibold flex items-center justify-between font-bold";
+                score++;
+            } else {
+                btnEl.className = "w-full text-left p-4 bg-rose-500/10 border border-rose-500/50 rounded-2xl text-rose-350 text-sm font-semibold flex items-center justify-between font-bold";
+                
+                // Highlight correct
+                const allButtons = document.querySelectorAll('.option-btn');
+                allButtons[correctIdx].className = "w-full text-left p-4 bg-emerald-500/10 border border-emerald-500/50 rounded-2xl text-emerald-350 text-sm font-semibold flex items-center justify-between font-bold";
+            }
+            
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-play-screen').classList.add('hidden');
+            const resultScreen = document.getElementById('quiz-result-screen');
+            resultScreen.classList.remove('hidden');
+            
+            document.getElementById('result-score-text').innerText = score + ' / ' + quizQuestions.length;
+            
+            const percentage = Math.round((score / quizQuestions.length) * 100);
+            document.getElementById('result-percent-text').innerText = 'Aproveitamento: ' + percentage + '%';
+            
+            let msg = '';
+            if (percentage >= 85) {
+                msg = 'Excelente! Você está mais do que preparado para fechar a prova com nota máxima! Excelente nível de conhecimento teórico.';
+            } else if (percentage >= 70) {
+                msg = 'Ótimo trabalho! Tem uma excelente base nos tópicos principais de OSI e Equipamentos. Apenas faça mais algumas revisões.';
+            } else {
+                msg = 'Ainda há margem para evolução. Sugerimos reler os resumos de cada tema do plano de controle de transporte antes de refazer o simulador.';
+            }
+            
+            document.getElementById('result-motivational-msg').innerText = msg;
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-config-screen').classList.remove('hidden');
+        }
+
+        // Init calculations & layers on load
+        window.addEventListener('load', () => {
+            selectLayer('aplicacao');
+            calculateSubnet();
+        });
+    </script>
+</body>
+</html>
