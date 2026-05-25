@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redes de Computadores - Guia Definitivo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- MathJax -->
+    <script>
+      MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body { font-family: 'Nunito', sans-serif; background-color: #f8fafc; }
+        
+        /* Estilos interativos para os Acordeões */
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .flashcard-inner { transition: transform 0.6s; transform-style: preserve-3d; }
+        .flashcard:hover .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back { backface-visibility: hidden; }
+        .flashcard-back { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen text-slate-800">
+
+    <!-- Sidebar Navegação -->
+    <nav class="md:w-72 bg-indigo-900 text-white flex-shrink-0 md:h-screen md:sticky top-0 p-6 overflow-y-auto shadow-xl z-20">
+        <div class="mb-8 text-center border-b border-indigo-700 pb-4">
+            <h1 class="text-2xl font-extrabold text-teal-400 tracking-tight">NetMaster PRO</h1>
+            <p class="text-xs text-indigo-200 mt-1">Preparatório Oficial IFMG</p>
+        </div>
+        <ul class="space-y-4 text-sm font-semibold">
+            <li><a href="#tema1" class="flex items-center gap-2 hover:text-teal-400 transition"><span>🌐</span> 1. Fundamentos & OSI</a></li>
+            <li><a href="#tema2" class="flex items-center gap-2 hover:text-teal-400 transition"><span>⚡</span> 2. Camada Física</a></li>
+            <li><a href="#tema3" class="flex items-center gap-2 hover:text-teal-400 transition"><span>🔗</span> 3. Camada de Enlace</a></li>
+            <li><a href="#tema4" class="flex items-center gap-2 hover:text-teal-400 transition"><span>🌍</span> 4. Camada de Rede</a></li>
+            <li><a href="#tema5" class="flex items-center gap-2 hover:text-teal-400 transition"><span>🚚</span> 5. Camada de Transporte</a></li>
+            <li><a href="#tema6" class="flex items-center gap-2 hover:text-teal-400 transition"><span>🤝</span> 6. Sessão e Apresentação</a></li>
+            <li><a href="#tema8" class="flex items-center gap-2 hover:text-teal-400 transition"><span>📱</span> 7. Camada de Aplicação</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 p-6 md:p-10 lg:px-20 overflow-y-auto">
+        
+        <header class="mb-12 text-center md:text-left">
+            <h2 class="text-4xl md:text-5xl font-black text-indigo-900 mb-3">Guia de Estudos Definitivo</h2>
+            <p class="text-lg text-slate-600 font-medium">Revisão completa baseada em todos os slides da disciplina.</p>
+        </header>
+
+        <!-- ================= TEMA 1 ================= -->
+        <section id="tema1" class="mb-16 scroll-mt-10">
+            <div class="border-l-8 border-teal-500 pl-4 mb-6">
+                <h2 class="text-3xl font-bold text-indigo-900">1. Fundamentos e Modelo OSI</h2>
+            </div>
+            
+            <p class="mb-4">A Internet é uma "rede de redes". Ela conecta dispositivos de borda (hosts) ao núcleo (roteadores/switches) através de enlaces físicos.</p>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-lg text-indigo-700 mb-2">Comutação</h3>
+                    <p class="text-sm mb-2"><strong>Circuitos:</strong> Caminho dedicado e recursos reservados (TDM/FDM). Previsível, mas ocioso.</p>
+                    <p class="text-sm"><strong>Pacotes:</strong> Dados divididos. Sem reserva. Usa <em>store-and-forward</em>. Eficiente para dados, mas sujeito a atrasos/filas.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-lg text-indigo-700 mb-2">Topologias e Transmissão</h3>
+                    <p class="text-sm mb-2"><strong>Tipos:</strong> Estrela (centralizado), Malha (redundante), Barramento (compartilhado), Anel.</p>
+                    <p class="text-sm"><strong>Fluxo:</strong> Simplex (1 via), Half-duplex (2 vias, alternado), Full-duplex (2 vias, simultâneo).</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-100 p-4 rounded-xl mb-6 text-center">
+                <p class="text-sm text-slate-500 italic mb-2">[Image of Modelo OSI vs TCP/IP]</p>
+                <p class="text-sm"><strong>OSI (7 Camadas):</strong> Aplicação, Apresentação, Sessão, Transporte, Rede, Enlace, Física.<br>
+                <strong>TCP/IP (5 Camadas):</strong> Aplicação, Transporte, Rede, Enlace, Física.</p>
+            </div>
+        </section>
+
+        <!-- ================= TEMA 2 ================= -->
+        <section id="tema2" class="mb-16 scroll-mt-10">
+            <div class="border-l-8 border-purple-500 pl-4 mb-6">
+                <h2 class="text-3xl font-bold text-indigo-900">2. Camada Física e Sinais</h2>
+            </div>
+
+            <p class="mb-4">Transforma bits em sinais físicos (voltagem, luz, rádio). Lida com atenuação (perda de energia), distorção e ruído (interferência).</p>
+
+            <!-- Acordeão Teoremas -->
+            <details class="bg-white rounded-xl shadow-sm border border-purple-100 mb-6 group">
+                <summary class="font-bold p-4 bg-purple-50 text-purple-900 hover:bg-purple-100 transition rounded-xl">
+                    Teoremas de Nyquist e Shannon (Fórmulas) 🖱️
+                </summary>
+                <div class="p-6 text-sm grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-purple-700">Nyquist (Canal Sem Ruído)</h4>
+                        <p class="mb-2">Taxa máxima baseada nos níveis de sinal (M).</p>
+                        <div class="bg-slate-50 p-2 rounded text-center mb-2">$$ BitRate_{max} = 2B \log_2(M) $$</div>
+                        <p class="text-xs text-slate-500">Ex: Voz (4kHz), 8 níveis -> $2 \times 4000 \times 3 = 24kbps$.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-purple-700">Shannon (Canal Com Ruído)</h4>
+                        <p class="mb-2">Capacidade máxima teórica (C) limitada pela Relação Sinal-Ruído (SNR).</p>
+                        <div class="bg-slate-50 p-2 rounded text-center mb-2">$$ C = B \log_2(1 + SNR) $$</div>
+                        <p class="text-xs text-slate-500">SNR em Decibéis: $dB = 10 \log_{10}(SNR)$.</p>
+                    </div>
+                </div>
+            </details>
+
+            <div class="grid md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <h4 class="font-bold text-sm text-indigo-700">Codificação de Linha</h4>
+                    <p class="text-xs mt-2"><strong>NRZ:</strong> Sofre com sequências longas de 0s/1s (perde clock).<br><strong>Manchester:</strong> Transição no meio do bit garante clock perfeito, mas dobra a banda exigida.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 text-center">
+                    <p class="text-xs text-slate-400 italic mb-2"></p>
+                    <h4 class="font-bold text-sm text-indigo-700">Digitalização (PCM)</h4>
+                    <p class="text-xs mt-2">Amostragem $\rightarrow$ Quantização $\rightarrow$ Codificação. Nyquist exige: $f_s \ge 2f_{max}$.</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                    <h4 class="font-bold text-sm text-indigo-700">Multiplexação</h4>
+                    <p class="text-xs mt-2"><strong>FDM:</strong> Divisão por Frequência (Rádio).<br><strong>TDM:</strong> Divisão por Tempo (Slots digitais).<br><strong>WDM:</strong> Cores da luz em Fibra Óptica.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TEMA 3 ================= -->
+        <section id="tema3" class="mb-16 scroll-mt-10">
+            <div class="border-l-8 border-green-500 pl-4 mb-6">
+                <h2 class="text-3xl font-bold text-indigo-900">3. Camada de Enlace e LANs</h2>
+            </div>
+            
+            <p class="mb-4">Entrega de quadros nó-a-nó. Subdividida em <strong>LLC</strong> (controle lógico) e <strong>MAC</strong> (controle de acesso ao meio). Detecta erros usando CRC.</p>
+
+            <!-- Interativo de CSMA -->
+            <details class="bg-white rounded-xl shadow-sm border border-green-100 mb-6">
+                <summary class="font-bold p-4 bg-green-50 text-green-900 hover:bg-green-100 transition rounded-xl">
+                    Protocolos de Acesso Múltiplo (ALOHA, CSMA) 🖱️
+                </summary>
+                <div class="p-6 text-sm">
+                    <ul class="space-y-3">
+                        <li><strong>ALOHA Puro:</strong> Transmite imediatamente. Muita colisão. Eficiência máx: 18,4%.</li>
+                        <li><strong>Slotted ALOHA:</strong> Transmite só no início do slot. Eficiência máx: 36,8%.</li>
+                        <li><strong>CSMA/CD (Ethernet):</strong> Escuta o cabo. Se colidir, <strong>aborta</strong> e envia <em>jam signal</em>. Exige tamanho mínimo de quadro ($T_{fr} \ge 2T_p$).</li>
+                        <li><strong>CSMA/CA (Wi-Fi):</strong> Escuta. Usa <strong>prevenção</strong> com janelas de contenção (IFS) e confirmações (ACK). Usa RTS/CTS para terminais ocultos.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <div class="bg-slate-800 text-white p-5 rounded-xl">
+                <h3 class="font-bold text-green-400 mb-2">Endereçamento MAC e ARP</h3>
+                <p class="text-sm">Endereço Físico de 48 bits gravado na placa. Não muda.<br>
+                <strong>Protocolo ARP:</strong> Converte IP (Rede) para MAC (Enlace). Manda broadcast perguntando o MAC do IP destino, e recebe unicast com a resposta.</p>
+                <p class="text-xs text-slate-400 mt-2 text-center italic"></p>
+            </div>
+        </section>
+
+        <!-- ================= TEMA 4 ================= -->
+        <section id="tema4" class="mb-16 scroll-mt-10">
+            <div class="border-l-8 border-red-500 pl-4 mb-6">
+                <h2 class="text-3xl font-bold text-indigo-900">4. Camada de Rede (IP e Roteamento)</h2>
+            </div>
+            
+            <p class="mb-4">Responsável pela entrega fim-a-fim através de múltiplas redes. <strong>Repasse (Forwarding)</strong> é local (hardware), <strong>Roteamento (Routing)</strong> é global (software).</p>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-red-100">
+                    <h3 class="font-bold text-red-700 mb-2">IPv4 vs IPv6</h3>
+                    <p class="text-sm mb-2"><strong>IPv4:</strong> 32 bits. Cabeçalho de 20 bytes. Sofre fragmentação nos roteadores. Uso de NAT para contornar escassez.</p>
+                    <p class="text-sm"><strong>IPv6:</strong> 128 bits. Cabeçalho fixo de 40 bytes. Não fragmenta nos roteadores. Suporte nativo a segurança (IPsec) e autoconfiguração.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-red-100">
+                    <h3 class="font-bold text-red-700 mb-2">Fragmentação IPv4</h3>
+                    <p class="text-sm">Se datagrama > MTU, o roteador divide.</p>
+                    <p class="text-xs bg-slate-50 p-2 mt-2 rounded">Regra de Ouro: Dados de cada fragmento (exceto o último) devem ser múltiplos de 8 bytes.</p>
+                    <p class="text-xs bg-slate-50 p-2 mt-1 rounded">Offset = (Bytes de dados enviados) / 8.</p>
+                </div>
+            </div>
+
+            <!-- Protocolos de Roteamento -->
+            <details class="bg-white rounded-xl shadow-sm border border-red-100 mb-6">
+                <summary class="font-bold p-4 bg-red-50 text-red-900 hover:bg-red-100 transition rounded-xl">
+                    Protocolos de Roteamento: RIP, OSPF e BGP 🖱️
+                </summary>
+                <div class="p-6 text-sm grid md:grid-cols-3 gap-4">
+                    <div>
+                        <h4 class="font-bold">RIP (Vetor de Distância)</h4>
+                        <p class="mt-1">Métrica: Saltos (Max 15). Sofre com o problema de "contagem ao infinito". Usa Bellman-Ford.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">OSPF (Estado de Enlace)</h4>
+                        <p class="mt-1">Métrica: Custo/Banda. Usa algoritmo de Dijkstra. Excelente escalabilidade por dividir em Áreas.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold">BGP (Vetor de Caminho)</h4>
+                        <p class="mt-1">Protocolo Externo (Interdomínio). Baseado em Políticas de negócio e AS Path. Evita loops globais.</p>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- ================= TEMA 5 ================= -->
+        <section id="tema5" class="mb-16 scroll-mt-10">
+            <div class="border-l-8 border-yellow-500 pl-4 mb-6">
+                <h2 class="text-3xl font-bold text-indigo-900">5. Camada de Transporte</h2>
+            </div>
+            
+            <p class="mb-4">Comunicação lógica entre processos usando <strong>Portas e Sockets</strong>. Isola a aplicação das falhas da rede.</p>
+
+            <div class="overflow-x-auto bg-white rounded-xl shadow-sm border border-slate-200 mb-6">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-slate-100 text-slate-700">
+                        <tr>
+                            <th class="p-3">Recurso</th>
+                            <th class="p-3 text-yellow-700">TCP</th>
+                            <th class="p-3 text-blue-700">UDP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-3 font-bold">Conexão</td>
+                            <td class="p-3">Orientado (3-way Handshake)</td>
+                            <td class="p-3">Sem conexão (Dispara e esquece)</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-3 font-bold">Confiabilidade</td>
+                            <td class="p-3">Garantida (ACKs, Num. Sequência)</td>
+                            <td class="p-3">Não garantida</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-bold">Aplicações</td>
+                            <td class="p-3">Web, E-mail, FTP, SSH</td>
+                            <td class="p-3">DNS, Streaming, VoIP</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Controle TCP -->
+            <details class="bg-white rounded-xl shadow-sm border border-yellow-100">
+                <summary class="font-bold p-4 bg-yellow-50 text-yellow-900 hover:bg-yellow-100 transition rounded-xl">
+                    Dinâmica do TCP: Fluxo e Congestionamento 🖱️
+                </summary>
+                <div class="p-6 text-sm">
+                    <p class="mb-3">A janela efetiva de envio é: $$ Janela = \min(rwnd, cwnd) $$</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>Fluxo (rwnd):</strong> Protege o receptor (buffer dele).</li>
+                        <li><strong>Congestionamento (cwnd):</strong> Protege a rede.</li>
+                        <li><strong>Slow Start:</strong> Janela dobra a cada RTT até o limite (ssthresh).</li>
+                        <li><strong>AIMD:</strong> Aumento linear, diminuição multiplicativa (reduz pela metade se houver perda).</li>
+                        <li><strong>Timeout vs 3 ACKs:</strong> Timeout é grave (zera janela). 3 ACKs duplicados é leve (recuperação rápida).</li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+
+        <!-- ================= TEMAS 6 E 7 ================= -->
+        <section id="tema6" class="mb-16 scroll-mt-10">
+            <div class="border-l-8 border-pink-500 pl-4 mb-6">
+                <h2 class="text-3xl font-bold text-indigo-900">6. Camadas de Sessão e Apresentação</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-pink-100">
+                    <h3 class="font-bold text-pink-700 mb-2">Camada de Sessão (L5)</h3>
+                    <p class="text-sm mb-2">Gerencia o diálogo entre aplicações (Simplex, Half/Full Duplex).</p>
+                    <p class="text-sm">Insere <strong>Checkpoints</strong> (sincronização) para retomar grandes downloads de onde pararam sem recomeçar do zero.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-pink-100">
+                    <h3 class="font-bold text-pink-700 mb-2">Camada de Apresentação (L6)</h3>
+                    <p class="text-sm mb-2">Cuida da sintaxe (formato) e tradução de dados (Ex: ASCII para EBCDIC, Big-endian para Little-endian).</p>
+                    <p class="text-sm">Realiza a <strong>Compressão</strong> (ZIP) e <strong>Criptografia</strong> (SSL/TLS, SSH) antes da aplicação.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TEMA 8 ================= -->
+        <section id="tema8" class="mb-16 scroll-mt-10">
+            <div class="border-l-8 border-blue-500 pl-4 mb-6">
+                <h2 class="text-3xl font-bold text-indigo-900">7. Camada de Aplicação</h2>
+            </div>
+
+            <p class="mb-4">Interage com o usuário. Modelos Cliente-Servidor ou P2P.</p>
+
+            <div class="space-y-4">
+                <!-- DNS -->
+                <details class="bg-white rounded-xl shadow-sm border border-blue-100">
+                    <summary class="font-bold p-4 bg-blue-50 text-blue-900 hover:bg-blue-100 transition rounded-xl">
+                        DNS (Domain Name System) 🖱️
+                    </summary>
+                    <div class="p-6 text-sm">
+                        <p class="mb-2 text-center text-slate-500 italic"></p>
+                        <p class="mb-2">Traduz nomes para IP. Porta 53 (UDP).</p>
+                        <ul class="list-disc pl-5">
+                            <li><strong>Recursiva:</strong> Servidor local busca a resposta final para o cliente.</li>
+                            <li><strong>Iterativa:</strong> Servidor responde com o melhor palpite (próximo servidor a perguntar).</li>
+                            <li><strong>Registros:</strong> A (IPv4), AAAA (IPv6), NS (Name Server), MX (Email), CNAME (Apelido).</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- HTTP -->
+                <details class="bg-white rounded-xl shadow-sm border border-blue-100">
+                    <summary class="font-bold p-4 bg-blue-50 text-blue-900 hover:bg-blue-100 transition rounded-xl">
+                        HTTP e a Web 🖱️
+                    </summary>
+                    <div class="p-6 text-sm">
+                        <p class="mb-2">Protocolo stateless (sem estado), usa <strong>Cookies</strong> para manter sessão.</p>
+                        <ul class="list-disc pl-5">
+                            <li><strong>HTTP/1.0:</strong> Conexão fecha a cada arquivo.</li>
+                            <li><strong>HTTP/1.1:</strong> Conexões persistentes (Keep-alive) e Pipelining.</li>
+                            <li><strong>HTTP/2:</strong> Multiplexação de fluxos no TCP, compressão de cabeçalho.</li>
+                            <li><strong>HTTP/3:</strong> Baseado em QUIC (UDP), zero atraso de bloqueio na cabeça da fila (HOL).</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <!-- Email -->
+                <details class="bg-white rounded-xl shadow-sm border border-blue-100">
+                    <summary class="font-bold p-4 bg-blue-50 text-blue-900 hover:bg-blue-100 transition rounded-xl">
+                        Correio Eletrônico (SMTP, POP3, IMAP) 🖱️
+                    </summary>
+                    <div class="p-6 text-sm grid md:grid-cols-3 gap-4">
+                        <div class="bg-slate-50 p-3 rounded text-center">
+                            <h4 class="font-bold text-blue-700">SMTP</h4>
+                            <p class="text-xs">Para <strong>envio</strong> (Porta 25/587). Empurra (Push) a mensagem do cliente pro servidor e entre servidores.</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded text-center">
+                            <h4 class="font-bold text-blue-700">POP3</h4>
+                            <p class="text-xs">Para <strong>leitura</strong> (Porta 110). Baixa e apaga do servidor. Ideal para 1 dispositivo apenas.</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded text-center">
+                            <h4 class="font-bold text-blue-700">IMAP</h4>
+                            <p class="text-xs">Para <strong>leitura</strong> (Porta 143). Mantém as mensagens no servidor. Sincroniza em vários dispositivos.</p>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Teste Rápido (Cards Interativos CSS) -->
+        <section class="mt-12 bg-indigo-900 p-8 rounded-2xl text-white text-center">
+            <h3 class="text-2xl font-bold mb-6 text-teal-400">⚡ Flashcards de Revisão</h3>
+            <p class="text-sm text-indigo-200 mb-6">Passe o mouse sobre os cards para ver a resposta!</p>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="flashcard h-32 perspective-1000 bg-transparent cursor-pointer group">
+                    <div class="flashcard-inner relative w-full h-full text-center shadow-lg transition-transform duration-500 transform-style-preserve-3d group-hover:rotate-y-180">
+                        <div class="flashcard-front absolute w-full h-full bg-white text-indigo-900 flex items-center justify-center rounded-xl font-bold text-sm px-4">
+                            Qual protocolo converte IP em MAC?
+                        </div>
+                        <div class="flashcard-back absolute w-full h-full bg-teal-500 text-white flex items-center justify-center rounded-xl font-bold text-lg rotate-y-180">
+                            ARP
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="flashcard h-32 perspective-1000 bg-transparent cursor-pointer group">
+                    <div class="flashcard-inner relative w-full h-full text-center shadow-lg transition-transform duration-500 transform-style-preserve-3d group-hover:rotate-y-180">
+                        <div class="flashcard-front absolute w-full h-full bg-white text-indigo-900 flex items-center justify-center rounded-xl font-bold text-sm px-4">
+                            Qual métrica o protocolo OSPF utiliza?
+                        </div>
+                        <div class="flashcard-back absolute w-full h-full bg-teal-500 text-white flex items-center justify-center rounded-xl font-bold text-lg rotate-y-180">
+                            Custo (Banda)
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="flashcard h-32 perspective-1000 bg-transparent cursor-pointer group">
+                    <div class="flashcard-inner relative w-full h-full text-center shadow-lg transition-transform duration-500 transform-style-preserve-3d group-hover:rotate-y-180">
+                        <div class="flashcard-front absolute w-full h-full bg-white text-indigo-900 flex items-center justify-center rounded-xl font-bold text-sm px-4">
+                            Qual protocolo de e-mail APAGA as mensagens após baixar?
+                        </div>
+                        <div class="flashcard-back absolute w-full h-full bg-teal-500 text-white flex items-center justify-center rounded-xl font-bold text-lg rotate-y-180">
+                            POP3
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-16 text-center text-sm text-slate-500 pb-8">
+            <p>Criado para garantir a sua aprovação. 🚀 Bons estudos!</p>
+        </footer>
+
+    </main>
+
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-preserve-3d { transform-style: preserve-3d; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+    </style>
+</body>
+</html>
