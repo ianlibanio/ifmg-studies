@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudo Completo: Redes de Computadores</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f172a',
+                        darker: '#0b1120',
+                        glass: 'rgba(30, 41, 59, 0.7)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1120;
+            color: #f8fafc;
+        }
+        
+        .glass {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+
+        /* Flashcards */
+        .flashcard {
+            perspective: 1000px;
+        }
+        .flashcard-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Accordion transition */
+        .accordion-content {
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        .accordion-content.expanded {
+            max-height: 500px; /* arbitrary large max height */
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col md:flex-row">
+
+    <!-- Sidebar / Navegação -->
+    <aside class="w-full md:w-64 bg-darker border-r border-slate-800 shrink-0 flex flex-col h-auto md:h-screen sticky top-0 z-20">
+        <div class="p-6 border-b border-slate-800 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-blue-500/30">
+                <i class="fas fa-network-wired"></i>
+            </div>
+            <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">NetMastery</h1>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1" id="nav-tabs">
+            <button onclick="switchTab('section-1', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20 transition-all">
+                <i class="fas fa-book-open w-5 text-center"></i> Introdução
+            </button>
+            <button onclick="switchTab('section-2', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+                <i class="fas fa-wave-square w-5 text-center"></i> Camada Física
+            </button>
+            <button onclick="switchTab('section-3', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+                <i class="fas fa-project-diagram w-5 text-center"></i> Camada de Enlace
+            </button>
+            <button onclick="switchTab('section-4', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+                <i class="fas fa-route w-5 text-center"></i> Camada de Rede
+            </button>
+            <button onclick="switchTab('section-5', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+                <i class="fas fa-truck-fast w-5 text-center"></i> Camada de Transporte
+            </button>
+            <button onclick="switchTab('section-6', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+                <i class="fas fa-layer-group w-5 text-center"></i> Camadas Superiores
+            </button>
+            
+            <div class="my-4 border-t border-slate-800"></div>
+            
+            <button onclick="switchTab('section-simulado', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-sm font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400 hover:bg-slate-800 border border-transparent transition-all">
+                <i class="fas fa-vial text-emerald-400 w-5 text-center"></i> Simulado Completo
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto h-screen relative bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-darker to-black p-4 md:p-8">
+        
+        <div class="max-w-5xl mx-auto pb-20">
+            <!-- INÍCIO DO CONTEÚDO DIDÁTICO INJETADO -->
+            <!-- Seção 1: Introdução -->
+<div id="section-1" class="content-section hidden space-y-6">
+    <div class="glass p-8 rounded-2xl shadow-xl border border-white/10 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-purple-500"></div>
+        <h2 class="text-3xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">1. Introdução e Conceitos Básicos</h2>
+        <p class="text-gray-300 leading-relaxed text-lg mb-6">
+            Uma rede de computadores é essencialmente um conjunto de dispositivos autônomos interconectados para o compartilhamento de recursos e troca de informações. O maior exemplo de rede híbrida global é a <strong>Internet</strong>, operando como uma arquitetura fracamente acoplada (peer-to-peer e cliente-servidor).
+        </p>
+
+        <!-- Arquiteturas -->
+        <div class="mb-8 p-5 bg-gray-800/40 rounded-xl border border-gray-700">
+            <h3 class="text-xl font-semibold mb-4 text-blue-300"><i class="fas fa-sitemap mr-2"></i>Arquiteturas de Rede</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-gray-900/50 p-4 rounded-lg">
+                    <strong class="text-white block mb-2">Cliente-Servidor</strong>
+                    <p class="text-sm text-gray-400">Um servidor central concentra os recursos, dados e segurança. Clientes fazem requisições. Vantagem: Controle unificado e alta segurança. Desvantagem: Gargalo central e ponto único de falha.</p>
+                </div>
+                <div class="bg-gray-900/50 p-4 rounded-lg">
+                    <strong class="text-white block mb-2">P2P (Peer-to-Peer)</strong>
+                    <p class="text-sm text-gray-400">Nós pares se conectam diretamente. Todos são clientes e servidores simultaneamente. Vantagem: Escalabilidade orgânica, menos hardware especializado. Desvantagem: Menor segurança e controle.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulação de Topologias -->
+        <h3 class="text-xl font-semibold mb-4 text-white"><i class="fas fa-network-wired mr-2"></i>Laboratório de Topologias Físicas</h3>
+        <p class="text-sm text-gray-400 mb-4">Passe o mouse sobre os dispositivos para ver como a comunicação flui (Simulação interativa).</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <!-- Estrela -->
+            <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700 relative group text-center cursor-pointer hover:border-blue-500 transition-colors">
+                <h4 class="text-white font-bold mb-4">Estrela</h4>
+                <svg width="150" height="150" viewBox="0 0 100 100" class="mx-auto">
+                    <circle cx="50" cy="50" r="10" fill="#3b82f6" /> <!-- Switch/Hub -->
+                    <circle cx="20" cy="20" r="6" fill="#94a3b8" />
+                    <circle cx="80" cy="20" r="6" fill="#94a3b8" />
+                    <circle cx="20" cy="80" r="6" fill="#94a3b8" />
+                    <circle cx="80" cy="80" r="6" fill="#94a3b8" />
+                    <!-- Links -->
+                    <line x1="24" y1="24" x2="44" y2="44" stroke="#475569" stroke-width="2" class="group-hover:stroke-blue-400 transition-all duration-300" />
+                    <line x1="76" y1="24" x2="56" y2="44" stroke="#475569" stroke-width="2" class="group-hover:stroke-blue-400 transition-all duration-300" />
+                    <line x1="24" y1="76" x2="44" y2="56" stroke="#475569" stroke-width="2" class="group-hover:stroke-blue-400 transition-all duration-300" />
+                    <line x1="76" y1="76" x2="56" y2="56" stroke="#475569" stroke-width="2" class="group-hover:stroke-blue-400 transition-all duration-300" />
+                </svg>
+                <p class="text-xs text-gray-400 mt-4">Todos conectados a um ponto central. Se o cabo falha, só o PC cai. Se o Switch falha, a rede toda cai.</p>
+            </div>
+            
+            <!-- Anel -->
+            <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700 relative group text-center cursor-pointer hover:border-purple-500 transition-colors">
+                <h4 class="text-white font-bold mb-4">Anel</h4>
+                <svg width="150" height="150" viewBox="0 0 100 100" class="mx-auto">
+                    <circle cx="50" cy="15" r="6" fill="#94a3b8" />
+                    <circle cx="85" cy="50" r="6" fill="#94a3b8" />
+                    <circle cx="50" cy="85" r="6" fill="#94a3b8" />
+                    <circle cx="15" cy="50" r="6" fill="#94a3b8" />
+                    <!-- Links -->
+                    <path d="M 55 18 Q 75 30 82 45" fill="transparent" stroke="#475569" stroke-width="2" class="group-hover:stroke-purple-400 transition-all duration-300" />
+                    <path d="M 82 55 Q 75 70 55 82" fill="transparent" stroke="#475569" stroke-width="2" class="group-hover:stroke-purple-400 transition-all duration-300" />
+                    <path d="M 45 82 Q 25 70 18 55" fill="transparent" stroke="#475569" stroke-width="2" class="group-hover:stroke-purple-400 transition-all duration-300" />
+                    <path d="M 18 45 Q 25 30 45 18" fill="transparent" stroke="#475569" stroke-width="2" class="group-hover:stroke-purple-400 transition-all duration-300" />
+                </svg>
+                <p class="text-xs text-gray-400 mt-4">Loop fechado (token ring). Um nó repassa o sinal para o próximo. Falha em um nó paralisa o anel se não for redundante.</p>
+            </div>
+
+            <!-- Malha -->
+            <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700 relative group text-center cursor-pointer hover:border-emerald-500 transition-colors">
+                <h4 class="text-white font-bold mb-4">Malha (Mesh)</h4>
+                <svg width="150" height="150" viewBox="0 0 100 100" class="mx-auto">
+                    <circle cx="30" cy="20" r="6" fill="#94a3b8" />
+                    <circle cx="70" cy="20" r="6" fill="#94a3b8" />
+                    <circle cx="30" cy="80" r="6" fill="#94a3b8" />
+                    <circle cx="70" cy="80" r="6" fill="#94a3b8" />
+                    <!-- Links -->
+                    <line x1="36" y1="20" x2="64" y2="20" stroke="#475569" stroke-width="2" class="group-hover:stroke-emerald-400 transition-all duration-300" />
+                    <line x1="36" y1="80" x2="64" y2="80" stroke="#475569" stroke-width="2" class="group-hover:stroke-emerald-400 transition-all duration-300" />
+                    <line x1="30" y1="26" x2="30" y2="74" stroke="#475569" stroke-width="2" class="group-hover:stroke-emerald-400 transition-all duration-300" />
+                    <line x1="70" y1="26" x2="70" y2="74" stroke="#475569" stroke-width="2" class="group-hover:stroke-emerald-400 transition-all duration-300" />
+                    <line x1="34" y1="24" x2="66" y2="76" stroke="#475569" stroke-width="2" class="group-hover:stroke-emerald-400 transition-all duration-300" />
+                    <line x1="66" y1="24" x2="34" y2="76" stroke="#475569" stroke-width="2" class="group-hover:stroke-emerald-400 transition-all duration-300" />
+                </svg>
+                <p class="text-xs text-gray-400 mt-4">Todos se conectam com todos. Imune a ponto único de falha, mas requer (N*(N-1))/2 cabos. Muito custoso.</p>
+            </div>
+
+            <!-- Barramento -->
+            <div class="bg-gray-800/50 p-6 rounded-xl border border-gray-700 relative group text-center cursor-pointer hover:border-yellow-500 transition-colors">
+                <h4 class="text-white font-bold mb-4">Barramento</h4>
+                <svg width="150" height="150" viewBox="0 0 100 100" class="mx-auto">
+                    <line x1="10" y1="50" x2="90" y2="50" stroke="#3b82f6" stroke-width="4" /> <!-- Bus -->
+                    <circle cx="25" cy="20" r="6" fill="#94a3b8" />
+                    <circle cx="50" cy="80" r="6" fill="#94a3b8" />
+                    <circle cx="75" cy="20" r="6" fill="#94a3b8" />
+                    <!-- Links -->
+                    <line x1="25" y1="26" x2="25" y2="48" stroke="#475569" stroke-width="2" class="group-hover:stroke-yellow-400 transition-all duration-300" />
+                    <line x1="50" y1="74" x2="50" y2="52" stroke="#475569" stroke-width="2" class="group-hover:stroke-yellow-400 transition-all duration-300" />
+                    <line x1="75" y1="26" x2="75" y2="48" stroke="#475569" stroke-width="2" class="group-hover:stroke-yellow-400 transition-all duration-300" />
+                </svg>
+                <p class="text-xs text-gray-400 mt-4">Meio compartilhado. Requer CSMA/CD. Fácil de romper: um cabo partido para toda a rede (reflexão de sinal).</p>
+            </div>
+        </div>
+
+        <!-- OSI vs TCP/IP (Accordions Avançados) -->
+        <h3 class="text-2xl font-bold mt-8 mb-4 text-white">Pilhas de Protocolos: OSI vs TCP/IP</h3>
+        <p class="text-sm text-gray-300 mb-4">A maioria das arquiteturas modernas baseia-se no TCP/IP, mas o modelo teórico OSI é universal para didática. Clique para detalhes profundos.</p>
+
+        <div class="space-y-4">
+            <div class="bg-indigo-900/20 border border-indigo-500/30 rounded-lg p-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <strong class="text-indigo-400 text-lg">Aplicação (Camada 7 OSI | 4 TCP/IP)</strong>
+                        <p class="text-sm text-gray-400">Ponto de acesso para o usuário final. Processos de rede, E-mail, Transferência.</p>
+                    </div>
+                </div>
+                <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                    <span class="bg-gray-800 text-gray-300 px-2 py-1 rounded">HTTP/HTTPS</span>
+                    <span class="bg-gray-800 text-gray-300 px-2 py-1 rounded">FTP / TFTP</span>
+                    <span class="bg-gray-800 text-gray-300 px-2 py-1 rounded">SMTP/POP3/IMAP</span>
+                    <span class="bg-gray-800 text-gray-300 px-2 py-1 rounded">DNS / DHCP</span>
+                    <span class="bg-gray-800 text-gray-300 px-2 py-1 rounded">SNMP (Gestão)</span>
+                    <span class="bg-gray-800 text-gray-300 px-2 py-1 rounded">SSH / Telnet</span>
+                </div>
+            </div>
+
+            <div class="bg-purple-900/20 border border-purple-500/30 rounded-lg p-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <strong class="text-purple-400 text-lg">Apresentação (Camada 6 OSI) & Sessão (Camada 5 OSI)</strong>
+                        <p class="text-sm text-gray-400">Absorvidas pela Aplicação no TCP/IP.</p>
+                    </div>
+                </div>
+                <div class="mt-2 text-sm text-gray-300">
+                    <ul class="list-disc ml-5 space-y-1">
+                        <li><strong>Apresentação:</strong> Criptografia (SSL/TLS), Compressão (ZIP), Tradução (EBCDIC/ASCII).</li>
+                        <li><strong>Sessão:</strong> Gerenciamento de tokens (impede processos colidentes), sincronização, controle de diálogo.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-red-900/20 border border-red-500/30 rounded-lg p-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <strong class="text-red-400 text-lg">Transporte (Camada 4)</strong>
+                        <p class="text-sm text-gray-400">Comunicação Fim-a-Fim. Controle de Janela Deslizante (Fluxo).</p>
+                    </div>
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-2 text-sm text-gray-300">
+                    <div class="bg-gray-800 p-2 rounded border-l-2 border-red-500"><strong>TCP:</strong> Orientado a conexão, confiável, retransmite falhas.</div>
+                    <div class="bg-gray-800 p-2 rounded border-l-2 border-orange-500"><strong>UDP:</strong> Sem conexão, rápido, não confiável (Streaming).</div>
+                </div>
+            </div>
+
+            <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-lg p-5">
+                <div>
+                    <strong class="text-emerald-400 text-lg">Rede (Camada 3)</strong>
+                    <p class="text-sm text-gray-400">Roteamento (Dijkstra/OSPF, Bellman-Ford/RIP), Endereçamento IP. PDU: <strong>Pacote / Datagrama</strong>.</p>
+                </div>
+                <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                    <span class="bg-gray-800 text-gray-300 px-2 py-1 rounded border-b border-emerald-500">IPv4 / IPv6</span>
+                    <span class="bg-gray-800 text-gray-300 px-2 py-1 rounded">IPsec (Segurança)</span>
+                    <span class="bg-gray-800 text-gray-300 px-2 py-1 rounded">ICMP (Ping/Erros)</span>
+                    <span class="bg-gray-800 text-gray-300 px-2 py-1 rounded">ARP / RARP</span>
+                </div>
+            </div>
+
+            <div class="bg-blue-900/20 border border-blue-500/30 rounded-lg p-5">
+                <div>
+                    <strong class="text-blue-400 text-lg">Enlace (Camada 2) e Física (Camada 1)</strong>
+                    <p class="text-sm text-gray-400">Camada de Acesso à Rede no TCP/IP. PDU Enlace: <strong>Quadro (Frame)</strong>. PDU Física: <strong>Bits</strong>.</p>
+                </div>
+                <div class="mt-2 text-sm text-gray-300 space-y-2">
+                    <p><strong>Enlace:</strong> Switches, Bridges, CSMA/CD, endereços MAC, detecção de erros locais.</p>
+                    <p><strong>Física:</strong> Hubs, Repetidores, Transmissão crua de sinais ópticos/elétricos, Atenuação.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Seção 2: Camada Física e Sinais -->
+<div id="section-2" class="content-section hidden space-y-6">
+    <div class="glass p-8 rounded-2xl shadow-xl border border-white/10 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-500 to-teal-500"></div>
+        <h2 class="text-3xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-teal-400">2. Camada Física: Sinais e Transmissão</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <!-- Sinais Analógicos vs Digitais -->
+            <div class="bg-gray-800/60 p-6 rounded-xl border border-gray-700">
+                <h3 class="text-lg font-bold text-white mb-4"><i class="fas fa-wave-square text-teal-400 mr-2"></i>Analógico vs Digital</h3>
+                <div class="flex items-center gap-4 mb-4">
+                    <svg width="100" height="50" viewBox="0 0 100 50">
+                        <path d="M 0 25 Q 12 0 25 25 T 50 25 T 75 25 T 100 25" fill="none" stroke="#2dd4bf" stroke-width="3" />
+                    </svg>
+                    <div class="text-sm text-gray-300"><strong>Analógico:</strong> Ondas contínuas (amplitude, frequência, fase). Mais susceptível a ruídos, não pode ser filtrado facilmente após sofrer interferência.</div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <svg width="100" height="50" viewBox="0 0 100 50">
+                        <path d="M 0 40 L 0 10 L 25 10 L 25 40 L 50 40 L 50 10 L 75 10 L 75 40 L 100 40" fill="none" stroke="#a78bfa" stroke-width="3" />
+                    </svg>
+                    <div class="text-sm text-gray-300"><strong>Digital:</strong> Níveis discretos (0 e 1). Menos imune a interferências, pois usa limiares de voltagem claros.</div>
+                </div>
+            </div>
+
+            <!-- Modulação e Multiplexação -->
+            <div class="bg-gray-800/60 p-6 rounded-xl border border-gray-700">
+                <h3 class="text-lg font-bold text-white mb-4"><i class="fas fa-layer-group text-teal-400 mr-2"></i>Modulação e Multiplexação</h3>
+                <ul class="text-sm text-gray-300 space-y-3">
+                    <li><strong>Modulação AM/FM/PM:</strong> Alterar a amplitude, frequência ou fase de uma onda portadora (analógica) para carregar os dados.</li>
+                    <li><strong>Atenuação:</strong> Diminuição progressiva da força do sinal conforme viaja pelo cabo.</li>
+                    <li><strong>Multiplexação TDM (Time Division):</strong> Divide o canal em janelas/fatias de TEMPO. Fatias alternadas entre os emissores.</li>
+                    <li><strong>Multiplexação FDM (Frequency Division):</strong> Divide a BANDA em múltiplas frequências operando simultaneamente (ex: canais de rádio/TV).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Seção 3: Camada de Enlace -->
+<div id="section-3" class="content-section hidden space-y-6">
+    <div class="glass p-8 rounded-2xl shadow-xl border border-white/10">
+        <h2 class="text-3xl font-bold mb-6 text-indigo-400">3. Camada de Enlace e Acesso ao Meio</h2>
+        
+        <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 mb-6">
+            <h3 class="text-xl font-bold text-white mb-4">Equipamentos de Rede por Camada</h3>
+            <table class="w-full text-left text-sm text-gray-300">
+                <thead class="bg-slate-900">
+                    <tr>
+                        <th class="p-3 border-b border-slate-700 rounded-tl-lg">Equipamento</th>
+                        <th class="p-3 border-b border-slate-700">Camada</th>
+                        <th class="p-3 border-b border-slate-700 rounded-tr-lg">Função / Como Age</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-700 bg-slate-800/50">
+                    <tr class="hover:bg-slate-700/50">
+                        <td class="p-3 font-semibold text-white">Hub / Repetidor</td>
+                        <td class="p-3 text-red-400">1 - Física</td>
+                        <td class="p-3">Não filtra nada. Repete o pulso elétrico cego para todas as portas. Forma 1 grande domínio de colisão.</td>
+                    </tr>
+                    <tr class="hover:bg-slate-700/50">
+                        <td class="p-3 font-semibold text-white">Switch / Bridge</td>
+                        <td class="p-3 text-blue-400">2 - Enlace</td>
+                        <td class="p-3">Lê endereços MAC. Monta tabela CAM. Encaminha quadros apenas para a porta correta, quebrando domínios de colisão.</td>
+                    </tr>
+                    <tr class="hover:bg-slate-700/50">
+                        <td class="p-3 font-semibold text-white">Roteador</td>
+                        <td class="p-3 text-emerald-400">3 - Rede</td>
+                        <td class="p-3">Lê IPs. Define melhores rotas entre redes distintas. Quebra domínios de broadcast.</td>
+                    </tr>
+                    <tr class="hover:bg-slate-700/50">
+                        <td class="p-3 font-semibold text-white">Gateway</td>
+                        <td class="p-3 text-purple-400">Todas</td>
+                        <td class="p-3">Traduz completamente protocolos diferentes (ex: rede local Ethernet para X.25 ou SNA). É o "portão de saída" da rede.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 bg-indigo-900/20 border border-indigo-500/30 rounded-xl">
+                <h4 class="text-indigo-300 font-bold mb-2">CSMA/CD (Ethernet Com Fio)</h4>
+                <p class="text-sm text-gray-300 mb-2">Collision Detection. O host "escuta" a rede. Se vazia, transmite. Mas ele mantém o ouvido aberto: se colidir com outro sinal, ele DETECTA, para, avisa a rede inteira (JAM signal) e sorteia um tempo de backoff para tentar novamente.</p>
+            </div>
+            <div class="p-5 bg-blue-900/20 border border-blue-500/30 rounded-xl">
+                <h4 class="text-blue-300 font-bold mb-2">CSMA/CA (Wi-Fi)</h4>
+                <p class="text-sm text-gray-300 mb-2">Collision Avoidance. O host não consegue ouvir e falar ao mesmo tempo no ar. Ele "EVITA" colisões mandando quadros RTS/CTS (Request/Clear to Send) para o AP (Access Point), reservando o canal antes da transmissão de dados real.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Seção 4: Rede e Calculadora Simulação -->
+<div id="section-4" class="content-section hidden space-y-6">
+    <div class="glass p-8 rounded-2xl shadow-xl border border-white/10">
+        <h2 class="text-3xl font-bold mb-6 text-red-400">4. Camada de Rede, IPv4 e Sub-redes</h2>
+
+        <div class="flex flex-col md:flex-row gap-6 mb-6">
+            <div class="flex-1 bg-gray-800/50 p-6 rounded-xl border border-gray-700">
+                <h3 class="text-xl font-bold text-white mb-3">Protocolos e Roteamento</h3>
+                <ul class="space-y-3 text-sm text-gray-300">
+                    <li><strong class="text-red-300">IPv4 e Máscaras:</strong> A máscara divide o IP em "Parte da Rede" e "Parte do Host". O primeiro IP (todos os bits de host 0) é a Rede. O último IP (todos os bits de host 1) é o Broadcast.</li>
+                    <li><strong class="text-red-300">NAT (Network Address Translation):</strong> Permite que vários IPs privados compartilhem um único IP público num roteador (aliviando a falta de IPv4).</li>
+                    <li><strong class="text-red-300">ICMP:</strong> Controle de erros e diagnósticos (Ping, Traceroute). Roda sobre o IP.</li>
+                    <li><strong class="text-orange-300">OSPF (Estado de Enlace):</strong> Inunda LSAs (mapa da rede). Cada nó calcula a árvore com o algoritmo Dijkstra. Sem limite de saltos prático, imune a loops lentos.</li>
+                    <li><strong class="text-orange-300">RIP (Vetor de Distância):</strong> Repassa a tabela completa pros vizinhos a cada 30s. Lento, converge mal e tem limite de 15 saltos (usa Bellman-Ford).</li>
+                </ul>
+            </div>
+
+            <!-- Calculadora de Broadcast Interativa -->
+            <div class="w-full md:w-1/3 bg-slate-900 p-6 rounded-xl border border-red-500/50 flex flex-col justify-center">
+                <h3 class="text-lg font-bold text-red-400 mb-2"><i class="fas fa-calculator mr-2"></i>Simulador de Broadcast</h3>
+                <p class="text-xs text-gray-400 mb-4">Muitas questões pedem cálculo de rede. Teste aqui!</p>
+                
+                <label class="text-xs text-gray-300 mb-1">IP Exemplo:</label>
+                <input type="text" id="sim-ip" value="192.168.10.128" class="bg-gray-800 border border-gray-700 text-white p-2 rounded mb-3 w-full text-sm font-mono">
+                
+                <label class="text-xs text-gray-300 mb-1">Prefixo (/X):</label>
+                <input type="number" id="sim-mask" value="25" min="8" max="30" class="bg-gray-800 border border-gray-700 text-white p-2 rounded mb-4 w-full text-sm font-mono">
+                
+                <button onclick="calculateSubnet()" class="bg-red-600 hover:bg-red-500 text-white font-bold py-2 px-4 rounded transition-colors text-sm w-full mb-4">Calcular Rede e Broadcast</button>
+                
+                <div id="sim-result" class="hidden bg-gray-800 p-3 rounded border border-gray-700 text-xs font-mono space-y-1">
+                    <div>Rede: <span id="sim-net" class="text-emerald-400"></span></div>
+                    <div>Broadcast: <span id="sim-broad" class="text-emerald-400"></span></div>
+                </div>
+
+                <script>
+                    function calculateSubnet() {
+                        const ip = document.getElementById('sim-ip').value;
+                        const mask = parseInt(document.getElementById('sim-mask').value);
+                        
+                        // Basic validation
+                        if(!ip.match(/^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/)) return alert('IP Inválido');
+                        
+                        const parts = ip.split('.').map(Number);
+                        let ipNum = (parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8) | parts[3];
+                        
+                        const maskNum = ~((1 << (32 - mask)) - 1);
+                        const netNum = ipNum & maskNum;
+                        const broadNum = netNum | (~maskNum);
+                        
+                        const toIp = (num) => [
+                            (num >>> 24) & 255,
+                            (num >>> 16) & 255,
+                            (num >>> 8) & 255,
+                            num & 255
+                        ].join('.');
+
+                        document.getElementById('sim-net').innerText = toIp(netNum);
+                        document.getElementById('sim-broad').innerText = toIp(broadNum);
+                        document.getElementById('sim-result').classList.remove('hidden');
+                    }
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Seção 5: Transporte -->
+<div id="section-5" class="content-section hidden space-y-6">
+    <div class="glass p-8 rounded-2xl shadow-xl border border-white/10">
+        <h2 class="text-3xl font-bold mb-6 text-yellow-400">5. Camada de Transporte</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="p-6 bg-gray-800/50 rounded-xl border-l-4 border-yellow-500">
+                <h3 class="text-xl font-bold text-yellow-400 mb-3"><i class="fas fa-handshake mr-2"></i>Controle de Fluxo e Janela Deslizante</h3>
+                <p class="text-sm text-gray-300 mb-2">No TCP, o receptor não pode ser "afogado" de dados. A <strong>Janela Deslizante (Sliding Window)</strong> permite que o transmissor envie vários pacotes de uma vez antes de exigir um ACK (Confirmação).</p>
+                <p class="text-sm text-gray-300">O receptor avisa o tamanho do seu buffer livre na "Janela de Recepção". É um mecanismo primário para manter a comunicação saudável entre máquinas rápidas e lentas.</p>
+            </div>
+            
+            <div class="p-6 bg-gray-800/50 rounded-xl border-l-4 border-red-500">
+                <h3 class="text-xl font-bold text-red-400 mb-3"><i class="fas fa-traffic-light mr-2"></i>Controle de Congestionamento</h3>
+                <p class="text-sm text-gray-300 mb-2">Se roteadores no meio do caminho começarem a descartar pacotes por sobrecarga (Congestionamento da Rede), o TCP age agressivamente.</p>
+                <p class="text-sm text-gray-300">A política no modelo de rede nesses casos é o <strong>descarte de pacotes</strong> nos buffers lotados, forçando as extremidades (TCP) a desacelerarem a janela de emissão.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Seção 6: Camadas Superiores -->
+<div id="section-6" class="content-section hidden space-y-6">
+    <div class="glass p-8 rounded-2xl shadow-xl border border-white/10">
+        <h2 class="text-3xl font-bold mb-6 text-pink-400">6, 7 e 8. Aplicação, Apresentação e Sessão</h2>
+        
+        <p class="text-gray-300 mb-6">Essas camadas lidam intimamente com os programas, conversão de formatos e regras de diálogo.</p>
+
+        <!-- Flashcards extras para protocolos de aplicação -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="flashcard h-32 cursor-pointer group" onclick="this.classList.toggle('flipped')">
+                <div class="flashcard-inner relative w-full h-full text-center transition-transform duration-500" style="transform-style: preserve-3d;">
+                    <div class="flashcard-front absolute w-full h-full bg-slate-800 rounded-xl flex items-center justify-center p-4 shadow-lg border border-pink-500/50 backface-hidden">
+                        <span class="font-bold text-pink-300 text-lg">SMTP</span>
+                    </div>
+                    <div class="flashcard-back absolute w-full h-full bg-slate-700 rounded-xl flex items-center justify-center p-4 shadow-lg border border-gray-600" style="transform: rotateY(180deg); backface-visibility: hidden;">
+                        <span class="text-sm text-gray-200">Protocolo para <strong>ENVIO</strong> (push) de e-mails para servidores.</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flashcard h-32 cursor-pointer group" onclick="this.classList.toggle('flipped')">
+                <div class="flashcard-inner relative w-full h-full text-center transition-transform duration-500" style="transform-style: preserve-3d;">
+                    <div class="flashcard-front absolute w-full h-full bg-slate-800 rounded-xl flex items-center justify-center p-4 shadow-lg border border-pink-500/50 backface-hidden">
+                        <span class="font-bold text-pink-300 text-lg">SSH</span>
+                    </div>
+                    <div class="flashcard-back absolute w-full h-full bg-slate-700 rounded-xl flex items-center justify-center p-4 shadow-lg border border-gray-600" style="transform: rotateY(180deg); backface-visibility: hidden;">
+                        <span class="text-sm text-gray-200">Acesso terminal remoto SEGURO via criptografia (substituiu Telnet).</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flashcard h-32 cursor-pointer group" onclick="this.classList.toggle('flipped')">
+                <div class="flashcard-inner relative w-full h-full text-center transition-transform duration-500" style="transform-style: preserve-3d;">
+                    <div class="flashcard-front absolute w-full h-full bg-slate-800 rounded-xl flex items-center justify-center p-4 shadow-lg border border-pink-500/50 backface-hidden">
+                        <span class="font-bold text-pink-300 text-lg">SNMP</span>
+                    </div>
+                    <div class="flashcard-back absolute w-full h-full bg-slate-700 rounded-xl flex items-center justify-center p-4 shadow-lg border border-gray-600" style="transform: rotateY(180deg); backface-visibility: hidden;">
+                        <span class="text-sm text-gray-200">Usado para <strong>gerenciamento de dispositivos</strong> e monitoramento na rede.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flashcard h-32 cursor-pointer group" onclick="this.classList.toggle('flipped')">
+                <div class="flashcard-inner relative w-full h-full text-center transition-transform duration-500" style="transform-style: preserve-3d;">
+                    <div class="flashcard-front absolute w-full h-full bg-slate-800 rounded-xl flex items-center justify-center p-4 shadow-lg border border-pink-500/50 backface-hidden">
+                        <span class="font-bold text-pink-300 text-lg">DNS</span>
+                    </div>
+                    <div class="flashcard-back absolute w-full h-full bg-slate-700 rounded-xl flex items-center justify-center p-4 shadow-lg border border-gray-600" style="transform: rotateY(180deg); backface-visibility: hidden;">
+                        <span class="text-sm text-gray-200">Tradução de domínios (www.exemplo.com) para endereços IP.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <!-- FIM DO CONTEÚDO DIDÁTICO INJETADO -->
+
+            <!-- SEÇÃO DE SIMULADO -->
+            <div id="section-simulado" class="content-section hidden space-y-6">
+                <div class="glass p-6 md:p-8 rounded-2xl shadow-xl border border-emerald-500/20 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 to-green-500"></div>
+                    <h2 class="text-3xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-green-400">Simulado Master</h2>
+                    <p class="text-gray-400 mb-6">Teste seus conhecimentos com todas as questões disponíveis, separadas por tema.</p>
+
+                    <!-- Filtro de Temas -->
+                    <div class="flex flex-wrap gap-2 mb-8" id="theme-filters">
+                        <!-- Botões de filtro gerados via JS -->
+                    </div>
+
+                    <!-- Lista de Questões -->
+                    <div id="questions-container" class="space-y-6">
+                        <!-- Questões renderizadas via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        // --- 1. NAVEGAÇÃO DE ABAS ---
+        function switchTab(sectionId, btnElement) {
+            // Esconde todas as seções
+            document.querySelectorAll('.content-section').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('fade-in');
+            });
+            
+            // Remove active classes de todos os botões
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-500/10', 'text-blue-400', 'border-blue-500/20');
+                btn.classList.add('text-slate-400', 'border-transparent');
+            });
+
+            // Mostra a seção clicada
+            const target = document.getElementById(sectionId);
+            if(target) {
+                target.classList.remove('hidden');
+                target.classList.add('fade-in');
+            }
+
+            // Ativa o botão
+            if(btnElement) {
+                btnElement.classList.remove('text-slate-400', 'border-transparent');
+                
+                // Se for simulado, estilo verde
+                if(sectionId === 'section-simulado') {
+                    btnElement.classList.add('bg-emerald-500/10', 'border-emerald-500/20');
+                } else {
+                    btnElement.classList.add('bg-blue-500/10', 'text-blue-400', 'border-blue-500/20');
+                }
+            }
+        }
+
+        // --- 2. ACORDEÕES ---
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('i.fa-chevron-down');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                // Pequeno delay para a transição
+                setTimeout(() => content.classList.add('expanded'), 10);
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.remove('expanded');
+                icon.style.transform = 'rotate(0deg)';
+                setTimeout(() => content.classList.add('hidden'), 300);
+            }
+        }
+
+        // Ativar a primeira aba no início
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstSection = document.getElementById('section-1');
+            if(firstSection) {
+                firstSection.classList.remove('hidden');
+                firstSection.classList.add('fade-in');
+            }
+        });
+
+        // --- 3. LÓGICA DO SIMULADO ---
+        const rawQuestions = [
+  {
+    "question": "Qual é o endereço de broadcast da rede 192.168.1.0/24?",
+    "answers": {
+      "a": "192.168.1.254",
+      "b": "192.168.1.1",
+      "c": "192.168.1.0",
+      "d": "192.168.1.255"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual é a função do protocolo TCP na camada de transporte?",
+    "answers": {
+      "a": "Transmissão de dados sem conexão",
+      "b": "Transmissão confiável de dados",
+      "c": "Tradução de endereços IP",
+      "d": "Controle de acesso ao meio"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "O que é uma rede de computadores?",
+    "answers": {
+      "a": "Um conjunto de computadores interconectados para compartilhar recursos",
+      "b": "Um software para edição de texto",
+      "c": "Um único computador isolado",
+      "d": "Um dispositivo de armazenamento externo"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é uma vantagem da transmissão digital sobre a analógica?",
+    "answers": {
+      "a": "Menor largura de banda necessária",
+      "b": "Melhor qualidade de sinal",
+      "c": "Menor custo de implementação",
+      "d": "Maior suscetibilidade a ruído"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual camada do modelo OSI é responsável pela encriptação e compressão de dados?",
+    "answers": {
+      "a": "Transporte",
+      "b": "Apresentação",
+      "c": "Física",
+      "d": "Sessão"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual dos seguintes eventos foi crucial para a evolução dos protocolos de rede?",
+    "answers": {
+      "a": "Introdução do protocolo IPv6",
+      "b": "Criação da World Wide Web",
+      "c": "Desenvolvimento de sistemas operacionais",
+      "d": "Invenção dos computadores pessoais"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Em uma topologia híbrida, quais topologias podem ser combinadas?",
+    "answers": {
+      "a": "Apenas estrela e barramento",
+      "b": "Qualquer combinação de topologias",
+      "c": "Barramento e malha",
+      "d": "Estrela e anel"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "No modelo de referência OSI, a camada responsável por dividir os dados a serem transmitidos em pedaços menores, denominados “quadros”, é a camada:",
+    "answers": {
+      "a": "enlace de dados",
+      "b": "rede",
+      "c": "sessão",
+      "d": "física",
+      "e": "transporte"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Com relação às funções desempenhadas por cada camada do modelo OSI, assinale a única alternativa CORRETA:",
+    "answers": {
+      "a": "A camada de transporte é responsável pelo encaminhamento de dados entre equipamentos que não estão conectados diretamente e pelo endereçamento lógico dos pacotes.",
+      "b": "A camada de rede utiliza a técnica de transmissão positiva com retransmissão para garantir que os dados não serão perdidos ou duplicados.",
+      "c": "A camada de enlace assegura que os dados sejam transmitidos ao equipamento apropriado e converte os dados da camada superior em bits.",
+      "d": "A camada física é responsável pela identificação física de cada equipamento de uma rede local usando, para isso, o endereço físico.",
+      "e": "A camada de enlace mantém o controle do fluxo de dados na comunicação fim-a-fim e permite a requisição de uma comunicação confiável."
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "O que é NAT (Network Address Translation)?",
+    "answers": {
+      "a": "Uma técnica para traduzir endereços IP privados em endereços IP públicos",
+      "b": "Um protocolo de roteamento",
+      "c": "Um método de compressão de dados",
+      "d": "Um serviço de DNS"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é a diferença entre os protocolos TCP e UDP?",
+    "answers": {
+      "a": "UDP é orientado à conexão, TCP não é",
+      "b": "Nenhum deles é orientado à conexão",
+      "c": "Ambos são orientados à conexão",
+      "d": "TCP é orientado à conexão, UDP não é"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual é a principal diferença entre um switch e um hub?",
+    "answers": {
+      "a": "Um switch filtra o tráfego, enquanto um hub retransmite pacotes para todos os dispositivos",
+      "b": "Um hub fornece endereços IP dinâmicos",
+      "c": "Um hub roteia pacotes entre redes diferentes",
+      "d": "Um switch fornece conexão sem fio"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é a diferença entre simplex e duplex em comunicação de dados?",
+    "answers": {
+      "a": "Simplex permite comunicação em ambas as direções, duplex em apenas uma",
+      "b": "Simplex permite comunicação em uma direção por vez, duplex permite em ambas as direções simultaneamente",
+      "c": "Não há diferença entre simplex e duplex",
+      "d": "Simplex é uma comunicação bidirecional, duplex é unidirecional"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Em qual camada do modelo OSI o protocolo SSL/TLS opera?",
+    "answers": {
+      "a": "Física",
+      "b": "Rede",
+      "c": "Apresentação",
+      "d": "Enlace de dados"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "O que é um cabeçalho em um protocolo de rede?",
+    "answers": {
+      "a": "Um protocolo de segurança usado na transmissão de dados",
+      "b": "Um tipo de endereço IP",
+      "c": "A parte do pacote que contém informações de controle e endereço",
+      "d": "A parte do pacote que contém os dados do usuário"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual topologia de rede conecta todos os dispositivos a um ponto central?",
+    "answers": {
+      "a": "Malha",
+      "b": "Anel",
+      "c": "Barramento",
+      "d": "Estrela"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual camada do modelo de referência OSI (do inglês: Open Systems Interconnection) oferece às camadas superiores independência das tecnologias de transmissão e comunicação de dados, usadas para conectar os sistemas e, ainda, é responsável por estabelecer, manter e terminar as conexões?",
+    "answers": {
+      "a": "Camada de sessão",
+      "b": "Camada de apresentação",
+      "c": "Camada de rede",
+      "d": "Camada de transporte",
+      "e": "Camada de enlace de dados"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Considerando o modelo de referência Open Systems Interconnection (OSI), as tarefas de controle de diálogo, gerenciamento de tokens e sincronização cabem à camada de:",
+    "answers": {
+      "a": "Rede",
+      "b": "Sessão",
+      "c": "Aplicação",
+      "d": "Enlace de dados",
+      "e": "Transporte"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "O que é um endereço IP?",
+    "answers": {
+      "a": "Uma ferramenta de diagnóstico de rede",
+      "b": "Uma técnica de criptografia",
+      "c": "Um identificador único para dispositivos em uma rede",
+      "d": "Um protocolo de transferência de arquivos"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual protocolo é usado para comunicação sem conexão na camada de transporte?",
+    "answers": {
+      "a": "TCP",
+      "b": "UDP",
+      "c": "HTTP",
+      "d": "IP"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual é a função principal de um ponto de acesso (access point) em uma rede sem fio?",
+    "answers": {
+      "a": "Monitorar o tráfego de rede",
+      "b": "Conectar dispositivos sem fio a uma rede com fio",
+      "c": "Fornecer endereços IP aos dispositivos",
+      "d": "Proteger a rede contra ataques externos"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "O que é transmissão analógica?",
+    "answers": {
+      "a": "Transmissão de dados usando sinais contínuos",
+      "b": "Transmissão de dados digitais",
+      "c": "Transmissão de dados usando pacotes",
+      "d": "Transmissão de dados usando sinais discretos"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é a principal função do modelo OSI?",
+    "answers": {
+      "a": "Prover um método para a criptografia de dados",
+      "b": "Prover um protocolo para envio de e-mails",
+      "c": "Prover um padrão para a interconexão de sistemas de comunicação",
+      "d": "Prover uma técnica de compressão de dados"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "O que geralmente não é encontrado em um cabeçalho de pacote de rede?",
+    "answers": {
+      "a": "Endereço de destino",
+      "b": "Endereço de origem",
+      "c": "Informação de controle de fluxo",
+      "d": "Dados do usuário"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual é a principal vantagem de uma rede híbrida?",
+    "answers": {
+      "a": "Facilidade de gerenciamento",
+      "b": "Baixo custo de instalação",
+      "c": "Menor número de conexões necessárias",
+      "d": "Combinação de diferentes topologias para maior flexibilidade"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Uma placa de rede pode atuar de forma half-duplex e full-duplex, no entanto, a maioria dos Sistemas Operacionais já realiza essa tarefa. Assinale a alternativa que apresenta a camada do modelo OSI responsável pelo controle de diálogo dos dados.",
+    "answers": {
+      "a": "Enlace",
+      "b": "Rede",
+      "c": "Transporte",
+      "d": "Sessão",
+      "e": "Física"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Pode-se afirmar que o SNMP é um protocolo da camada de:",
+    "answers": {
+      "a": "transporte usado para a transferência básica de arquivos.",
+      "b": "aplicação usado para sincronização dos relógios dos dispositivos de rede.",
+      "c": "rede usado por dispositivos para diagnosticar problemas de comunicação de rede.",
+      "d": "aplicação usado para envio de e-mails.",
+      "e": "aplicação usado para o gerenciamento de dispositivos de rede."
+    },
+    "correctAnswer": "e"
+  },
+  {
+    "question": "Qual é a diferença entre IPv4 e IPv6?",
+    "answers": {
+      "a": "IPv4 usa endereços de 32 bits, enquanto IPv6 usa endereços de 128 bits",
+      "b": "IPv6 é mais rápido que IPv4",
+      "c": "IPv4 é mais rápido que IPv6",
+      "d": "IPv6 é menos seguro que IPv4"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual das opções a seguir é função da camada de transporte?",
+    "answers": {
+      "a": "Roteamento de pacotes",
+      "b": "Controle de fluxo e erro",
+      "c": "Gerenciamento de endereços IP",
+      "d": "Encapsulamento de dados"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual é a função de um roteador em uma rede?",
+    "answers": {
+      "a": "Proteger a rede contra ataques externos",
+      "b": "Gerenciar dispositivos sem fio",
+      "c": "Conectar dispositivos dentro da mesma rede local",
+      "d": "Direcionar pacotes de dados entre redes diferentes"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "O que é largura de banda?",
+    "answers": {
+      "a": "O tempo que um dado leva para ir de um ponto a outro",
+      "b": "O tamanho dos pacotes de dados",
+      "c": "O número de dispositivos conectados em uma rede",
+      "d": "A quantidade de dados que pode ser transmitida em um período de tempo"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual é a principal diferença entre os modelos de referência OSI e TCP/IP?",
+    "answers": {
+      "a": "O modelo TCP/IP é mais novo que o modelo OSI",
+      "b": "O modelo OSI é usado apenas para redes sem fio",
+      "c": "O modelo TCP/IP é mais detalhado que o modelo OSI",
+      "d": "O modelo OSI é um modelo teórico enquanto o modelo TCP/IP é o utilizado pelas redes de computadores"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual dos seguintes NÃO é um objetivo dos protocolos de rede?",
+    "answers": {
+      "a": "Assegurar a integridade dos dados",
+      "b": "Garantir a segurança dos dados transmitidos",
+      "c": "Facilitar a comunicação entre dispositivos",
+      "d": "Controlar a temperatura dos dispositivos de rede"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual topologia de rede é caracterizada pela conexão direta entre todos os dispositivos?",
+    "answers": {
+      "a": "Estrela",
+      "b": "Anel",
+      "c": "Malha",
+      "d": "Barramento"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "O modelo de referência Open Systems Interconnection (OSI) é dividido em sete camadas. Cada uma dessas camadas tem suas respectivas tarefas. Uma das tarefas previstas no modelo OSI é a de transformar um canal de transmissão físico em uma linha que pareça livre de erros de transmissão. Assinale a alternativa que apresenta, corretamente, a camada responsável por essa tarefa.",
+    "answers": {
+      "a": "Camada de rede",
+      "b": "Camada de enlace de dados",
+      "c": "Camada de sessão",
+      "d": "Camada de aplicação",
+      "e": "Camada de apresentação"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Um switch tradicional (simples) e um roteador, ambos no modelo OSI atuam/operam, geralmente, em que camada?",
+    "answers": {
+      "a": "Camada 2 e Camada 1",
+      "b": "Camada 3 e Camada 3",
+      "c": "Camada 4 e Camada 2",
+      "d": "Camada 2 e Camada",
+      "e": "Camada 3 e Camada 2"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual é a função principal da camada de rede no modelo OSI?",
+    "answers": {
+      "a": "Controle de fluxo e erro",
+      "b": "Roteamento de pacotes",
+      "c": "Transmissão física de dados",
+      "d": "Gerenciamento de endereços MAC"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual protocolo é orientado à conexão na camada de transporte?",
+    "answers": {
+      "a": "UDP",
+      "b": "IP",
+      "c": "TCP",
+      "d": "HTTP"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual é a diferença entre uma LAN e uma WAN?",
+    "answers": {
+      "a": "LAN é uma rede local e WAN é uma rede ampla",
+      "b": "LAN usa roteadores e WAN usa switches",
+      "c": "LAN é sem fio e WAN é com fio",
+      "d": "LAN é privada e WAN é pública"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é a principal função da comunicação de dados?",
+    "answers": {
+      "a": "Compressão de dados",
+      "b": "Criptografia de dados",
+      "c": "Transmissão de informações entre dispositivos",
+      "d": "Encapsulamento de dados"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Em qual camada do modelo TCP/IP o protocolo IP opera?",
+    "answers": {
+      "a": "Enlace",
+      "b": "Transporte",
+      "c": "Aplicação",
+      "d": "Internet"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "O que é um protocolo de rede?",
+    "answers": {
+      "a": "Um método de encriptação",
+      "b": "Um conjunto de regras para comunicação de dados",
+      "c": "Um software de monitoramento de rede",
+      "d": "Um dispositivo de hardware para roteamento"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual das seguintes é uma topologia de rede comum nos dias atuais?",
+    "answers": {
+      "a": "Estrela",
+      "b": "Círculo",
+      "c": "Barramento",
+      "d": "Anel"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Acerca do modelo de camadas OSI, assinale a opção que apresenta o nome da camada responsável por realizar o roteamento do pacote de dados até o endereço lógico de destino.",
+    "answers": {
+      "a": "Transporte",
+      "b": "Link de dados",
+      "c": "Aplicação",
+      "d": "Rede",
+      "e": "Sessão"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Considerando o modelo de referência OSI para arquitetura de redes, o formato do quadro e o controle ao nível físico da rede cabem a que camada?",
+    "answers": {
+      "a": "Transporte",
+      "b": "Física",
+      "c": "Enlace",
+      "d": "Rede",
+      "e": "Apresentação"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual protocolo é usado para a resolução de endereços IP em endereços MAC na mesma rede?",
+    "answers": {
+      "a": "ICMP",
+      "b": "UDP",
+      "c": "ARP",
+      "d": "TCP"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual dos seguintes dispositivos opera principalmente na camada de rede do modelo OSI?",
+    "answers": {
+      "a": "Roteador",
+      "b": "Repetidor",
+      "c": "Switch",
+      "d": "Hub"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "O que é atenuação em comunicação de dados?",
+    "answers": {
+      "a": "Compressão de dados para melhorar a transmissão",
+      "b": "Aumento da força do sinal ao longo do tempo",
+      "c": "Diminuição da força do sinal ao longo do tempo",
+      "d": "Amplificação de sinal para transmissão de longa distância"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "No modelo TCP/IP, qual camada é responsável pelo envio de dados entre hosts adjacentes?",
+    "answers": {
+      "a": "Aplicação",
+      "b": "Enlace de dados",
+      "c": "Internet",
+      "d": "Transporte"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual das seguintes organizações é responsável pela padronização de protocolos de rede?",
+    "answers": {
+      "a": "ISO",
+      "b": "IETF",
+      "c": "ANSI",
+      "d": "ICANN"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual é uma desvantagem da topologia em barramento?",
+    "answers": {
+      "a": "Ponto único de falha no cabo principal",
+      "b": "Difícil de expandir",
+      "c": "Manutenção e diagnóstico difíceis",
+      "d": "Todas as alternativas"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Os modelos de referência OSI e TCP/IP possuem semelhanças (são baseados no conceito de uma pilha de protocolos) e diferenças (número de camadas de cada modelo). Em relação às diferenças dos modelos OSI e TCP/IP, analise as afirmações a seguir: I. O modelo TCP/IP foi criado depois do modelo OSI e foi baseado nas funcionalidades dos protocolos desenvolvidos para a Internet.\nII. Os projetistas do modelo OSI o desenvolveram sem conhecimento sobre o funcionamento de cada camada de protocolos.\nIII. O modelo OSI contribuiu para que os conceitos de serviços, interfaces e protocolos fossem diferenciados, uma vez que cada camada realiza serviços para a camada superior.\nIV. O modelo TCP/IP, ou modelo internet, possui quantidade de camadas diferente do modelo OSI. Agora, assinale a alternativa que apresenta a resposta CORRETA:",
+    "answers": {
+      "a": "Apenas I e II estão corretas.",
+      "b": "Apenas I e IV estão corretas",
+      "c": "Apenas III e IV estão corretas",
+      "d": "Apenas II, III e IV estão corretas",
+      "e": "Apenas II e III estão corretas"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "No modelo de referência OSI, a camada de sessão é responsável por permitir que duas aplicações em diferentes computadores estabeleçam uma sessão de comunicação. Sobre a camada de sessão na pilha de protocolos TCP/IP, assinale a alternativa correta.",
+    "answers": {
+      "a": "Esta camada não existe no TCP/IP. Caso os serviços desta camada sejam necessários, é preciso implementá-los na camada de aplicação.",
+      "b": "É dividida em duas no TCP/IP: Início de Sessão e Controle de Sessão.",
+      "c": "É implementada exatamente conforme o modelo de referência OSI, porém o TCP/IP não possui a camada de apresentação, logo esta camada fica entre a camada de aplicação e a camada de transporte.",
+      "d": "O protocolo TCP fica responsável pelo estabelecimento da sessão, a camada de sessão é então, uma subcamada da camada de transporte.",
+      "e": "Tem as mesmas funções que no modelo de referência OSI, porém sua utilização é opcional."
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é a unidade de dados da camada de rede?",
+    "answers": {
+      "a": "Pacote",
+      "b": "Segmento",
+      "c": "Quadro",
+      "d": "Mensagem"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual das seguintes é uma vantagem de usar redes de computadores?",
+    "answers": {
+      "a": "Aumento da redundância",
+      "b": "Compartilhamento de recursos",
+      "c": "Aumento do custo",
+      "d": "Redução da comunicação"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "O que é modulação em telecomunicações?",
+    "answers": {
+      "a": "Processo de alterar uma característica do sinal portador com base no sinal de informação",
+      "b": "Processo de amplificar o sinal",
+      "c": "Processo de dividir o sinal em múltiplos canais",
+      "d": "Processo de combinar múltiplos sinais em um único canal"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Em qual camada do modelo OSI o protocolo HTTP opera?",
+    "answers": {
+      "a": "Transporte",
+      "b": "Rede",
+      "c": "Aplicação",
+      "d": "Física"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Por que a compatibilidade entre diferentes protocolos é importante?",
+    "answers": {
+      "a": "Para permitir a comunicação entre dispositivos de diferentes fabricantes",
+      "b": "Para aumentar a velocidade da internet",
+      "c": "Para reduzir o consumo de energia dos dispositivos",
+      "d": "Para eliminar a necessidade de roteadores"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é uma vantagem da topologia em estrela?",
+    "answers": {
+      "a": "Menor número de conexões necessárias",
+      "b": "Baixo custo de instalação",
+      "c": "Menor complexidade de cablagem",
+      "d": "Facilidade de adicionar novos dispositivos"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Protocolos de redes são padrões definidos que permitem que os computadores se comuniquem. Os protocolos mais utilizados na atualidade são aqueles pertencentes a arquitetura TCP/IP que é dividida em quatro camadas distintas (Aplicação, Transporte, Rede e Acesso a rede). Marque a alternativa que explica de forma CORRETA a função do protocolo SSH da camada de aplicação.",
+    "answers": {
+      "a": "É um serviço de terminal que permite transferência de conteúdo de forma segura utilizando criptografia.",
+      "b": "É um protocolo que converte endereços nominais em endereços IP e vice-versa.",
+      "c": "É utilizado para transferência simples de E-mail.",
+      "d": "Permite o compartilhamento de serviços de diretório em sistemas UNIX.",
+      "e": "Permite a transferência de documentos hipermídia na internet."
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é a função da máscara de sub-rede?",
+    "answers": {
+      "a": "Dividir a rede em sub-redes menores",
+      "b": "Identificar o gateway padrão",
+      "c": "Determinar o endereço de broadcast",
+      "d": "Estabelecer a rota padrão"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é uma vantagem da arquitetura cliente-servidor?",
+    "answers": {
+      "a": "Melhor controle e segurança de dados",
+      "b": "Maior redundância e tolerância a falhas",
+      "c": "Facilidade na adição de novos dispositivos",
+      "d": "Melhor distribuição de carga de trabalho"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Em qual situação o protocolo UDP é preferido ao TCP?",
+    "answers": {
+      "a": "Quando a transmissão em tempo real é crucial",
+      "b": "Quando a correção de erros é requerida",
+      "c": "Quando a confiabilidade é essencial",
+      "d": "Quando o controle de fluxo é necessário"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é a diferença entre um hub e um switch em termos de funcionamento?",
+    "answers": {
+      "a": "Um hub encaminha dados para todos os dispositivos na rede, enquanto um switch encaminha dados apenas para o dispositivo destinatário",
+      "b": "Um hub tem capacidade de filtragem, enquanto um switch não tem",
+      "c": "Um hub é usado para redes sem fio, enquanto um switch é usado para redes com fio",
+      "d": "Um hub funciona na camada de rede, enquanto um switch funciona na camada de enlace"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é a função da camada de sessão no modelo OSI?",
+    "answers": {
+      "a": "Transmissão física de bits",
+      "b": "Gerenciamento de conexões e diálogos entre aplicações",
+      "c": "Encriptação de dados",
+      "d": "Roteamento de pacotes de dados"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Por que os protocolos de rede são importantes na comunicação de dados?",
+    "answers": {
+      "a": "Porque eliminam a necessidade de segurança nas redes",
+      "b": "Porque garantem a padronização e interoperabilidade entre dispositivos diferentes",
+      "c": "Porque reduzem o custo do hardware de rede",
+      "d": "Porque determinam a velocidade máxima da rede"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "O componente de rede que tem as sete camadas do modelo OSI, capaz de conectar redes completamente distintas, como uma rede SNA com uma rede Ethernet local, é denominado:",
+    "answers": {
+      "a": "Virtual LAN",
+      "b": "Bridge",
+      "c": "Hub",
+      "d": "Switch",
+      "e": "Gateway"
+    },
+    "correctAnswer": "e"
+  },
+  {
+    "question": "Qual é a principal diferença entre os protocolos de roteamento de vetor de distância e de estado de enlace?",
+    "answers": {
+      "a": "Apenas os protocolos de estado de enlace são baseados em algoritmos de roteamento distribuídos",
+      "b": "Protocolos de estado de enlace compartilham informações completas da topologia da rede com todos os roteadores",
+      "c": "Protocolos de vetor de distância não enviam informações de roteamento completas periodicamente",
+      "d": "Protocolos de vetor de distância usam tabelas de roteamento estáticas"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual é uma vantagem da arquitetura peer-to-peer?",
+    "answers": {
+      "a": "Maior controle centralizado",
+      "b": "Melhor segurança de dados",
+      "c": "Menor necessidade de hardware especializado",
+      "d": "Menor complexidade de rede"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "O que é multiplexação em comunicação de dados?",
+    "answers": {
+      "a": "Técnica para aumentar a segurança de dados",
+      "b": "Técnica para dividir um canal de comunicação em múltiplos canais",
+      "c": "Técnica para reduzir o tamanho dos pacotes de dados",
+      "d": "Técnica para aumentar a latência"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual é a principal função de um firewall em uma rede de computadores?",
+    "answers": {
+      "a": "Monitorar e filtrar o tráfego de rede para proteger contra acessos não autorizados",
+      "b": "Converter dados entre diferentes protocolos de rede",
+      "c": "Aumentar a largura de banda",
+      "d": "Direcionar pacotes de dados entre redes diferentes"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Em comunicação de dados, o que significa modulação de amplitude?",
+    "answers": {
+      "a": "Variar a frequência do sinal portador",
+      "b": "Variar a amplitude do sinal portador",
+      "c": "Variar a velocidade do sinal portador",
+      "d": "Variar a fase do sinal portador"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual dos seguintes processos ocorre durante o encapsulamento?",
+    "answers": {
+      "a": "Adição de cabeçalhos e trailers aos dados",
+      "b": "Remoção de erros dos dados",
+      "c": "Criptografia dos dados",
+      "d": "Estabelecimento de conexão com o servidor"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "No modelo OSI, dentre vários protocolos, marque a alternativa que possui apenas os protocolos que pertencem à camada de enlace.",
+    "answers": {
+      "a": "RTP, XDR, IEEE 802.1Q",
+      "b": "Ethernet, DCCP, RIP",
+      "c": "Frame relay, HDLC, PPP",
+      "d": "RDIS, ARP, NNTP",
+      "e": "RS-449, FDDI, RARP"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual é o intervalo de endereços IP utilizáveis para a rede 172.16.0.0/12?",
+    "answers": {
+      "a": "172.16.0.1 a 172.31.255.254",
+      "b": "172.16.0.1 a 172.32.254.254",
+      "c": "172.16.0.0 a 172.31.255.255",
+      "d": "172.16.1.0 a 172.31.254.0"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é a principal característica da arquitetura peer-to-peer?",
+    "answers": {
+      "a": "Um dispositivo controla a rede inteira",
+      "b": "Um dispositivo central fornece recursos e serviços",
+      "c": "A rede é composta apenas por servidores",
+      "d": "Todos os dispositivos têm funções iguais e se conectam diretamente entre si"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual campo no cabeçalho TCP garante a confiabilidade dos dados transmitidos?",
+    "answers": {
+      "a": "Porta de origem",
+      "b": "Checksum",
+      "c": "Número de sequência",
+      "d": "Tamanho da janela"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual dispositivo de rede é usado para conectar várias redes locais (LANs) e criar uma rede maior, como uma WAN?",
+    "answers": {
+      "a": "Roteador",
+      "b": "Switch",
+      "c": "Bridge",
+      "d": "Hub"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual é a diferença entre transmissão analógica e digital?",
+    "answers": {
+      "a": "A analógica usa sinais discretos e a digital usa sinais contínuos",
+      "b": "A analógica é menos suscetível a ruídos que a digital",
+      "c": "A digital é mais propensa a interferências que a analógica",
+      "d": "A analógica usa sinais contínuos e a digital usa sinais discretos"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Sobre o modelo de referência OSI, é incorreto afirmar que:",
+    "answers": {
+      "a": "a camada de enlace pode corrigir erros ocorridos na camada física.",
+      "b": "a camada de apresentação pode realizar compressão de dados e uso de criptografia.",
+      "c": "a camada de aplicação está no topo do modelo OSI e é composta de software.",
+      "d": "a camada de sessão é a principal responsável por realizar o roteamento dos pacotes de rede.",
+      "e": "possui sete camadas e a primeira é camada física."
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Dado o endereço IP 192.168.10.128/25, qual é o endereço de broadcast da sub-rede?",
+    "answers": {
+      "a": "192.168.10.254",
+      "b": "192.168.10.255",
+      "c": "192.168.10.129",
+      "d": "192.168.10.127"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual protocolo é comumente usado para comunicação entre cliente e servidor na web?",
+    "answers": {
+      "a": "HTTP",
+      "b": "SMTP",
+      "c": "SNMP",
+      "d": "FTP"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "O que é multiplexação por divisão de tempo (TDM)?",
+    "answers": {
+      "a": "Técnica de dividir o sinal em diferentes códigos",
+      "b": "Técnica de combinar múltiplos sinais em diferentes comprimentos de onda",
+      "c": "Técnica de dividir o sinal em diferentes intervalos de tempo",
+      "d": "Técnica de dividir o sinal em diferentes frequências"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual dispositivo, tipicamente, é utilizado para amplificar ou regenerar sinais de rede ao longo de um cabo longo?",
+    "answers": {
+      "a": "Ponto de acesso",
+      "b": "Repetidor",
+      "c": "Gateway",
+      "d": "Roteador"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual camada do modelo OSI é responsável pela transmissão dos bits de dados?",
+    "answers": {
+      "a": "Física",
+      "b": "Aplicação",
+      "c": "Rede",
+      "d": "Transporte"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "O que é encapsulamento em redes de computadores?",
+    "answers": {
+      "a": "Processo de conversão de dados em sinais elétricos",
+      "b": "Processo de desmontagem de pacotes de dados",
+      "c": "Processo de adicionar informações de controle aos dados",
+      "d": "Processo de conexão física entre dispositivos de rede"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Considerando um protocolo que possui as características: detecção de erros, retransmissão, controle de fluxo e acesso aleatório entre dois nós em um mesmo canal, a camada do modelo OSI que descreve esse protocolo é:",
+    "answers": {
+      "a": "Camada de Enlace",
+      "b": "Camada de Rede",
+      "c": "Camada de Transporte",
+      "d": "Camada Física"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual dispositivo de rede utiliza NAT (Network Address Translation) para permitir que vários dispositivos em uma rede local compartilhem um único endereço IP público?",
+    "answers": {
+      "a": "Access Point",
+      "b": "Bridge",
+      "c": "Roteador",
+      "d": "Switch"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual é uma desvantagem da arquitetura peer-to-peer?",
+    "answers": {
+      "a": "Dificuldade no compartilhamento de recursos",
+      "b": "Menor segurança e controle de dados",
+      "c": "Maior redundância",
+      "d": "Distribuição lenta do conteúdo"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Em TDM (Time Division Multiplexing), como os dados são transmitidos?",
+    "answers": {
+      "a": "Simultaneamente em diferentes comprimentos de onda",
+      "b": "Simultaneamente em diferentes frequências",
+      "c": "Sequencialmente em diferentes códigos",
+      "d": "Sequencialmente em diferentes intervalos de tempo"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual é a principal função de um gateway em uma rede de computadores?",
+    "answers": {
+      "a": "Estabelecer conexões seguras",
+      "b": "Monitorar o tráfego de rede",
+      "c": "Aumentar a largura de banda",
+      "d": "Converter dados entre diferentes protocolos de rede"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual camada do modelo OSI é responsável por garantir a entrega correta e ordenada dos dados ao destinatário final?",
+    "answers": {
+      "a": "Camada de enlace de dados",
+      "b": "Camada de sessão",
+      "c": "Camada de aplicação",
+      "d": "Camada de transporte"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Com relação a redes de computadores e as camadas do modelo OSI, é INCORRETO afirmar que:",
+    "answers": {
+      "a": "Bridges operam na camada de rede, encaminham quadros entre segmentos de LAN com base no endereço MAC de destino.",
+      "b": "Roteadores operam na camada de rede, encaminhando os pacotes para o melhor caminho disponível para um determinado destino.",
+      "c": "Switches operam na camada enlace, analisam o endereço MAC dos quadros e, baseando-se em uma tabela, decidem para qual porta encaminhar.",
+      "d": "Hubs operam na camada física, repetindo qualquer sinal elétrico recebido em todas as demais portas.",
+      "e": "Repetidores operam na camada física, recebendo um sinal de entrada, regenerando-o e enviando-o para a porta de saída."
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Qual protocolo de roteamento usa o algoritmo Bellman-Ford para determinar a melhor rota?",
+    "answers": {
+      "a": "EIGRP",
+      "b": "BGP",
+      "c": "OSPF",
+      "d": "RIP"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "O que é uma arquitetura de rede?",
+    "answers": {
+      "a": "Um protocolo de roteamento usado para interconectar redes",
+      "b": "Um serviço de configuração de rede automática",
+      "c": "Um conjunto de protocolos de comunicação",
+      "d": "Um esquema de design que define a estrutura e a operação de uma rede"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Em TCP, o que significa a técnica de \"janela deslizante\"?",
+    "answers": {
+      "a": "Mecanismo de controle de fluxo",
+      "b": "Método de encriptação",
+      "c": "Protocolo de roteamento",
+      "d": "Processo de encapsulamento de dados"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "O que é um protocolo de roteamento dinâmico?",
+    "answers": {
+      "a": "Um protocolo para comunicação de dados sem fio",
+      "b": "Um protocolo que usa tabelas de roteamento fixas",
+      "c": "Um protocolo que atualiza automaticamente as tabelas de roteamento",
+      "d": "Um protocolo para criptografia de dados"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual dos seguintes é um protocolo da camada de aplicação?",
+    "answers": {
+      "a": "Ethernet",
+      "b": "IP",
+      "c": "TCP",
+      "d": "HTTP"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Nas redes de computadores, existem diversas políticas de prevenção de congestionamento. Na camada de rede do modelo OSI, a doutrina adequada é a política de:",
+    "answers": {
+      "a": "confirmação",
+      "b": "cache fora de ordem",
+      "c": "retransmissão",
+      "d": "descarte de pacotes",
+      "e": "controle de fluxo"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual algoritmo de roteamento é utilizado pelo protocolo OSPF?",
+    "answers": {
+      "a": "Path Vector",
+      "b": "Bellman-Ford",
+      "c": "Dijkstra",
+      "d": "Distance Vector"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual é a principal característica da arquitetura cliente-servidor?",
+    "answers": {
+      "a": "A rede é composta apenas por servidores",
+      "b": "Todos os dispositivos se conectam diretamente entre si sem um servidor central",
+      "c": "Todos os dispositivos têm funções iguais na rede",
+      "d": "Um dispositivo central fornece recursos e serviços para outros dispositivos na rede"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "O que significa “banda larga” em telecomunicações?",
+    "answers": {
+      "a": "Conexão que usa múltiplos canais de comunicação",
+      "b": "Qualquer conexão à internet",
+      "c": "Conexão com capacidade de transmissão superior a conexões discadas",
+      "d": "Conexão que permite transmissão simultânea de voz e dados"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual camada do modelo OSI é responsável pelo roteamento de pacotes?",
+    "answers": {
+      "a": "Rede",
+      "b": "Transporte",
+      "c": "Enlace de dados",
+      "d": "Física"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "No modelo de referência ISO/OSI, qual camada torna possível a comunicação entre computadores com diferentes representações de dados?",
+    "answers": {
+      "a": "Transporte",
+      "b": "Representação",
+      "c": "Aplicação",
+      "d": "Apresentação",
+      "e": "Sessão"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Por que é importante usar protocolos seguros em redes?",
+    "answers": {
+      "a": "Para garantir a integridade dos dados durante a transmissão",
+      "b": "Para melhorar a interoperabilidade entre diferentes dispositivos",
+      "c": "Para minimizar a latência nas comunicações de rede",
+      "d": "Para aumentar a eficiência no uso da largura de banda"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Para a rede 10.0.0.0/8, qual é o intervalo de endereços IP utilizáveis?",
+    "answers": {
+      "a": "10.0.0.0 a 10.255.255.255",
+      "b": "10.0.0.1 a 10.255.255.254",
+      "c": "10.0.0.1 a 10.0.0.254",
+      "d": "10.0.0.1 a 10.0.255.254"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Em cada camada do TCP/IP, pode-se ter vários protocolos operando e, dessa forma, o TCP/IP não é o nome de um único protocolo, mas sim de um conjunto (pilha) de protocolos. Pode-se indicar que são protocolos das camadas de transporte, de rede e de aplicação, respectivamente:",
+    "answers": {
+      "a": "ICMP, UDP, FTP",
+      "b": "UDP, SCTP, DNS",
+      "c": "ICMP, TCP, SMTP",
+      "d": "TCP, ARP, SMTP",
+      "e": "TCP, ICMP, SONET"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual é o endereço de broadcast da rede 192.168.0.0/16?",
+    "answers": {
+      "a": "192.168.1.255",
+      "b": "192.168.0.255",
+      "c": "192.168.255.255",
+      "d": "192.168.0.0"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Qual modelo de referência é usado como base para a maioria das arquiteturas de redes modernas?",
+    "answers": {
+      "a": "Modelo Ethernet",
+      "b": "Modelo TCP/IP",
+      "c": "Modelo ATM",
+      "d": "Modelo OSI"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Qual é uma característica da topologia em anel?",
+    "answers": {
+      "a": "Todos os dispositivos são conectados a um único ponto central",
+      "b": "Todos os dispositivos são conectados linearmente",
+      "c": "Todos os dispositivos são conectados em um loop fechado",
+      "d": "Todos os dispositivos se comunicam sem fio"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Relacione a coluna 1 à coluna 2, associando as camadas da arquitetura TCP/IP aos protocolos de rede. Coluna 1 - Camadas\n1. Física\n2. Enlace de dados\n3. Rede\n4. Transporte\n5. Aplicação Coluna 2 - Protocolos\n( ) RSVP\n( ) TLS\n( ) IPSec\n( ) NDP\n( ) DNS",
+    "answers": {
+      "a": "4, 4, 4, 2 e 4",
+      "b": "4, 5, 3, 2 e 5",
+      "c": "5, 5, 3, 2 e 5",
+      "d": "4, 5, 3, 3 e 5",
+      "e": "5, 4, 4, 2 e 4"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Qual é a função principal do protocolo ICMP na camada de Internet do modelo TCP/IP?",
+    "answers": {
+      "a": "Gerenciamento de sessões",
+      "b": "Transferência de arquivos",
+      "c": "Criptografia de dados",
+      "d": "Envio de mensagens de erro e controle"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "O que é um switch e qual é a sua função em uma rede local?",
+    "answers": {
+      "a": "Dispositivo que conecta dispositivos e filtra tráfego de rede",
+      "b": "Dispositivo que retransmite pacotes para todos os dispositivos da rede",
+      "c": "Dispositivo que fornece endereços IP dinâmicos",
+      "d": "Dispositivo que roteia pacotes entre redes diferentes"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Algumas funcionalidades previstas no RMOSI/ISO não foram implementadas na arquitetura TCP/IP como, por exemplo, criptografia, compressão e controle de sessão. Na maioria das vezes estas funcionalidades ficaram a cargo dos aplicativos. Em quais camadas do RM-OSI/ISO estas funcionalidades estavam previstas?",
+    "answers": {
+      "a": "Aplicação e Sessão",
+      "b": "Apresentação e Sessão",
+      "c": "Apresentação e Transporte",
+      "d": "Sessão e Transporte",
+      "e": "Apresentação e Aplicação"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Com relação aos conceitos de Redes de Computadores, a respeito do modelo TCP/IP, analise as seguintes afirmativas: I. Quando foram criadas as redes de rádio e satélite, começaram a surgir problemas com os protocolos existentes, o que forçou a criação de uma nova arquitetura de referência. Desse modo, a habilidade para conectar várias redes de maneira uniforme foi um dos principais objetivos de projeto, desde o início. Mais tarde, essa arquitetura ficou conhecida como Modelo de Referência TCP/IP, graças a seus dois principais protocolos.\nII. No modelo TCP/IP, a camada localizada acima da camada inter-redes é chamada camada de transporte. A finalidade dessa camada é permitir que as entidades pares dos hosts de origem e de destino mantenham uma conversação, exatamente como acontece na camada de transporte OSI.\nIII. Os modelos de referência OSI e TCP/IP têm muito em comum. Os dois se baseiam no conceito de uma pilha de protocolos independentes. Além disso, as camadas têm praticamente as mesmas funções. Por exemplo, em ambos os modelos estão presentes as camadas que englobam até a camada de transporte para oferecer um serviço de transporte fim a fim independente da rede a processos que desejam se comunicar.\nIV. O modelo TCP/IP não tem as camadas de sessão e de apresentação. Como não foi percebida qualquer necessidade, elas não foram incluídas. A experiência com o modelo OSI demonstrou a correção dessa tese: elas são pouco usadas na maioria das aplicações. A sequência correta é:",
+    "answers": {
+      "a": "Apenas as assertivas I e III estão corretas.",
+      "b": "Apenas as assertivas I, II, III estão corretas.",
+      "c": "As assertivas I, II, III e IV estão corretas.",
+      "d": "Apenas as assertivas II e III estão corretas.",
+      "e": "Todas as alternativas estão corretas."
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "O equipamento de interconexão de redes de computadores que trabalha somente na camada física (MR-OSI) é o:",
+    "answers": {
+      "a": "Gateway",
+      "b": "Bridge",
+      "c": "Switch",
+      "d": "HUB",
+      "e": "Roteador"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Tanto o modelo OSI quanto o TPC/IP incluem uma camada de rede que fornece diversos serviços, EXCETO:",
+    "answers": {
+      "a": "Lidar com a fragmentação de pacotes.",
+      "b": "Garantia de entrega confiável dos pacotes.",
+      "c": "Controle de congestionamento. Responsabilidade esta compartilhada com a camada de transporte.",
+      "d": "Empacotamento das mensagens: encapsulando na origem e desencapsulando no destino.",
+      "e": "Roteamento e encaminhamento dos pacotes de dados."
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Quanto ao Modelo OSI, assinale a alternativa que apresenta a sequência correta desde da camada mais baixa até a mais alta: A. Camada de sessão. \nB. Camada de rede. \nC. Camada física. \nD. Camada de enlace de dados. \nE. Camada de aplicação. \nF. Camada de apresentação. \nG. Camada de transporte.",
+    "answers": {
+      "a": "C D B G F A E",
+      "b": "C D B G A F E",
+      "c": "C D B G A E F",
+      "d": "C D G B A E F"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Sobre modelo de referência OSI (Open Systems Interconnection), marque a alternativa que NÃO corresponde a uma de suas camadas:",
+    "answers": {
+      "a": "Aplicação",
+      "b": "Apresentação",
+      "c": "Transporte",
+      "d": "Datagrama",
+      "e": "Sessão"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Sobre o modelo de referência teórico OSI (Open Systems Interconnection) é FALSO afirmar que:",
+    "answers": {
+      "a": "A camada de enlace é responsável por verificar se o meio onde os quadros serão transmitidos está disponível e pode ser usado.",
+      "b": "Pode ser representado através de sete camadas.",
+      "c": "A camada de rede é responsável pelo endereçamento lógico dos pacotes de dados e também pela tradução de endereços lógicos em endereços físicos.",
+      "d": "A camada de aplicação, também conhecida por camada de tradução, converte o dado recebido pela camada de transporte para a camada de sessão.",
+      "e": "Uma das funções da camada de transporte é verificar se houve perda de pacotes."
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "A camada do modelo OSI/ISO que é responsável por conversão de formatos, descompactação, codificação e decodificação de dados é a camada de:",
+    "answers": {
+      "a": "enlace de dados",
+      "b": "física",
+      "c": "aplicação",
+      "d": "sessão",
+      "e": "apresentação"
+    },
+    "correctAnswer": "e"
+  },
+  {
+    "question": "Quanto ao modelo OSI, o mesmo serve como referência para a comunicação entre os computadores e",
+    "answers": {
+      "a": "o modelo OSI é um protocolo da camada de rede que realiza a comunicação entre as máquinas através do endereço IP.",
+      "b": "conhecer seu conceito permite vasculhar a rede com softwares específicos e descobrir em qual camada e qual protocolo de determinada camada pode estar causando algum problema na rede, auxiliando na resolução de problemas.",
+      "c": "tem o mesmo significado de arquitetura TCP/IP, com a mesma quantidade de camadas e só servem de forma prática, na fabricação de equipamentos.",
+      "d": "é possível observar os comportamentos dos protocolos de rede nas diversas camadas do modelo OSI através de ferramentas que farejam a rede.",
+      "e": "conhecer seu conceito não ajuda em nada na solução de problemas práticos nas redes de computadores, pois trata-se de um assunto exclusivamente teórico."
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Em que cenário o protocolo OSPF pode ter problemas de convergência lenta e como isso pode ser resolvido?",
+    "answers": {
+      "a": "Redes sem loops; implementar STP",
+      "b": "Redes sem redundância; adicionar links de backup",
+      "c": "Redes com muitos caminhos alternativos; ajustar o intervalo de hello e dead",
+      "d": "Redes pequenas; usar RIP como alternativa"
+    },
+    "correctAnswer": "c"
+  },
+  {
+    "question": "Quando surgiram as primeiras redes de computadores, os equipamentos de um mesmo fabricante podiam se comunicar entre si, porém equipamentos de fabricantes diferentes não possuíam essa capacidade. Para quebrar essa barreira foi criado o modelo de referência OSI, uma tentativa de estabelecer um padrão que fosse seguido por todos os fabricantes. O modelo OSI, divide a comunicação em sete camadas, cujas funções são: I - Definir e gerenciar o endereço lógico da rede.\nII - Acomodar os pacotes em quadros através do processo de encapsulamento.\nIII - Tratar da semântica, compressão/descompressão, criptografia e tradução de dados.\nIV - Gerenciar o diálogo entre as portas lógicas e manter a separação dos dados de diferentes aplicações.\nV - Prover interface com o usuário.\nVI - Movimentar os bits entre as portas e definir interfaces, especificações elétricas e de pinagem dos cabos.\nVII - Prover uma comunicação confiável (ou não) e executar checagem de erros antes da retransmissão dos segmentos. As camadas que desempenham cada uma das funções descritas são RESPECTIVAMENTE:",
+    "answers": {
+      "a": "Transporte, Aplicação, Sessão, Apresentação, Rede, Enlace, Física.",
+      "b": "Rede, Transporte, Sessão, Apresentação, Aplicação, Física, Enlace.",
+      "c": "Enlace, Aplicação, Transporte, Sessão, Física, Rede, Apresentação.",
+      "d": "Rede, Enlace, Apresentação, Sessão, Aplicação, Física, Transporte.",
+      "e": "Transporte, Rede, Apresentação, Física, Aplicação, Sessão, Enlace."
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "A abertura e o fechamento da comunicação entre dois dispositivos no modelo OSI é de responsabilidade da camada de:",
+    "answers": {
+      "a": "rede",
+      "b": "sessão",
+      "c": "apresentação",
+      "d": "transporte",
+      "e": "aplicação"
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "Paulo, analista de sistemas da empresa X, fez a especificação para interligar as LANs dos setores financeiro e jurídico da empresa. Ele definiu que a interligação deve utilizar um equipamento que atue na camada de rede do modelo OSI. Assim, a empresa deve adquirir um:",
+    "answers": {
+      "a": "roteador",
+      "b": "gateway",
+      "c": "switch",
+      "d": "repetidor",
+      "e": "hub"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Sobre as camadas do Modelo OSI, julgue as afirmações abaixo: I. A camada de enlace fornece informações sobre os endereços físicos de origem e destino.\nII. A camada de enlace pega os pacotes oriundos da camada de transporte e os transforma em quadros, na rede Ethernet o tamanho é variável.\nIII. A camada física pega os quadros enviados pela camada de enlace e os transforma em sinais compatíveis com o meio óptico (convertendo-os em sinais luminosos).\nIV. A camada de aplicação é responsável pela criptografia e compressão dos dados.\nV. A camada de rede é responsável pela tradução de endereços lógicos em endereços físicos. Estão CORRETAS, apenas, as proposições",
+    "answers": {
+      "a": "I, III e V",
+      "b": "I, II e IV",
+      "c": "II, III e V",
+      "d": "III e IV",
+      "e": "I e IV"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "O IPsec é um protocolo de segurança que opera na camada:",
+    "answers": {
+      "a": "7 do modelo OSI, que é a camada de aplicação.",
+      "b": "3 do modelo OSI, que é a camada de rede.",
+      "c": "5 do modelo OSI, que é a camada de sessão.",
+      "d": "4 do modelo OSI, que é a camada de transporte.",
+      "e": "6 do modelo OSI, que é a camada de apresentação."
+    },
+    "correctAnswer": "b"
+  },
+  {
+    "question": "O Modelo OSI (Open Systems Interconnection) foi criado em 1971 e lançado em 1984. Ele corresponde a um modelo de redes de computadores tido, até os dias de hoje, como referência e amplamente utilizado, principalmente, para o estudo didático de redes. O modelo OSI é composto por 7 camadas. Com relação ao modelo OSI, qual é a camada responsável por utilizar protocolos de transmissão fim-a-fim como TCP e UDP?",
+    "answers": {
+      "a": "Camada de Enlace",
+      "b": "Camada de Apresentação",
+      "c": "Camada de Rede",
+      "d": "Camada de Aplicação.",
+      "e": "Camada de Transporte"
+    },
+    "correctAnswer": "e"
+  },
+  {
+    "question": "Segundo o modelo OSI (Open Systems Interconnection), é função da camada de apresentação:",
+    "answers": {
+      "a": "Criptografia",
+      "b": "Sincronização",
+      "c": "Controle da conexão",
+      "d": "Controle de erros",
+      "e": "Provimento de serviços ao usuário"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "No modelo de referência ISO/OSI, qual camada deve gerenciar tokens, impedindo que duas partes tentem executar, ao mesmo tempo, a mesma operação crítica?",
+    "answers": {
+      "a": "Sessão",
+      "b": "Transporte",
+      "c": "Aplicação",
+      "d": "Sincronização",
+      "e": "Apresentação"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "O modelo TCP/IP, possibilita que equipamentos de diferentes tecnologias, fabricantes e finalidades possam se entender ao padronizar todas as comunicações de rede, principalmente, as comunicações na web. Relacione as camadas com as suas devidas informações básicas e marque o item CORRETO com base nessa relação: I. Aplicação.\nII. Transporte.\nIII. Internet.\nIV. Enlace de dados. ( ) Há conexão de dados confiáveis entre dois dispositivos, podendo os dados serem transmitidos pela rede, conforme o uso, prioridade ou criticidade.\n( ) Sua responsabilidade se encontra pelo roteamento ou controle dos pacotes em relação à origem e ao destino.\n( ) É ligado à execução de programas e até interação por parte do usuário como uso de mensagens.\n( ) As tecnologias, como Wi-Fi e Ethernet, trabalham ativamente nesta camada, pois lida com as partes físicas de envio e recebimento de dados.",
+    "answers": {
+      "a": "II, III, I, IV",
+      "b": "II, I, IV, III",
+      "c": "I, IV, III, II",
+      "d": "III, II, IV, I",
+      "e": "I, II, III, IV."
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "Na arquitetura TCP/IP, é responsável por permitir que os hosts enviem pacotes para qualquer rede e garantir que esses dados cheguem ao seu destino final:",
+    "answers": {
+      "a": "a camada de aplicação",
+      "b": "o protocolo TCP",
+      "c": "o protocolo UDP",
+      "d": "a camada Internet",
+      "e": "a camada de enlace"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "No modelo de referência OSI, o controle de congestionamento de tráfego e a compressão dos dados para reduzir o tamanho dos pacotes enviados, são realizados, respectivamente, pelas camadas:",
+    "answers": {
+      "a": "transporte e sessão",
+      "b": "transporte e apresentação",
+      "c": "rede e apresentação",
+      "d": "enlace e transporte",
+      "e": "rede e transporte"
+    },
+    "correctAnswer": "e"
+  },
+  {
+    "question": "Segundo TANENBAUM o Modelo de referência OSI possui sete camadas, qual camada possui sua característica descrita corretamente?",
+    "answers": {
+      "a": "Camada Física tem como tarefa transformar um canal de transmissão burro em uma linha que pareça livre de erros.",
+      "b": "Camada de Transporte controla a operação da sub-rede.",
+      "c": "Camada de Enlace de Dados trata de transmitir bits brutos por um canal de comunicação.",
+      "d": "Camada de Aplicação contém uma série de protocolos comumente necessários aos usuários, um exemplo é o HTTP.",
+      "e": "Camada de sessão está relacionada à sintaxe e à semântica das informações transmitidas."
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "Sobre o modelo de referência ISO/OSI, marque V para as afirmativas verdadeiras e F para as falsas. ( ) A camada de apresentação está relacionada à sintaxe e à semântica das informações transmitidas.\n( ) A camada de sessão permite que os usuários de diferentes máquinas estabeleçam sessões entre eles.\n( ) A camada de aplicação transforma um canal de transmissão bruta em uma linha que pareça livre de erros de transmissão.\n( ) A camada física trata de transmissão dos bits brutos por um canal de comunicação. Assinale a sequência correta.",
+    "answers": {
+      "a": "V, F, V, F",
+      "b": "F, F, V, F",
+      "c": "F, V, F, V",
+      "d": "V, V, F, V"
+    },
+    "correctAnswer": "d"
+  },
+  {
+    "question": "No Modelo de Referência OSI/ISO, cada uma das sete camadas executa uma função específica, como a física que é responsável pelas especificações de hardware. As tarefas de conversão entre caracteres ASCII e EBCDIC, criptografia, compressão e descompressão de dados, são funções executadas pela camada:",
+    "answers": {
+      "a": "apresentação",
+      "b": "aplicação",
+      "c": "rede",
+      "d": "transporte",
+      "e": "enlace"
+    },
+    "correctAnswer": "a"
+  },
+  {
+    "question": "O Modelo OSI é dividido em 7 camadas. Cabe a esta camada, resolver os problemas causados por quadros danificados, perdidos ou duplicados. É também tarefa desta camada impedir que um transmissor rápido afogue um receptor lento com dados, por meio de algum mecanismo regulador de tráfego. Esta definição diz respeito a:",
+    "answers": {
+      "a": "Camada de apresentação",
+      "b": "Camada de sessão",
+      "c": "Camada de transporte",
+      "d": "Camada de rede",
+      "e": "Camada de enlace"
+    },
+    "correctAnswer": "e"
+  },
+  {
+    "question": "Qual protocolo opera na camada de rede?",
+    "answers": {
+      "a": "IP",
+      "b": "UDP",
+      "c": "TCP",
+      "d": "HTTP"
+    },
+    "correctAnswer": "a"
+  }
+];
+        
+        let questionsCategorized = {};
+        let currentTheme = 'Todos';
+
+        function categorizeQuestions(data) {
+            const categories = {
+                'Camada Física': ['física', 'analógico', 'digital', 'sinal', 'cabo', 'fibra', 'atenuação', 'modulação', 'multiplexação'],
+                'Camada de Enlace': ['enlace', 'mac', 'csma', 'colisão', 'switch', 'ethernet', 'quadro', 'vlan', 'arp', 'hub'],
+                'Camada de Rede': ['rede', 'ip', 'roteador', 'roteamento', 'nat', 'ipv4', 'ipv6', 'icmp', 'sub-rede', 'broadcast', 'bgp', 'ospf', 'rip'],
+                'Camada de Transporte': ['transporte', 'tcp', 'udp', 'porta', 'segmento', 'conexão', 'janela'],
+                'Camadas Superiores': ['sessão', 'apresentação', 'aplicação', 'http', 'dns', 'smtp', 'ftp', 'ssh', 'ssl', 'tls', 'e-mail'],
+                'Geral / Conceitos Básicos': [] // default
+            };
+
+            const result = { 'Todos': data };
+            Object.keys(categories).forEach(k => result[k] = []);
+
+            data.forEach(q => {
+                let assigned = false;
+                const textToSearch = (q.question + " " + JSON.stringify(q.answers)).toLowerCase();
+                
+                for (const [theme, keywords] of Object.entries(categories)) {
+                    if (theme === 'Geral / Conceitos Básicos') continue;
+                    
+                    if (keywords.some(kw => textToSearch.includes(kw))) {
+                        result[theme].push(q);
+                        assigned = true;
+                        break;
+                    }
+                }
+                if (!assigned) {
+                    result['Geral / Conceitos Básicos'].push(q);
+                }
+            });
+
+            return result;
+        }
+
+        function renderThemeFilters() {
+            const container = document.getElementById('theme-filters');
+            container.innerHTML = '';
+            
+            Object.keys(questionsCategorized).forEach(theme => {
+                const count = questionsCategorized[theme].length;
+                if (count === 0) return;
+
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 rounded-full text-sm font-medium transition-colors border ${currentTheme === theme ? 'bg-emerald-600 text-white border-emerald-500' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'}`;
+                btn.innerHTML = `${theme} <span class="ml-2 bg-black/30 px-2 py-0.5 rounded-full text-xs">${count}</span>`;
+                btn.onclick = () => {
+                    currentTheme = theme;
+                    renderThemeFilters();
+                    renderQuestions();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            const list = questionsCategorized[currentTheme];
+            
+            if (list.length === 0) {
+                container.innerHTML = '<p class="text-slate-400">Nenhuma questão encontrada para este tema.</p>';
+                return;
+            }
+
+            list.forEach((q, index) => {
+                // Se a questão não tiver ID próprio, usar o index
+                const qId = `q_${currentTheme.replace(/[^a-zA-Z]/g,'')}_${index}`;
+                
+                const qDiv = document.createElement('div');
+                qDiv.className = 'bg-slate-800/40 border border-slate-700 rounded-xl p-5 fade-in';
+                
+                // Cabeçalho da questão
+                let html = `<h3 class="text-lg font-medium text-white mb-4"><span class="text-emerald-400 mr-2">Q${index+1}.</span> ${q.question}</h3>`;
+                
+                // Alternativas
+                html += `<div class="space-y-2 mb-4">`;
+                for (const [key, value] of Object.entries(q.answers)) {
+                    html += `
+                        <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-700/50 hover:bg-slate-700/50 cursor-pointer transition-colors" id="label_${qId}_${key}">
+                            <div class="pt-0.5">
+                                <input type="radio" name="${qId}" value="${key}" class="w-4 h-4 text-emerald-500 bg-slate-900 border-slate-600 focus:ring-emerald-500 focus:ring-offset-slate-900" onchange="checkAnswer('${qId}', '${key}', '${q.correctAnswer}', \`${value.replace(/`/g, "'")}\`)">
+                            </div>
+                            <div class="flex-1">
+                                <span class="font-bold text-slate-400 mr-2">${key.toUpperCase()})</span>
+                                <span class="text-slate-300">${value}</span>
+                            </div>
+                        </label>
+                    `;
+                }
+                html += `</div>`;
+                
+                // Feedback container (escondido inicialmente)
+                html += `
+                    <div id="feedback_${qId}" class="hidden p-4 rounded-lg mt-4 text-sm font-medium flex items-start gap-3">
+                    </div>
+                `;
+
+                qDiv.innerHTML = html;
+                container.appendChild(qDiv);
+            });
+        }
+
+        // Função chamada ao selecionar uma alternativa
+        window.checkAnswer = function(qId, selectedKey, correctKey, correctValue) {
+            // Desabilita os radios
+            document.querySelectorAll(`input[name="${qId}"]`).forEach(input => {
+                input.disabled = true;
+            });
+
+            // Reseta cores dos labels
+            document.querySelectorAll(`[id^="label_${qId}_"]`).forEach(label => {
+                label.classList.remove('bg-emerald-900/30', 'border-emerald-500/50', 'bg-red-900/30', 'border-red-500/50', 'hover:bg-slate-700/50');
+            });
+
+            const feedbackDiv = document.getElementById(`feedback_${qId}`);
+            feedbackDiv.classList.remove('hidden');
+
+            const selectedLabel = document.getElementById(`label_${qId}_${selectedKey}`);
+            const correctLabel = document.getElementById(`label_${qId}_${correctKey}`);
+
+            if (selectedKey === correctKey) {
+                // Acertou
+                selectedLabel.classList.add('bg-emerald-900/30', 'border-emerald-500/50');
+                feedbackDiv.className = 'p-4 rounded-lg mt-4 text-sm font-medium flex items-start gap-3 bg-emerald-900/20 text-emerald-400 border border-emerald-800/50 fade-in';
+                feedbackDiv.innerHTML = `<i class="fas fa-check-circle mt-0.5 text-lg"></i> <div><strong>Correto!</strong> A alternativa correta é a letra <strong>${correctKey.toUpperCase()}</strong>: "${correctValue}".</div>`;
+            } else {
+                // Errou
+                selectedLabel.classList.add('bg-red-900/30', 'border-red-500/50');
+                if (correctLabel) {
+                    correctLabel.classList.add('bg-emerald-900/30', 'border-emerald-500/50');
+                }
+                
+                feedbackDiv.className = 'p-4 rounded-lg mt-4 text-sm font-medium flex items-start gap-3 bg-red-900/20 text-red-400 border border-red-800/50 fade-in';
+                feedbackDiv.innerHTML = `<i class="fas fa-times-circle mt-0.5 text-lg"></i> <div><strong>Incorreto.</strong> A alternativa correta é a letra <strong>${correctKey.toUpperCase()}</strong>: "${correctValue}".</div>`;
+            }
+        };
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            questionsCategorized = categorizeQuestions(rawQuestions);
+            renderThemeFilters();
+            renderQuestions();
+        });
+    </script>
+</body>
+</html>
