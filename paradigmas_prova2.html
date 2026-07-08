@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paradigmas de Programação - Guia de Estudos</title>
+  <meta name="description" content="Site de estudos baseado nos slides de Paradigmas de Programação." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+            mono: ["JetBrains Mono", "SFMono-Regular", "Consolas", "Liberation Mono", "monospace"]
+          },
+          colors: {
+            ink: "#232323",
+            paper: "#f7f6f1",
+            line: "#dedbd0",
+            tealish: "#0f766e",
+            amberish: "#b45309",
+            coral: "#d84a2b",
+            ocean: "#2563eb"
+          },
+          boxShadow: {
+            soft: "0 18px 50px rgba(35, 35, 35, 0.10)"
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { scroll-padding-top: 92px; }
+    .module.is-hidden, .map-card.is-hidden { display: none; }
+    .module .grid > *, #revisao .grid > *, #mapa .grid > * { min-width: 0; }
+    .toc-link.is-active { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+    .code-scroll { scrollbar-width: thin; scrollbar-color: #a8a29e transparent; }
+    @media print {
+      header, aside, .no-print, .review-pill { display: none !important; }
+      body { background: white !important; }
+      main { padding: 0 !important; }
+      section, article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased">
+  <header class="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+      <a href="#top" class="flex min-w-0 items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-md bg-ink text-white">
+          <i data-lucide="braces" class="h-5 w-5"></i>
+        </span>
+        <span class="hidden min-w-0 sm:block">
+          <span class="block truncate text-sm font-semibold">Paradigmas de Programação</span>
+          <span class="block truncate text-xs text-stone-500">guia baseado nos slides</span>
+        </span>
+      </a>
+
+      <nav class="ml-4 hidden items-center gap-1 lg:flex" aria-label="Navegação principal">
+        <a class="rounded-md px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 hover:text-ink" href="#mapa">Mapa</a>
+        <a class="rounded-md px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 hover:text-ink" href="#fundamentos">Fundamentos</a>
+        <a class="rounded-md px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 hover:text-ink" href="#linguagens">Linguagens</a>
+        <a class="rounded-md px-3 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 hover:text-ink" href="#revisao">Revisão</a>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-2">
+        <label class="relative hidden sm:block">
+          <span class="sr-only">Buscar conteúdo</span>
+          <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"></i>
+          <input id="searchInput" class="h-10 w-56 rounded-md border border-line bg-white pl-9 pr-3 text-sm outline-none transition focus:border-tealish focus:ring-2 focus:ring-teal-100 lg:w-72" type="search" placeholder="Buscar conteúdo" />
+        </label>
+        <button id="printButton" class="hidden h-10 items-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-medium text-stone-700 transition hover:bg-stone-100 md:flex" type="button">
+          <i data-lucide="printer" class="h-4 w-4"></i>
+          Imprimir
+        </button>
+        <button id="menuButton" class="grid h-10 w-10 place-items-center rounded-md border border-line bg-white text-stone-700 lg:hidden" type="button" aria-expanded="false" aria-controls="mobileNav">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+          <span class="sr-only">Abrir menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="hidden border-t border-line bg-white px-4 py-4 lg:hidden">
+      <label class="relative mb-3 block">
+        <span class="sr-only">Buscar conteúdo</span>
+        <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400"></i>
+        <input id="mobileSearchInput" class="h-10 w-full rounded-md border border-line bg-white pl-9 pr-3 text-sm outline-none transition focus:border-tealish focus:ring-2 focus:ring-teal-100" type="search" placeholder="Buscar conteúdo" />
+      </label>
+      <div class="grid grid-cols-2 gap-2">
+        <a class="rounded-md border border-line px-3 py-2 text-sm font-medium text-stone-700" href="#mapa">Mapa</a>
+        <a class="rounded-md border border-line px-3 py-2 text-sm font-medium text-stone-700" href="#fundamentos">Fundamentos</a>
+        <a class="rounded-md border border-line px-3 py-2 text-sm font-medium text-stone-700" href="#linguagens">Linguagens</a>
+        <a class="rounded-md border border-line px-3 py-2 text-sm font-medium text-stone-700" href="#revisao">Revisão</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="border-b border-line bg-[#fbfaf6]">
+      <div class="mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:px-8 lg:py-12">
+        <div>
+          <div class="mb-5 inline-flex items-center gap-2 rounded-md border border-teal-200 bg-teal-50 px-3 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-teal-800">
+            <i data-lucide="graduation-cap" class="h-4 w-4"></i>
+            Guia de estudos
+          </div>
+          <h1 class="max-w-4xl text-4xl font-semibold tracking-normal text-ink sm:text-5xl lg:text-6xl">
+            Paradigmas de Programação, do hardware aos modelos declarativos.
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-stone-700">
+            Uma versão navegável e limpa dos conteúdos dos slides: história das linguagens, critérios de avaliação, sintaxe, semântica, escopo, tipos, expressões, controle, programação funcional, restrições e lógica.
+          </p>
+
+          <div class="mt-8 grid max-w-2xl grid-cols-3 gap-3">
+            <div class="rounded-lg border border-line bg-white p-4">
+              <span class="block text-2xl font-semibold">10</span>
+              <span class="mt-1 block text-xs font-medium uppercase tracking-[0.14em] text-stone-500">aulas</span>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-4">
+              <span class="block text-2xl font-semibold">374</span>
+              <span class="mt-1 block text-xs font-medium uppercase tracking-[0.14em] text-stone-500">páginas</span>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-4">
+              <span class="block text-2xl font-semibold">4</span>
+              <span class="mt-1 block text-xs font-medium uppercase tracking-[0.14em] text-stone-500">paradigmas</span>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-2">
+            <a class="inline-flex h-10 items-center gap-2 rounded-md bg-ink px-4 text-sm font-semibold text-white transition hover:bg-stone-700" href="#mapa">
+              <i data-lucide="map" class="h-4 w-4"></i>
+              Ver mapa
+            </a>
+            <a class="inline-flex h-10 items-center gap-2 rounded-md border border-line bg-white px-4 text-sm font-semibold text-stone-700 transition hover:bg-stone-100" href="#revisao">
+              <i data-lucide="check-check" class="h-4 w-4"></i>
+              Revisar
+            </a>
+          </div>
+        </div>
+
+        <figure class="relative">
+          <div class="absolute -left-4 top-8 h-24 w-24 rounded-lg bg-amber-200/60 blur-2xl"></div>
+          <img class="relative aspect-[4/3] w-full rounded-lg border border-line object-cover shadow-soft" src="assets/paradigms-visual.png" alt="Ilustração abstrata de conceitos de paradigmas de programação conectados" />
+          <figcaption class="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+            <span class="rounded-md border border-line bg-white px-3 py-2 font-medium text-stone-700">Imperativo</span>
+            <span class="rounded-md border border-line bg-white px-3 py-2 font-medium text-stone-700">Funcional</span>
+            <span class="rounded-md border border-line bg-white px-3 py-2 font-medium text-stone-700">Restrições</span>
+            <span class="rounded-md border border-line bg-white px-3 py-2 font-medium text-stone-700">Lógico</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[280px_1fr] lg:px-8">
+      <aside class="no-print hidden lg:block">
+        <div class="sticky top-24 rounded-lg border border-line bg-white p-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">Aulas</p>
+          <ol id="toc" class="mt-3 space-y-1 text-sm">
+            <li><a class="toc-link block rounded-md border border-transparent px-3 py-2 text-stone-600 hover:bg-stone-100" href="#historia">1. História</a></li>
+            <li><a class="toc-link block rounded-md border border-transparent px-3 py-2 text-stone-600 hover:bg-stone-100" href="#introducao">2. Introdução</a></li>
+            <li><a class="toc-link block rounded-md border border-transparent px-3 py-2 text-stone-600 hover:bg-stone-100" href="#sintaxe">3. Sintaxe</a></li>
+            <li><a class="toc-link block rounded-md border border-transparent px-3 py-2 text-stone-600 hover:bg-stone-100" href="#escopo">4. Escopo</a></li>
+            <li><a class="toc-link block rounded-md border border-transparent px-3 py-2 text-stone-600 hover:bg-stone-100" href="#tipos">5. Tipos</a></li>
+            <li><a class="toc-link block rounded-md border border-transparent px-3 py-2 text-stone-600 hover:bg-stone-100" href="#expressoes">6. Expressões</a></li>
+            <li><a class="toc-link block rounded-md border border-transparent px-3 py-2 text-stone-600 hover:bg-stone-100" href="#controle">7. Controle</a></li>
+            <li><a class="toc-link block rounded-md border border-transparent px-3 py-2 text-stone-600 hover:bg-stone-100" href="#haskell">8. Haskell</a></li>
+            <li><a class="toc-link block rounded-md border border-transparent px-3 py-2 text-stone-600 hover:bg-stone-100" href="#opl">9. OPL</a></li>
+            <li><a class="toc-link block rounded-md border border-transparent px-3 py-2 text-stone-600 hover:bg-stone-100" href="#prolog">10. Prolog</a></li>
+          </ol>
+
+          <div class="mt-6 border-t border-line pt-4">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-stone-700">Progresso</span>
+              <span id="progressLabel" class="font-semibold text-tealish">0%</span>
+            </div>
+            <div class="mt-3 h-2 rounded-sm bg-stone-100">
+              <div id="progressBar" class="h-2 rounded-sm bg-tealish transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="min-w-0">
+        <section id="mapa" class="scroll-mt-24">
+          <div class="flex flex-col gap-4 border-b border-line pb-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-tealish">Mapa do curso</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-normal text-ink">Uma trilha, dez módulos</h2>
+              <p class="mt-3 max-w-3xl leading-7 text-stone-700">
+                A ordem segue os PDFs da pasta e conecta conceitos de projeto de linguagens com os paradigmas estudados no fim do curso.
+              </p>
+            </div>
+            <div class="no-print flex flex-wrap gap-2" aria-label="Filtros">
+              <button class="filter-btn rounded-md border border-line bg-ink px-3 py-2 text-sm font-semibold text-white" type="button" data-filter="todos">Todos</button>
+              <button class="filter-btn rounded-md border border-line bg-white px-3 py-2 text-sm font-semibold text-stone-700" type="button" data-filter="fundamentos">Fundamentos</button>
+              <button class="filter-btn rounded-md border border-line bg-white px-3 py-2 text-sm font-semibold text-stone-700" type="button" data-filter="paradigmas">Paradigmas</button>
+              <button class="filter-btn rounded-md border border-line bg-white px-3 py-2 text-sm font-semibold text-stone-700" type="button" data-filter="linguagens">Linguagens</button>
+            </div>
+          </div>
+
+          <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <a class="map-card rounded-lg border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-soft" href="#historia" data-tags="fundamentos linguagens historia">
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">Aula 1.1</span>
+              <h3 class="mt-3 text-lg font-semibold">História das linguagens</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">De Jacquard, Ada e Turing até Fortran, Lisp, C, Smalltalk, SQL e Prolog.</p>
+            </a>
+            <a class="map-card rounded-lg border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-soft" href="#introducao" data-tags="fundamentos paradigmas">
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-tealish">Aula 1.2</span>
+              <h3 class="mt-3 text-lg font-semibold">Introdução aos paradigmas</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Por que estudar, domínios, critérios de avaliação, categorias e implementação.</p>
+            </a>
+            <a class="map-card rounded-lg border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-soft" href="#sintaxe" data-tags="fundamentos sintaxe">
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-amberish">Aula 2</span>
+              <h3 class="mt-3 text-lg font-semibold">Sintaxe e semântica</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Lexemas, tokens, BNF, derivações, árvores, ambiguidade e eBNF.</p>
+            </a>
+            <a class="map-card rounded-lg border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-soft" href="#escopo" data-tags="fundamentos escopo">
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-ocean">Aula 3</span>
+              <h3 class="mt-3 text-lg font-semibold">Nomes, vinculação e escopo</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Atributos de variáveis, tempo de vida, memória, visibilidade e constantes.</p>
+            </a>
+            <a class="map-card rounded-lg border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-soft" href="#tipos" data-tags="fundamentos tipos">
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">Aula 4</span>
+              <h3 class="mt-3 text-lg font-semibold">Tipos de dados</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Ponte para a atividade: tipos como contrato de valores, operações e segurança.</p>
+            </a>
+            <a class="map-card rounded-lg border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-soft" href="#expressoes" data-tags="fundamentos expressoes">
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-tealish">Aula 5</span>
+              <h3 class="mt-3 text-lg font-semibold">Expressões e atribuição</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Precedência, associatividade, coerções, curto-circuito e formas de atribuição.</p>
+            </a>
+            <a class="map-card rounded-lg border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-soft" href="#controle" data-tags="fundamentos paradigmas controle">
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-amberish">Aula 6</span>
+              <h3 class="mt-3 text-lg font-semibold">Estruturas de controle</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Seleção, múltipla escolha, iteração, recursão, iteradores e desvios.</p>
+            </a>
+            <a class="map-card rounded-lg border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-soft" href="#haskell" data-tags="paradigmas linguagens haskell funcional">
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-ocean">Aula 7</span>
+              <h3 class="mt-3 text-lg font-semibold">Funcional com Haskell</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Funções puras, listas, tuplas, tipos, pattern matching, lambdas e recursão.</p>
+            </a>
+            <a class="map-card rounded-lg border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-soft" href="#opl" data-tags="paradigmas linguagens opl restricoes otimizacao">
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">Aula 8</span>
+              <h3 class="mt-3 text-lg font-semibold">Restrições com OPL</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Otimização, variáveis de decisão, função objetivo, restrições e solver.</p>
+            </a>
+            <a class="map-card rounded-lg border border-line bg-white p-5 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-soft" href="#prolog" data-tags="paradigmas linguagens prolog logico">
+              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-tealish">Aula 9</span>
+              <h3 class="mt-3 text-lg font-semibold">Lógico com Prolog</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Fatos, regras, consultas, unificação, recursão e backtracking.</p>
+            </a>
+          </div>
+        </section>
+
+        <section id="fundamentos" class="mt-12 scroll-mt-24 border-y border-line bg-white px-4 py-8 sm:px-6">
+          <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-amberish">Síntese central</p>
+              <h2 class="mt-2 text-2xl font-semibold">Paradigma é um jeito de pensar a solução.</h2>
+              <p class="mt-3 leading-7 text-stone-700">
+                A disciplina mostra que linguagens não são apenas sintaxe. Elas carregam escolhas sobre estado, memória, tipos, controle, abstração, custo e a forma como o programador expressa ideias.
+              </p>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="rounded-lg border border-line bg-[#fbfaf6] p-4">
+                <h3 class="font-semibold">Imperativo</h3>
+                <p class="mt-2 text-sm leading-6 text-stone-600">Programa como sequência de comandos que alteram estado.</p>
+              </div>
+              <div class="rounded-lg border border-line bg-[#fbfaf6] p-4">
+                <h3 class="font-semibold">Funcional</h3>
+                <p class="mt-2 text-sm leading-6 text-stone-600">Programa como composição de funções e transformação de valores.</p>
+              </div>
+              <div class="rounded-lg border border-line bg-[#fbfaf6] p-4">
+                <h3 class="font-semibold">Restrições</h3>
+                <p class="mt-2 text-sm leading-6 text-stone-600">Programa como modelo de variáveis, objetivos e condições válidas.</p>
+              </div>
+              <div class="rounded-lg border border-line bg-[#fbfaf6] p-4">
+                <h3 class="font-semibold">Lógico</h3>
+                <p class="mt-2 text-sm leading-6 text-stone-600">Programa como base de fatos e regras consultada por inferência.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <article id="historia" class="module scroll-mt-24 border-b border-line py-12" data-tags="fundamentos linguagens historia ada turing fortran cobol algol lisp basic c pascal sql smalltalk prolog">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">Aula 1.1</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-normal">Breve história das linguagens de programação</h2>
+              <p class="mt-4 max-w-3xl leading-7 text-stone-700">
+                A história começa antes do computador eletrônico: cartões perfurados, algoritmos pensados para máquinas, teoria da computação e, depois, linguagens criadas para tirar o programador do trabalho direto com cabos, chaves, binário e assembly.
+              </p>
+            </div>
+            <label class="review-pill inline-flex h-10 items-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-semibold text-stone-700">
+              <input class="module-check h-4 w-4 accent-tealish" type="checkbox" data-module="historia" />
+              Revisada
+            </label>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Antes das linguagens</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Jacquard mostra a ideia de instruções por cartões. Ada Lovelace antecipa algoritmo para máquina. Turing formaliza computação com símbolos e regras.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Décadas de 1940 e 1950</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Z3, Colossus e ENIAC marcam a computação eletrônica. Plankalkül e o programa armazenado preparam o terreno para Fortran, COBOL, ALGOL e Lisp.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Décadas de 1960 e 1970</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Estrutura, democratização e novos modelos: BASIC, Logo, C, Pascal, SQL, Smalltalk e Prolog consolidam estilos que ainda influenciam linguagens atuais.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <div>
+              <h3 class="text-lg font-semibold">Linha do tempo mental</h3>
+              <ol class="mt-4 space-y-3 border-l border-line pl-5 text-sm leading-6 text-stone-700">
+                <li><span class="font-semibold text-ink">1801:</span> cartões perfurados no tear de Jacquard mostram instruções reutilizáveis.</li>
+                <li><span class="font-semibold text-ink">1840s:</span> Ada Lovelace escreve algoritmo para a Máquina Analítica.</li>
+                <li><span class="font-semibold text-ink">1930s:</span> Turing cria um modelo abstrato para computação.</li>
+                <li><span class="font-semibold text-ink">1940s:</span> computadores programáveis e ideia de programa armazenado.</li>
+                <li><span class="font-semibold text-ink">1950s:</span> alto nível, ciência, negócios e IA: Fortran, COBOL, ALGOL, Lisp.</li>
+                <li><span class="font-semibold text-ink">1970s:</span> sistemas, dados, objetos e lógica: C, SQL, Smalltalk, Prolog.</li>
+              </ol>
+            </div>
+            <div class="rounded-lg border border-line bg-ink p-5 text-white">
+              <h3 class="font-semibold">Ideia-chave</h3>
+              <p class="mt-3 text-sm leading-6 text-stone-200">
+                Cada linguagem nasce de um problema dominante: cálculo científico, processamento comercial, ensino, controle de hardware, bancos de dados, IA, modelagem lógica ou organização de grandes sistemas.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article id="introducao" class="module scroll-mt-24 border-b border-line py-12" data-tags="fundamentos paradigmas dominio avaliacao legibilidade escrita confiabilidade custo compiladas interpretadas hibridas">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-tealish">Aula 1.2</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-normal">Introdução aos paradigmas</h2>
+              <p class="mt-4 max-w-3xl leading-7 text-stone-700">
+                Estudar paradigmas aumenta a capacidade de expressar ideias, melhora a escolha de linguagens, acelera o aprendizado de novas tecnologias e ajuda a entender por que certos erros e custos aparecem.
+              </p>
+            </div>
+            <label class="review-pill inline-flex h-10 items-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-semibold text-stone-700">
+              <input class="module-check h-4 w-4 accent-tealish" type="checkbox" data-module="introducao" />
+              Revisada
+            </label>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-2">
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Domínios de programação</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Aplicações científicas priorizam eficiência numérica. Sistemas comerciais valorizam manutenção e vida longa. IA trabalha com símbolos, dados e inferência. Web combina marcação, execução distribuída e interoperabilidade.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Influências no projeto</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">A arquitetura de von Neumann favoreceu variáveis, atribuição e fluxo sequencial. Metodologias de software impulsionaram orientação a objetos, eventos, funções e modelos declarativos.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 overflow-hidden rounded-lg border border-line bg-white">
+            <div class="grid border-b border-line bg-stone-50 px-4 py-3 text-sm font-semibold text-stone-700 sm:grid-cols-4">
+              <span>Critério</span>
+              <span class="hidden sm:block">Pergunta</span>
+              <span class="hidden sm:block">Subcritérios</span>
+              <span class="hidden sm:block">Risco comum</span>
+            </div>
+            <div class="divide-y divide-line text-sm">
+              <div class="grid gap-2 px-4 py-4 sm:grid-cols-4">
+                <strong>Legibilidade</strong>
+                <span>É fácil ler e manter?</span>
+                <span>Simplicidade, ortogonalidade, tipos, sintaxe.</span>
+                <span>Exceções demais tornam o código opaco.</span>
+              </div>
+              <div class="grid gap-2 px-4 py-4 sm:grid-cols-4">
+                <strong>Facilidade de escrita</strong>
+                <span>É fácil criar soluções no domínio?</span>
+                <span>Simplicidade, ortogonalidade, expressividade.</span>
+                <span>Código verboso ou pobre em abstrações.</span>
+              </div>
+              <div class="grid gap-2 px-4 py-4 sm:grid-cols-4">
+                <strong>Confiabilidade</strong>
+                <span>Funciona conforme especificado?</span>
+                <span>Tipos, exceções, apelidos, legibilidade.</span>
+                <span>Erros escondidos por coerções e aliases.</span>
+              </div>
+              <div class="grid gap-2 px-4 py-4 sm:grid-cols-4">
+                <strong>Custo</strong>
+                <span>Quanto custa aprender, manter e executar?</span>
+                <span>Treinamento, ambiente, compilação, falha, portabilidade.</span>
+                <span>Manutenção maior que o desenvolvimento.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="rounded-lg border border-line bg-[#fbfaf6] p-5">
+              <h3 class="font-semibold">Compiladas</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Tradução antes da execução. Costuma favorecer desempenho e checagens antecipadas.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-[#fbfaf6] p-5">
+              <h3 class="font-semibold">Interpretadas</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Tradução durante a execução. Costuma favorecer experimentação e feedback rápido.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-[#fbfaf6] p-5">
+              <h3 class="font-semibold">Híbridas</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Combinam etapas, como bytecode, máquina virtual e compilação just-in-time.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="sintaxe" class="module scroll-mt-24 border-b border-line py-12" data-tags="fundamentos sintaxe semantica bnf ebnf lexema token gramatica derivacao arvore ambiguidade precedencia associatividade">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-amberish">Aula 2</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-normal">Descrição de sintaxe e semântica</h2>
+              <p class="mt-4 max-w-3xl leading-7 text-stone-700">
+                Sintaxe define quais formas são válidas. Semântica define o significado dessas formas. Uma boa linguagem faz a forma sugerir o comportamento, como um `while` deixando claro o ciclo entre teste e corpo.
+              </p>
+            </div>
+            <label class="review-pill inline-flex h-10 items-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-semibold text-stone-700">
+              <input class="module-check h-4 w-4 accent-tealish" type="checkbox" data-module="sintaxe" />
+              Revisada
+            </label>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Lexemas e tokens</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Lexemas são as menores unidades sintáticas reais do programa. Tokens são categorias desses lexemas, como identificador, inteiro, operador ou ponto e vírgula.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Reconhecedores e geradores</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Um reconhecedor decide se uma sentença pertence à linguagem. Um gerador descreve como construir sentenças válidas.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">BNF e gramáticas</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">BNF é uma metalinguagem: usa regras para descrever outra linguagem. Tokens podem ser descritos por expressões regulares; programas completos por gramáticas livres de contexto.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-2">
+            <div>
+              <h3 class="text-lg font-semibold">Como ler BNF</h3>
+              <p class="mt-3 leading-7 text-stone-700">
+                Símbolos entre `&lt; &gt;` são não terminais. Eles podem ser substituídos por regras até formar uma sentença só com terminais, como palavras-chave, operadores e identificadores.
+              </p>
+              <pre class="code-scroll mt-4 overflow-x-auto rounded-lg bg-ink p-5 text-sm leading-6 text-stone-100"><code>&lt;assign&gt;     -&gt; &lt;var&gt; = &lt;expression&gt;
+&lt;var&gt;        -&gt; A | B | C
+&lt;expression&gt; -&gt; &lt;var&gt; + &lt;var&gt;
+              | &lt;var&gt; - &lt;var&gt;
+              | &lt;var&gt;</code></pre>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Ambiguidade, precedência e associatividade</h3>
+              <ul class="mt-3 space-y-3 text-sm leading-6 text-stone-700">
+                <li><span class="font-semibold text-ink">Ambiguidade:</span> uma sentença pode gerar duas ou mais árvores sintáticas.</li>
+                <li><span class="font-semibold text-ink">Precedência:</span> operadores mais internos/baixos na árvore são resolvidos antes.</li>
+                <li><span class="font-semibold text-ink">Associatividade:</span> decide a direção quando operadores têm mesma precedência.</li>
+                <li><span class="font-semibold text-ink">eBNF:</span> usa colchetes para partes opcionais, chaves para repetição e parênteses para escolhas.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article id="escopo" class="module scroll-mt-24 border-b border-line py-12" data-tags="fundamentos nomes vinculacao escopo variavel memoria tempo vida estatico dinamico pilha heap constantes">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ocean">Aula 3</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-normal">Nomes, vinculações e escopo</h2>
+              <p class="mt-4 max-w-3xl leading-7 text-stone-700">
+                Em linguagens imperativas, variáveis abstraem células de memória. Para entender seu comportamento, observe seis atributos: nome, endereço, valor, tipo, tempo de vida e escopo.
+              </p>
+            </div>
+            <label class="review-pill inline-flex h-10 items-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-semibold text-stone-700">
+              <input class="module-check h-4 w-4 accent-tealish" type="checkbox" data-module="escopo" />
+              Revisada
+            </label>
+          </div>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Nome</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Identificador usado pelo programador. Regras de formato e palavras especiais mudam por linguagem.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Endereço e valor</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Endereço é a posição de memória associada. Valor é o conteúdo armazenado nessa posição.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Tipo</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Define faixa de valores e operações válidas. Pode ser explícito, inferido, estático ou dinâmico.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Vinculação</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Associação entre atributo e entidade. Pode ocorrer em projeto, implementação, compilação, ligação, carga ou execução.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Tempo de vida</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Intervalo entre alocação e liberação da memória vinculada à variável.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Escopo</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Faixa de sentenças em que a variável é visível e pode ser referenciada.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-2">
+            <div class="rounded-lg border border-line bg-[#fbfaf6] p-5">
+              <h3 class="font-semibold">Quatro tempos de armazenamento</h3>
+              <dl class="mt-4 space-y-3 text-sm leading-6 text-stone-700">
+                <div><dt class="font-semibold text-ink">Estático</dt><dd>Existe durante toda a execução do programa.</dd></div>
+                <div><dt class="font-semibold text-ink">Dinâmico de pilha</dt><dd>Nasce na chamada de função e morre ao retornar.</dd></div>
+                <div><dt class="font-semibold text-ink">Monte explícito</dt><dd>Programador pede alocação e liberação, como `malloc/free`.</dd></div>
+                <div><dt class="font-semibold text-ink">Monte implícito</dt><dd>Linguagem gerencia alocação e coleta automaticamente.</dd></div>
+              </dl>
+            </div>
+            <div class="rounded-lg border border-line bg-[#fbfaf6] p-5">
+              <h3 class="font-semibold">Escopo estático e dinâmico</h3>
+              <p class="mt-3 text-sm leading-6 text-stone-700">
+                No escopo estático, nomes são resolvidos pela estrutura do código, antes da execução. No escopo dinâmico, a resolução depende da cadeia de chamadas em tempo de execução. O ambiente de referenciamento é o conjunto de variáveis visíveis em uma sentença.
+              </p>
+              <p class="mt-3 text-sm leading-6 text-stone-700">
+                Constantes nomeadas melhoram legibilidade e parametrização, porque dão nome a valores que não devem mudar.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article id="tipos" class="module scroll-mt-24 border-b border-line py-12" data-tags="fundamentos tipos dados atividade primitivos compostos booleano null nil nan verificacao">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">Aula 4</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-normal">Tipos de dados</h2>
+              <p class="mt-4 max-w-3xl leading-7 text-stone-700">
+                O PDF da aula 4 encaminha o conteúdo para a Atividade 2, ligado às seções iniciais de tipos de dados. O essencial para a trilha é enxergar tipo como contrato: ele define valores possíveis, operações válidas e parte da confiabilidade da linguagem.
+              </p>
+            </div>
+            <label class="review-pill inline-flex h-10 items-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-semibold text-stone-700">
+              <input class="module-check h-4 w-4 accent-tealish" type="checkbox" data-module="tipos" />
+              Revisada
+            </label>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Faixa de valores</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Um tipo limita o que pode ser armazenado: inteiro, real, booleano, caractere, texto, enumerações, listas, objetos e outros.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Operações válidas</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Somar números faz sentido; somar matriz, texto ou data depende do projeto da linguagem e de sobrecarga.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Verificação</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Checagem estática encontra erros antes da execução. Checagem dinâmica decide em tempo de execução.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Valores especiais</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">`nil`, `null`, `None`, `NaN` e booleanos podem ter regras próprias, afetando confiabilidade e legibilidade.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 rounded-lg border border-line bg-white p-5">
+            <h3 class="font-semibold">Relação com os critérios de linguagem</h3>
+            <p class="mt-3 leading-7 text-stone-700">
+              Tipos bons ajudam a ler, escrever e confiar em programas. Tipos confusos, conversões implícitas inesperadas e exceções demais enfraquecem ortogonalidade e podem aumentar custo de manutenção.
+            </p>
+          </div>
+        </article>
+
+        <article id="expressoes" class="module scroll-mt-24 border-b border-line py-12" data-tags="fundamentos expressoes atribuicao operadores precedencia associatividade sobrecarga conversao coercao relacional booleano curto circuito">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-tealish">Aula 5</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-normal">Expressões e sentenças de atribuição</h2>
+              <p class="mt-4 max-w-3xl leading-7 text-stone-700">
+                Expressões são o meio básico de especificar computações. Para entendê-las, observe ordem de avaliação, operadores, conversões de tipo, efeitos colaterais e o papel da atribuição.
+              </p>
+            </div>
+            <label class="review-pill inline-flex h-10 items-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-semibold text-stone-700">
+              <input class="module-check h-4 w-4 accent-tealish" type="checkbox" data-module="expressoes" />
+              Revisada
+            </label>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-2">
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Ordem de avaliação</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Precedência decide quais operadores vêm primeiro; associatividade decide a direção quando a precedência empata; parênteses tornam a intenção explícita.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Formas alternativas</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">A maioria usa notação infixa, como `a + b`. Lisp usa forma prefixada, como `(+ a b)`, tornando a estrutura da chamada mais evidente.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Efeitos colaterais</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Quando avaliar uma expressão muda estado global ou valores por referência, a ordem passa a influenciar o resultado. Transparência referencial evita esse problema.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Conversões e coerções</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Conversão explícita é casting. Conversão implícita é coerção. Estreitamento pode perder informação; alargamento tende a ser mais seguro.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-2">
+            <div>
+              <h3 class="text-lg font-semibold">Curto-circuito</h3>
+              <p class="mt-3 leading-7 text-stone-700">
+                Uma expressão booleana em curto-circuito para de avaliar quando o resultado já está determinado. Isso economiza processamento e evita erros, por exemplo quando o segundo teste depende do primeiro.
+              </p>
+              <pre class="code-scroll mt-4 overflow-x-auto rounded-lg bg-ink p-5 text-sm leading-6 text-stone-100"><code>if (x != 0 && y / x > 2) {
+  // y / x só é avaliado quando x não é zero
+}</code></pre>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Atribuição</h3>
+              <ul class="mt-3 space-y-3 text-sm leading-6 text-stone-700">
+                <li><span class="font-semibold text-ink">Simples:</span> `x = 10`, `x <- 10` ou `x := 10`, dependendo da linguagem.</li>
+                <li><span class="font-semibold text-ink">Composta:</span> `x += 2` combina operação e atribuição.</li>
+                <li><span class="font-semibold text-ink">Unária:</span> `i++` ou `++i`, com diferenças de valor retornado.</li>
+                <li><span class="font-semibold text-ink">Como expressão:</span> a atribuição pode devolver valor em linguagens como C, o que exige cuidado de leitura.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article id="controle" class="module scroll-mt-24 border-b border-line py-12" data-tags="fundamentos paradigmas controle selecao iteracao if switch for while recursao goto break continue">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-amberish">Aula 6</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-normal">Estruturas de controle</h2>
+              <p class="mt-4 max-w-3xl leading-7 text-stone-700">
+                Programas úteis precisam escolher caminhos e repetir ações. As linguagens modernas substituíram o controle manual por `goto` por estruturas mais legíveis: seleção, iteração, recursão e iteradores.
+              </p>
+            </div>
+            <label class="review-pill inline-flex h-10 items-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-semibold text-stone-700">
+              <input class="module-check h-4 w-4 accent-tealish" type="checkbox" data-module="controle" />
+              Revisada
+            </label>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Seleção de dois caminhos</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Questões de projeto: tipo da expressão de controle, forma de `then/else` e regra para seletores aninhados.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Seleção múltipla</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">`switch/case/default` escolhe entre vários segmentos. Também pode ser simulado com cadeias de `if`, mas com custo de legibilidade.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Iteração</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Pode ser controlada por contador, condição lógica, estrutura de dados ou mecanismo posicionado pelo usuário, como `break` e `continue`.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-2">
+            <div class="rounded-lg border border-line bg-[#fbfaf6] p-5">
+              <h3 class="font-semibold">Paradigmas mudam o controle</h3>
+              <p class="mt-3 text-sm leading-6 text-stone-700">
+                Em linguagens funcionais, seleção costuma ser expressão que retorna valor; repetição aparece como recursão. Em linguagens lógicas, repetição também aparece como recursão e busca por provas, não como laço imperativo.
+              </p>
+            </div>
+            <div class="rounded-lg border border-line bg-[#fbfaf6] p-5">
+              <h3 class="font-semibold">Desvio incondicional</h3>
+              <p class="mt-3 text-sm leading-6 text-stone-700">
+                `goto` transfere execução para um rótulo. Foi comum em linguagens antigas, mas favorece código difícil de acompanhar. Muitas linguagens modernas nem oferecem essa estrutura.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <section id="linguagens" class="scroll-mt-24 border-b border-line py-10">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ocean">Linguagens e paradigmas</p>
+          <h2 class="mt-2 text-3xl font-semibold tracking-normal">Três estudos de caso</h2>
+          <p class="mt-4 max-w-3xl leading-7 text-stone-700">
+            As aulas finais mostram três formas declarativas de pensar: transformar valores com funções, modelar uma otimização por restrições e consultar uma base lógica.
+          </p>
+        </section>
+
+        <article id="haskell" class="module scroll-mt-24 border-b border-line py-12" data-tags="paradigmas linguagens haskell funcional listas tuplas data pattern matching currying lambdas recursao">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-ocean">Aula 7</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-normal">Programação funcional com Haskell</h2>
+              <p class="mt-4 max-w-3xl leading-7 text-stone-700">
+                Haskell representa bem o paradigma funcional: funções puras, valores imutáveis, tipagem estática e avaliação preguiçosa. Aqui o foco é a ideia, não sintaxe avançada.
+              </p>
+            </div>
+            <label class="review-pill inline-flex h-10 items-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-semibold text-stone-700">
+              <input class="module-check h-4 w-4 accent-tealish" type="checkbox" data-module="haskell" />
+              Revisada
+            </label>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Função pura</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Mesmo argumento, mesmo resultado. Sem mudar variáveis globais, sem depender de estado externo escondido.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Transformação de valores</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Em vez de alterar dados existentes, cria-se novo valor a partir de funções, listas, filtros e composição.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Recursão</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Como não se pensa em laços mutando contadores, a repetição aparece naturalmente por chamadas recursivas.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-2">
+            <div>
+              <h3 class="text-lg font-semibold">Pequeno vocabulário de Haskell</h3>
+              <ul class="mt-3 space-y-3 text-sm leading-6 text-stone-700">
+                <li><span class="font-semibold text-ink">Assinatura:</span> `Int -> Int -> Bool` indica dois inteiros e retorno booleano.</li>
+                <li><span class="font-semibold text-ink">Listas:</span> carregam vários valores do mesmo tipo, como `[1,2,3]`.</li>
+                <li><span class="font-semibold text-ink">Tuplas:</span> têm tamanho fixo e podem misturar tipos, como `('A', "texto")`.</li>
+                <li><span class="font-semibold text-ink">Tipos personalizados:</span> `data` cria um domínio próprio de valores.</li>
+                <li><span class="font-semibold text-ink">Pattern matching:</span> escolhe a equação pela forma dos argumentos.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Exemplos curtos</h3>
+              <pre class="code-scroll mt-4 overflow-x-auto rounded-lg bg-ink p-5 text-sm leading-6 text-stone-100"><code>maiorQue :: Int -> Int -> Bool
+maiorQue x y = x > y
+
+dobros :: [Int]
+dobros = [2 * x | x <- [1..5]]
+
+data Dia = Seg | Ter | Qua | Qui | Sex | Sab | Dom</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <article id="opl" class="module scroll-mt-24 border-b border-line py-12" data-tags="paradigmas linguagens opl cplex restricoes otimizacao pesquisa operacional solver objetivo variaveis mochila caixeiro viajante">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-coral">Aula 8</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-normal">Programação orientada a restrições com OPL</h2>
+              <p class="mt-4 max-w-3xl leading-7 text-stone-700">
+                Otimização busca maximizar ou minimizar uma função escolhendo valores para variáveis dentro de um conjunto viável. Em OPL, o programador descreve o modelo e o solver procura a solução.
+              </p>
+            </div>
+            <label class="review-pill inline-flex h-10 items-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-semibold text-stone-700">
+              <input class="module-check h-4 w-4 accent-tealish" type="checkbox" data-module="opl" />
+              Revisada
+            </label>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Variáveis de decisão</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Representam escolhas do problema: quantos soldados e trens produzir, quais itens colocar na mochila, qual rota seguir.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Função objetivo</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Expressa o que otimizar: lucro máximo, custo mínimo, tempo mínimo, uso mínimo de espaço ou melhor alocação de recursos.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Restrições</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Definem o conjunto de soluções válidas: capacidade, orçamento, horas disponíveis, demanda máxima, regras lógicas e domínios.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-2">
+            <div>
+              <h3 class="text-lg font-semibold">Fluxo de modelagem</h3>
+              <ol class="mt-3 space-y-3 text-sm leading-6 text-stone-700">
+                <li><span class="font-semibold text-ink">1.</span> Entender o problema real e suas hipóteses.</li>
+                <li><span class="font-semibold text-ink">2.</span> Definir variáveis, parâmetros, objetivo e restrições.</li>
+                <li><span class="font-semibold text-ink">3.</span> Entregar o modelo ao solver.</li>
+                <li><span class="font-semibold text-ink">4.</span> Validar se a solução faz sentido no mundo real.</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Modelo, sem complicar sintaxe</h3>
+              <pre class="code-scroll mt-4 overflow-x-auto rounded-lg bg-ink p-5 text-sm leading-6 text-stone-100"><code>// ideia de um modelo
+variáveis: soldados, trens
+maximizar: lucro(soldados, trens)
+sujeito a:
+  horas_carpintaria <= 80
+  horas_acabamento <= 100
+  soldados <= 40</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <article id="prolog" class="module scroll-mt-24 border-b border-line py-12" data-tags="paradigmas linguagens prolog logico fatos regras consultas horn unificacao backtracking recursao">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-tealish">Aula 9</p>
+              <h2 class="mt-2 text-3xl font-semibold tracking-normal">Programação lógica com Prolog</h2>
+              <p class="mt-4 max-w-3xl leading-7 text-stone-700">
+                Em Prolog, você não escreve um passo a passo imperativo. Você descreve fatos e regras, depois faz perguntas. A execução tenta provar consultas usando unificação, recursão e backtracking.
+              </p>
+            </div>
+            <label class="review-pill inline-flex h-10 items-center gap-2 rounded-md border border-line bg-white px-3 text-sm font-semibold text-stone-700">
+              <input class="module-check h-4 w-4 accent-tealish" type="checkbox" data-module="prolog" />
+              Revisada
+            </label>
+          </div>
+
+          <div class="mt-8 grid gap-4 md:grid-cols-3">
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Fatos</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Declarações consideradas verdadeiras na base de conhecimento, como `gato(tom).`.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Regras</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Cláusulas condicionais. `felino(X) :- gato(X).` significa: X é felino se X é gato.</p>
+            </div>
+            <div class="rounded-lg border border-line bg-white p-5">
+              <h3 class="font-semibold">Consultas</h3>
+              <p class="mt-2 text-sm leading-6 text-stone-600">Perguntas feitas à base. A resposta pode ser verdadeiro/falso ou valores que satisfazem a variável.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-6 lg:grid-cols-2">
+            <div>
+              <h3 class="text-lg font-semibold">Elementos básicos</h3>
+              <ul class="mt-3 space-y-3 text-sm leading-6 text-stone-700">
+                <li><span class="font-semibold text-ink">`,`:</span> conjunção lógica, como AND.</li>
+                <li><span class="font-semibold text-ink">`;`:</span> disjunção lógica, como OR.</li>
+                <li><span class="font-semibold text-ink">Variáveis:</span> começam com maiúscula ou underscore.</li>
+                <li><span class="font-semibold text-ink">Átomos:</span> constantes, geralmente em minúsculas.</li>
+                <li><span class="font-semibold text-ink">Backtracking:</span> retorno a escolhas anteriores para buscar alternativas.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold">Exemplo mínimo</h3>
+              <pre class="code-scroll mt-4 overflow-x-auto rounded-lg bg-ink p-5 text-sm leading-6 text-stone-100"><code>felino(X) :- gato(X).
+
+gato(tom).
+gato(silvestre).
+cachorro(spike).
+
+?- felino(tom).
+true.</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <section id="revisao" class="scroll-mt-24 py-12">
+          <div class="rounded-lg border border-line bg-white p-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-tealish">Revisão final</p>
+            <h2 class="mt-2 text-3xl font-semibold tracking-normal">Perguntas para fechar o ciclo</h2>
+            <div class="mt-6 grid gap-4 md:grid-cols-2">
+              <div class="rounded-lg border border-line bg-[#fbfaf6] p-5">
+                <h3 class="font-semibold">Projeto de linguagem</h3>
+                <ul class="mt-3 space-y-2 text-sm leading-6 text-stone-700">
+                  <li>O que torna uma linguagem legível no domínio certo?</li>
+                  <li>Quando ortogonalidade ajuda e quando pode gerar combinações perigosas?</li>
+                  <li>Que custos aparecem além do tempo de execução?</li>
+                </ul>
+              </div>
+              <div class="rounded-lg border border-line bg-[#fbfaf6] p-5">
+                <h3 class="font-semibold">Semântica e execução</h3>
+                <ul class="mt-3 space-y-2 text-sm leading-6 text-stone-700">
+                  <li>Qual a diferença entre sintaxe válida e significado correto?</li>
+                  <li>Como escopo, tempo de vida e tipo explicam bugs?</li>
+                  <li>Por que efeitos colaterais afetam expressões?</li>
+                </ul>
+              </div>
+              <div class="rounded-lg border border-line bg-[#fbfaf6] p-5">
+                <h3 class="font-semibold">Paradigmas</h3>
+                <ul class="mt-3 space-y-2 text-sm leading-6 text-stone-700">
+                  <li>O que muda quando saímos de comandos para funções?</li>
+                  <li>O que muda quando modelamos restrições em vez de algoritmo?</li>
+                  <li>O que muda quando fazemos consultas lógicas em vez de chamar funções?</li>
+                </ul>
+              </div>
+              <div class="rounded-lg border border-line bg-[#fbfaf6] p-5">
+                <h3 class="font-semibold">Comparação rápida</h3>
+                <ul class="mt-3 space-y-2 text-sm leading-6 text-stone-700">
+                  <li>Haskell: valores e funções puras.</li>
+                  <li>OPL: variáveis, objetivo, restrições e solver.</li>
+                  <li>Prolog: fatos, regras, consultas e prova lógica.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="emptyState" class="hidden rounded-lg border border-line bg-white p-8 text-center">
+          <i data-lucide="search-x" class="mx-auto h-8 w-8 text-stone-400"></i>
+          <p class="mt-3 font-semibold">Nenhum módulo encontrado.</p>
+          <p class="mt-1 text-sm text-stone-600">Tente outro termo ou remova o filtro.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-white">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-8 text-sm text-stone-600 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <p>Baseado nos PDFs de Paradigmas de Programação presentes na pasta do projeto.</p>
+      <p>HTML + Tailwind, com conteúdo condensado para estudo.</p>
+    </div>
+  </footer>
+
+  <script>
+    const modules = Array.from(document.querySelectorAll(".module"));
+    const mapCards = Array.from(document.querySelectorAll(".map-card"));
+    const searchInput = document.getElementById("searchInput");
+    const mobileSearchInput = document.getElementById("mobileSearchInput");
+    const emptyState = document.getElementById("emptyState");
+    const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+    const checks = Array.from(document.querySelectorAll(".module-check"));
+    const progressBar = document.getElementById("progressBar");
+    const progressLabel = document.getElementById("progressLabel");
+    let activeFilter = "todos";
+    let searchTerm = "";
+
+    function normalized(text) {
+      return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function setFilterButtonState() {
+      filterButtons.forEach((button) => {
+        const isActive = button.dataset.filter === activeFilter;
+        button.classList.toggle("bg-ink", isActive);
+        button.classList.toggle("text-white", isActive);
+        button.classList.toggle("bg-white", !isActive);
+        button.classList.toggle("text-stone-700", !isActive);
+      });
+    }
+
+    function matchesFilter(element) {
+      return activeFilter === "todos" || element.dataset.tags.includes(activeFilter);
+    }
+
+    function matchesSearch(element) {
+      if (!searchTerm) return true;
+      return normalized(element.textContent + " " + element.dataset.tags).includes(searchTerm);
+    }
+
+    function applyFilters() {
+      let visibleModules = 0;
+      modules.forEach((module) => {
+        const show = matchesFilter(module) && matchesSearch(module);
+        module.classList.toggle("is-hidden", !show);
+        if (show) visibleModules += 1;
+      });
+
+      mapCards.forEach((card) => {
+        const show = matchesFilter(card) && matchesSearch(card);
+        card.classList.toggle("is-hidden", !show);
+      });
+
+      emptyState.classList.toggle("hidden", visibleModules !== 0);
+    }
+
+    function syncSearch(value) {
+      searchTerm = normalized(value.trim());
+      if (searchInput.value !== value) searchInput.value = value;
+      if (mobileSearchInput.value !== value) mobileSearchInput.value = value;
+      applyFilters();
+    }
+
+    function updateProgress() {
+      const total = checks.length;
+      const done = checks.filter((check) => check.checked).length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+      progressBar.style.width = `${percent}%`;
+      progressLabel.textContent = `${percent}%`;
+    }
+
+    function loadProgress() {
+      const saved = JSON.parse(localStorage.getItem("paradigmas-progress") || "{}");
+      checks.forEach((check) => {
+        check.checked = Boolean(saved[check.dataset.module]);
+      });
+      updateProgress();
+    }
+
+    function saveProgress() {
+      const saved = {};
+      checks.forEach((check) => {
+        saved[check.dataset.module] = check.checked;
+      });
+      localStorage.setItem("paradigmas-progress", JSON.stringify(saved));
+      updateProgress();
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        setFilterButtonState();
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", (event) => syncSearch(event.target.value));
+    mobileSearchInput.addEventListener("input", (event) => syncSearch(event.target.value));
+    checks.forEach((check) => check.addEventListener("change", saveProgress));
+
+    document.getElementById("printButton").addEventListener("click", () => window.print());
+
+    const menuButton = document.getElementById("menuButton");
+    const mobileNav = document.getElementById("mobileNav");
+    menuButton.addEventListener("click", () => {
+      const next = mobileNav.classList.toggle("hidden") === false;
+      menuButton.setAttribute("aria-expanded", String(next));
+    });
+
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.add("hidden");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        tocLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`));
+      });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 });
+
+    modules.forEach((module) => observer.observe(module));
+
+    loadProgress();
+    setFilterButtonState();
+    applyFilters();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
