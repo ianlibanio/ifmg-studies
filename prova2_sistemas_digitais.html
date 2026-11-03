@@ -1,0 +1,968 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Prova 2 de Sistemas Digitais</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: caderno de estudo — índice fixo à esquerda no desktop, uma coluna de leitura (~720px); mapas K e tabelas-verdade como peças de "datasheet". */
+:root {
+  --bg: #f3f5f2;
+  --paper: #ffffff;
+  --ink: #18201d;
+  --muted: #5a6661;
+  --line: #d5dcd7;
+  --accent: #0d6b5f;
+  --accent-soft: #e0efeb;
+  --one: #14231e;
+  --zero: #a3aea9;
+  --dc: #7a3fb0;
+  --g1: #0d8a7a;
+  --g2: #d9731f;
+  --g3: #c2338a;
+  --g4: #2f62c8;
+  --warn-bg: #fff4e2;
+  --warn-line: #e8b464;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111715; --paper: #18201d; --ink: #e4ebe7; --muted: #9aa8a2; --line: #2d3934;
+    --accent: #5cc7b5; --accent-soft: #1d3330; --one: #f1f6f3; --zero: #56635d; --dc: #c191ef;
+    --g1: #3cc4b0; --g2: #f0934a; --g3: #ec6fb8; --g4: #6f9bf2;
+    --warn-bg: #2b2416; --warn-line: #8a6a2e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111715; --paper: #18201d; --ink: #e4ebe7; --muted: #9aa8a2; --line: #2d3934;
+  --accent: #5cc7b5; --accent-soft: #1d3330; --one: #f1f6f3; --zero: #56635d; --dc: #c191ef;
+  --g1: #3cc4b0; --g2: #f0934a; --g3: #ec6fb8; --g4: #6f9bf2;
+  --warn-bg: #2b2416; --warn-line: #8a6a2e; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.06rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.shell { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 40px; padding-block: 40px 80px; }
+@media (min-width: 1000px) { .shell { grid-template-columns: 220px minmax(0, 1fr); } }
+nav.toc { display: none; }
+@media (min-width: 1000px) {
+  nav.toc { display: block; position: sticky; top: calc(24px + env(safe-area-inset-top, 0px)); align-self: start; font-size: .92rem; }
+}
+nav.toc p { font-family: var(--font-display); font-weight: 700; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: t; }
+nav.toc a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; border-left: 2px solid transparent; }
+nav.toc a:hover { background: var(--accent-soft); }
+nav.toc a.on { border-left-color: var(--accent); color: var(--accent); font-weight: 600; }
+main { min-width: 0; max-width: 760px; }
+header.hero { display: grid; gap: 14px; margin-bottom: 36px; }
+.eyebrow { font-family: var(--font-display); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0; }
+h1 { font-family: var(--font-display); font-stretch: 85%; font-weight: 800; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.02; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); font-size: 1.12rem; margin: 0; max-width: 62ch; }
+.route { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.route li a { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); background: var(--paper); font-size: .95rem; }
+.route li a span { font-family: var(--font-mono); font-size: .8rem; color: var(--accent); }
+section { padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+h2 { font-family: var(--font-display); font-stretch: 90%; font-weight: 800; font-size: 1.85rem; line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
+h2 small { display: block; font-family: var(--font-mono); font-size: .8rem; font-weight: 400; color: var(--muted); letter-spacing: .02em; margin-bottom: 6px; font-stretch: 100%; }
+h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; margin: 28px 0 8px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 68ch; }
+ul, ol { margin: 0 0 14px; padding-left: 1.3em; }
+li { margin-bottom: 4px; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+.src { font-size: .85rem; color: var(--muted); font-style: italic; }
+
+/* expressões booleanas */
+.x { font-family: var(--font-mono); font-size: .95em; white-space: nowrap; line-height: 2.1; }
+.ov { border-top: 1.5px solid currentColor; padding-top: calc(.04em + var(--d, 0) * .22em); margin: 0 .05em; }
+.big { display: block; font-size: 1.12rem; margin: 8px 0 14px; white-space: normal; }
+.box { display: inline-block; border: 1.5px solid var(--accent); color: var(--accent); border-radius: 6px; padding: 0 10px; font-weight: 600; }
+
+/* tabela de propriedades */
+.scroll { overflow-x: auto; margin: 10px 0 18px; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.props { width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.props th, .props td { padding: 4px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.props th { font-family: var(--font-display); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--accent-soft); }
+.props td.n { font-family: var(--font-mono); font-weight: 600; color: var(--accent); width: 3.2em; }
+.props td.k { color: var(--muted); font-size: .92rem; }
+.props tr.grp td { background: var(--bg); font-family: var(--font-display); font-weight: 700; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
+
+/* derivações passo a passo */
+ol.dv { list-style: none; counter-reset: s; padding: 0; margin: 8px 0 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+ol.dv li { counter-increment: s; display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 2px 12px; border-bottom: 1px dashed var(--line); margin: 0; }
+ol.dv li:last-child { border-bottom: 0; }
+ol.dv li::before { content: counter(s) "."; font-family: var(--font-mono); color: var(--muted); font-size: .85rem; }
+ol.dv .x { overflow-x: auto; }
+.why { font-family: var(--font-mono); font-size: .78rem; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 1px 7px; white-space: nowrap; justify-self: end; }
+@media (max-width: 520px) {
+  ol.dv li { grid-template-columns: 1.6em minmax(0, 1fr); }
+  ol.dv .why { grid-column: 2; justify-self: start; margin-bottom: 4px; }
+}
+
+/* avisos */
+.tip { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 12px 16px; margin: 14px 0; }
+.tip p:last-child, .tip ul:last-child { margin-bottom: 0; }
+.tip b.h { display: block; font-family: var(--font-display); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+
+/* lado a lado: tabela-verdade + mapa */
+.pair { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; margin: 12px 0 18px; }
+.pair > * { min-width: 0; max-width: 100%; }
+.fig { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.fig > * { min-width: 0; }
+.fig .cap { font-size: .82rem; color: var(--muted); font-family: var(--font-display); letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+
+/* tabela-verdade */
+table.tt { background: var(--paper); border: 1px solid var(--line); font-family: var(--font-mono); font-size: .88rem; }
+table.tt th, table.tt td { padding: 2px 10px; text-align: center; border-bottom: 1px solid var(--line); }
+table.tt th { background: var(--accent-soft); font-weight: 600; }
+table.tt td.o { border-left: 2px solid var(--line); font-weight: 600; }
+table.tt tr.h1 td { background: color-mix(in srgb, var(--g1) 12%, var(--paper)); }
+table.tt tr.hx td { background: color-mix(in srgb, var(--dc) 10%, var(--paper)); }
+table.tt td.v0 { color: var(--zero); }
+table.tt td.vx { color: var(--dc); }
+
+/* mapa de Karnaugh */
+table.km { font-family: var(--font-mono); background: var(--paper); border: 1px solid var(--line); }
+table.km th { font-weight: 400; font-size: .78rem; color: var(--muted); padding: 4px 8px; background: var(--accent-soft); white-space: nowrap; }
+table.km th.corner { font-size: .72rem; text-align: right; line-height: 1.2; }
+table.km td { width: 3.1em; height: 2.6em; text-align: center; font-size: 1.05rem; border: 1px solid var(--line); }
+table.km td.v1 { color: var(--one); font-weight: 600; }
+table.km td.v0 { color: var(--zero); }
+table.km td.vx { color: var(--dc); font-weight: 600; }
+table.km.edit td { cursor: pointer; user-select: none; }
+table.km.edit td:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
+table.km.edit td:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .9rem; margin: 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; border: 3px solid currentColor; display: inline-block; }
+.legend em { color: var(--muted); font-style: normal; font-size: .82rem; }
+.result { font-size: 1.05rem; }
+
+/* exercícios */
+details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; margin: 10px 0 14px; }
+details > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; list-style-position: inside; }
+details[open] > summary { border-bottom: 1px solid var(--line); }
+details > div { padding: 12px 14px 4px; }
+.q { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 14px 0 6px; }
+.q p:last-child { margin-bottom: 0; }
+.q .tag { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); display: block; margin-bottom: 4px; }
+
+/* laboratório */
+.lab { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 14px; }
+.lab .controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.lab label { font-size: .9rem; color: var(--muted); }
+.lab select, .lab button { font: inherit; font-size: .92rem; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.lab button { cursor: pointer; }
+.lab button:hover, .lab select:hover { border-color: var(--accent); }
+.lab button:focus-visible, .lab select:focus-visible, nav.toc a:focus-visible, details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.check { list-style: none; padding: 0; display: grid; gap: 8px; }
+.check li { padding-left: 28px; position: relative; }
+.check li::before { content: ""; position: absolute; left: 2px; top: .35em; width: 14px; height: 14px; border: 2px solid var(--accent); border-radius: 3px; }
+footer { margin-top: 48px; color: var(--muted); font-size: .88rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="shell">
+<nav class="toc" aria-label="Índice">
+  <p>Conteúdo</p>
+  <ol>
+    <li><a href="#visao">Como a prova cobra</a></li>
+    <li><a href="#propriedades">Propriedades 1 a 24</a></li>
+    <li><a href="#demorgan">De Morgan e NAND/NOR</a></li>
+    <li><a href="#simplificacao">Simplificação algébrica</a></li>
+    <li><a href="#canonicas">Formas canônicas</a></li>
+    <li><a href="#karnaugh">Mapa de Karnaugh</a></li>
+    <li><a href="#projetos">Projetos combinacionais</a></li>
+    <li><a href="#dontcare">Don't care (X)</a></li>
+    <li><a href="#exercicios">Exercícios</a></li>
+    <li><a href="#lab">Treino de mapa K</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <p class="eyebrow">Sistemas Digitais · Prof. Mateus · IFMG Bambuí</p>
+  <h1>Prova 2: da simplificação algébrica ao don't care</h1>
+  <p class="lede">Resumo feito a partir dos slides das aulas e das três práticas (simplificação, represa e monitoramento veicular). Usa a mesma numeração de propriedades e a mesma notação das aulas.</p>
+  <ul class="route">
+    <li><a href="#simplificacao"><span>01</span>Simplificação algébrica</a></li>
+    <li><a href="#exercicios"><span>02</span>Prática simplificação</a></li>
+    <li><a href="#canonicas"><span>03</span>Formas canônicas e Karnaugh</a></li>
+    <li><a href="#projetos"><span>04</span>Projetos combinacionais</a></li>
+    <li><a href="#dontcare"><span>05</span>Condição irrelevante</a></li>
+  </ul>
+</header>
+
+<section id="visao">
+  <h2><small>visão geral</small>Como a prova cobra</h2>
+  <p>Os exercícios dos slides finais (Don't Care, slides 10 a 12) mostram o formato mais provável: você recebe <strong>um circuito ou uma expressão</strong> e precisa entregar quatro coisas.</p>
+  <ol>
+    <li><strong>Expressão booleana</strong> lida do circuito (ou o circuito desenhado a partir da expressão).</li>
+    <li><strong>Simplificação via propriedades</strong>, passo a passo, citando o número da propriedade usada em cada linha.</li>
+    <li><strong>Tabela-verdade</strong>.</li>
+    <li><strong>Mapa K com a simplificação</strong>, que deve dar o mesmo resultado do item 2.</li>
+  </ol>
+  <p>Nos projetos combinacionais o caminho começa num enunciado: entradas e saída, tabela-verdade, soma de produtos (SdP) canônica, simplificação, Karnaugh, circuito e, às vezes, o circuito só com NAND ou só com NOR.</p>
+  <div class="tip"><b class="h">Notação usada aqui</b>
+    <p>A barra em cima é a negação: <span class="x">~A</span> é "A barrado". Uma barra longa nega o grupo inteiro: <span class="x">~{A+B}</span>. O ponto ou a justaposição é E (AND), + é OU (OR), ⊕ é OU-exclusivo e ⊗ é NÃO OU-exclusivo (XNOR).</p>
+  </div>
+</section>
+
+<section id="propriedades">
+  <h2><small>aula: teoremas booleanos</small>Propriedades 1 a 24</h2>
+  <p>Decore a numeração: o professor cobra a justificativa de cada passo com o número ("T. 14", "T. 21"…).</p>
+  <div class="scroll">
+  <table class="props">
+    <thead><tr><th>Nº</th><th>Propriedade</th><th>Como lembrar</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="3">Uma variável</td></tr>
+      <tr><td class="n">1</td><td><span class="x">X + 0 = X</span></td><td class="k">0 é neutro da soma</td></tr>
+      <tr><td class="n">2</td><td><span class="x">X · 1 = X</span></td><td class="k">1 é neutro do produto</td></tr>
+      <tr><td class="n">3</td><td><span class="x">X + 1 = 1</span></td><td class="k">qualquer coisa OU 1 dá 1</td></tr>
+      <tr><td class="n">4</td><td><span class="x">X · 0 = 0</span></td><td class="k">qualquer coisa E 0 dá 0</td></tr>
+      <tr><td class="n">5</td><td><span class="x">X + X = X</span></td><td class="k"></td></tr>
+      <tr><td class="n">6</td><td><span class="x">X · X = X</span></td><td class="k">também escrito X² = X</td></tr>
+      <tr><td class="n">7</td><td><span class="x">X + ~X = 1</span></td><td class="k">a mais usada para "sumir" com variável</td></tr>
+      <tr><td class="n">8</td><td><span class="x">X · ~X = 0</span></td><td class="k"></td></tr>
+      <tr><td class="n">9</td><td><span class="x">~~X = X</span></td><td class="k">duas barras se anulam</td></tr>
+      <tr class="grp"><td colspan="3">Comutativa, associativa e distributiva</td></tr>
+      <tr><td class="n">10</td><td><span class="x">X + Y = Y + X</span></td><td class="k">comutativa (soma)</td></tr>
+      <tr><td class="n">11</td><td><span class="x">X · Y = Y · X</span></td><td class="k">comutativa (produto)</td></tr>
+      <tr><td class="n">12</td><td><span class="x">X+(Y+Z) = (X+Y)+Z</span></td><td class="k">associativa (soma)</td></tr>
+      <tr><td class="n">13</td><td><span class="x">X(YZ) = (XY)Z</span></td><td class="k">associativa (produto)</td></tr>
+      <tr><td class="n">14</td><td><span class="x">X(Y+Z) = XY + XZ</span><br><span class="x">(X+Y)(Z+W) = XZ+XW+YZ+YW</span></td><td class="k">distributiva; lida ao contrário é "colocar em evidência"</td></tr>
+      <tr class="grp"><td colspan="3">Teoremas complementares</td></tr>
+      <tr><td class="n">15</td><td><span class="x">X + X·Y = X</span></td><td class="k">o termo maior "engole" o que já contém X</td></tr>
+      <tr><td class="n">16</td><td><span class="x">X + ~X·Y = X + Y</span></td><td class="k">o ~X ao lado de Y some</td></tr>
+      <tr><td class="n">17</td><td><span class="x">~X + X·Y = ~X + Y</span></td><td class="k">mesmo que 16, com X negado</td></tr>
+      <tr><td class="n">18</td><td><span class="x">(X+Y)(X+Z) = X + Y·Z</span></td><td class="k">útil para passar SdP ↔ PdS</td></tr>
+      <tr><td class="n">19</td><td><span class="x">(X+Z)(X+W)(Y+Z)(Y+W) = XY + ZW</span></td><td class="k">generalização da 18</td></tr>
+      <tr class="grp"><td colspan="3">De Morgan e OU-exclusivo</td></tr>
+      <tr><td class="n">20</td><td><span class="x">~{A·B} = ~A + ~B</span></td><td class="k">De Morgan 1: quebra a barra, troca · por +</td></tr>
+      <tr><td class="n">21</td><td><span class="x">~{A+B} = ~A · ~B</span></td><td class="k">De Morgan 2: quebra a barra, troca + por ·</td></tr>
+      <tr><td class="n">22</td><td><span class="x">A ⊕ B = ~A B + A ~B</span></td><td class="k">OU-exclusivo: 1 quando as entradas são diferentes</td></tr>
+      <tr><td class="n">23</td><td><span class="x">~{A ⊕ B} = A ⊗ B</span></td><td class="k">negar o ⊕ dá o NÃO OU-exclusivo</td></tr>
+      <tr><td class="n">24</td><td><span class="x">A ⊗ B = AB + ~A ~B</span></td><td class="k">1 quando as entradas são iguais</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Provas que aparecem nos slides</h3>
+  <p><strong>Propriedade 15</strong> (<span class="x">X + XY = X</span>):</p>
+  <ol class="dv">
+    <li><span class="x">X + X·Y</span><span class="why">X em evidência, T. 14</span></li>
+    <li><span class="x">X(1 + Y)</span><span class="why">T. 3</span></li>
+    <li><span class="x">X·1 = X</span><span class="why">T. 2</span></li>
+  </ol>
+  <p><strong>Propriedade 18</strong> (<span class="x">(X+Y)(X+Z) = X + YZ</span>):</p>
+  <ol class="dv">
+    <li><span class="x">X·X + XZ + YX + YZ</span><span class="why">T. 14</span></li>
+    <li><span class="x">X + XZ + XY + YZ</span><span class="why">T. 6</span></li>
+    <li><span class="x">X(1 + Z + Y) + YZ</span><span class="why">T. 14</span></li>
+    <li><span class="x">X·1 + YZ = X + YZ</span><span class="why">T. 3 e T. 2</span></li>
+  </ol>
+  <p>As propriedades 16 e 17 são provadas nos slides pela tabela-verdade: monte as colunas <span class="x">X</span>, <span class="x">Y</span>, <span class="x">~XY</span>, <span class="x">X + ~XY</span> e <span class="x">X + Y</span> e veja que as duas últimas são iguais.</p>
+</section>
+
+<section id="demorgan">
+  <h2><small>aula: teoremas booleanos</small>De Morgan e portas universais</h2>
+  <p><strong>Teorema 1 de De Morgan (T. 20):</strong> o complemento do produto é a soma dos complementos. Uma NAND com entradas A e B dá o mesmo resultado que uma OR com A e B negadas.</p>
+  <p class="x big"><span class="x">~{A·B} = ~A + ~B</span></p>
+  <p><strong>Teorema 2 de De Morgan (T. 21):</strong> o complemento da soma é o produto dos complementos. Uma NOR equivale a uma AND com as entradas negadas.</p>
+  <p class="x big"><span class="x">~{A+B} = ~A · ~B</span></p>
+  <div class="tip"><b class="h">Armadilha clássica</b>
+    <p><span class="x">~{AB}</span> ≠ <span class="x">~A ~B</span>. Uma barra longa sobre o produto não é a mesma coisa que uma barra em cada letra. Para "quebrar" a barra longa, troque a operação e negue cada pedaço.</p>
+  </div>
+
+  <h3>Universalidade da NAND</h3>
+  <p>Só com portas NAND dá para montar qualquer outra porta:</p>
+  <div class="scroll"><table class="props">
+    <thead><tr><th>Porta</th><th>Só com NAND</th></tr></thead>
+    <tbody>
+      <tr><td>NOT</td><td><span class="x">~{A·A} = ~A + ~A = ~A</span></td></tr>
+      <tr><td>AND</td><td><span class="x">~{~{AB}·~{AB}} = ~~{AB} + ~~{AB} = A·B</span></td></tr>
+      <tr><td>OR</td><td><span class="x">~{~{A·A}·~{B·B}} = ~~A + ~~B = A + B</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Universalidade da NOR</h3>
+  <div class="scroll"><table class="props">
+    <thead><tr><th>Porta</th><th>Só com NOR</th></tr></thead>
+    <tbody>
+      <tr><td>NOT</td><td><span class="x">~{A+A} = ~A·~A = ~A</span></td></tr>
+      <tr><td>OR</td><td><span class="x">~{~{A+B}+~{A+B}} = ~~{A+B}·~~{A+B} = A + B</span></td></tr>
+      <tr><td>AND</td><td><span class="x">~{~{A+A}+~{B+B}} = ~~A·~~B = A·B</span></td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Truque para converter um circuito:</strong> aplique a barra dupla (T. 9) na expressão inteira e use De Morgan na barra de baixo.</p>
+  <ul>
+    <li>SdP → só NAND: <span class="x">XY + Z = ~~{XY + Z} = ~{~{XY}·~Z}</span></li>
+    <li>PdS → só NOR: <span class="x">(X+Y)(Z+W) = ~~{(X+Y)(Z+W)}</span> <span class="x">= ~{~{X+Y} + ~{Z+W}}</span></li>
+  </ul>
+</section>
+
+<section id="simplificacao">
+  <h2><small>aula: simplificação algébrica</small>Simplificação algébrica</h2>
+  <p>Há duas formas de simplificar uma função: <strong>manipulação algébrica</strong> (com as propriedades) e <strong>mapa de Veitch-Karnaugh</strong>. Na algébrica, o objetivo é chegar numa versão reduzida da função.</p>
+  <div class="tip"><b class="h">Estratégia dos slides</b>
+    <ul>
+      <li>Reduza ao máximo as negações, usando principalmente as propriedades <strong>9, 20 e 21</strong>.</li>
+      <li>É comum <strong>expandir</strong> a expressão (T. 14) para depois simplificar de novo: dar um passo para trás para seguir.</li>
+      <li>Procure pares do tipo <span class="x">X + ~X</span> (T. 7) depois de colocar algo em evidência (T. 14).</li>
+      <li>Procure termos que "engolem" outros (T. 15) e termos com a variável negada sobrando (T. 16 e 17).</li>
+    </ul>
+  </div>
+
+  <h3>Exemplo: mostrar que <span class="x">~{~AB + A~B} = AB + ~A~B</span></h3>
+  <p>Ou seja, <span class="x">~{A ⊕ B} = A ⊗ B</span>.</p>
+  <ol class="dv">
+    <li><span class="x">~{~A·B + A·~B}</span><span class="why">T. 21</span></li>
+    <li><span class="x">~{~A·B} · ~{A·~B}</span><span class="why">T. 20</span></li>
+    <li><span class="x">(~~A + ~B)·(~A + ~~B)</span><span class="why">T. 9</span></li>
+    <li><span class="x">(A + ~B)·(~A + B)</span><span class="why">T. 14</span></li>
+    <li><span class="x">A·~A + A·B + ~B·~A + ~B·B</span><span class="why">T. 8</span></li>
+    <li><span class="x">A·B + ~A·~B</span><span class="why">resultado</span></li>
+  </ol>
+
+  <h3>Exemplo: simplifique <span class="x">A ⊕ B + A ⊗ B</span></h3>
+  <ol class="dv">
+    <li><span class="x">A ⊕ B + A ⊗ B</span><span class="why">T. 22 e 24</span></li>
+    <li><span class="x">~A·B + A·~B + A·B + ~A·~B</span><span class="why">T. 14</span></li>
+    <li><span class="x">~A·(B + ~B) + A·(B + ~B)</span><span class="why">T. 7</span></li>
+    <li><span class="x">~A + A</span><span class="why">T. 7</span></li>
+    <li><span class="x">1</span><span class="why">resultado</span></li>
+  </ol>
+
+  <h3>Exemplo: prova da propriedade 16 (<span class="x">A + ~A·B = A + B</span>)</h3>
+  <ol class="dv">
+    <li><span class="x">A + ~A·B</span><span class="why">T. 2</span></li>
+    <li><span class="x">1·A + ~A·B</span><span class="why">T. 19</span></li>
+    <li><span class="x">(1 + ~A)·(1 + B)·(~A + A)·(A + B)</span><span class="why">T. 3</span></li>
+    <li><span class="x">1·1·(~A + A)·(A + B)</span><span class="why">T. 7</span></li>
+    <li><span class="x">A + B</span><span class="why">resultado</span></li>
+  </ol>
+
+  <h3>Exemplo: simplifique <span class="x">A·B·C + A·~C + A·~B</span></h3>
+  <ol class="dv">
+    <li><span class="x">A·B·C + A·~C + A·~B</span><span class="why">T. 14 (evidência)</span></li>
+    <li><span class="x">A·(B·C + ~B + ~C)</span><span class="why">T. 9</span></li>
+    <li><span class="x">A·(B·C + ~~{~B + ~C})</span><span class="why">T. 21</span></li>
+    <li><span class="x">A·(B·C + ~{~~B·~~C})</span><span class="why">T. 9</span></li>
+    <li><span class="x">A·(B·C + ~{B·C})</span><span class="why">T. 7</span></li>
+    <li><span class="x">A·1</span><span class="why">T. 2</span></li>
+    <li><span class="x">A</span><span class="why">resultado</span></li>
+  </ol>
+  <p>O truque do passo 3: <span class="x">~B + ~C</span> é o complemento de <span class="x">BC</span>, então somando os dois dá 1 (T. 7).</p>
+
+  <h3>Exemplo: simplifique <span class="x">~{(A+B)·C} + ~{D·(B + C)}</span></h3>
+  <ol class="dv">
+    <li><span class="x">~{(A+B)·C} + ~{D·(B + C)}</span><span class="why">T. 20</span></li>
+    <li><span class="x">~{(A+B)} + ~C + ~D + ~{(B + C)}</span><span class="why">T. 21</span></li>
+    <li><span class="x">~A·~B + ~C + ~D + ~B·~C</span><span class="why">T. 14</span></li>
+    <li><span class="x">~A·~B + ~C·(1 + ~B) + ~D</span><span class="why">T. 3</span></li>
+    <li><span class="x">~A·~B + ~C + ~D</span><span class="why">resultado</span></li>
+  </ol>
+  <p>Os exercícios a–e da <strong>prática de simplificação</strong> estão na seção <a href="#exercicios">Exercícios</a>, com a resolução escondida para você tentar antes.</p>
+</section>
+
+<section id="canonicas">
+  <h2><small>aula: formas canônicas e mapa de Karnaugh</small>Formas canônicas</h2>
+  <h3>Soma de produtos (SdP) e produto de somas (PdS)</h3>
+  <ul>
+    <li><strong>SdP:</strong> soma (OR) de produtos (AND). Ex.: <span class="x">AB + ~A~BC + CD + ~D</span>. Uma barra nunca pode cobrir mais de uma variável dentro de um termo (não vale <span class="x">~{ABC}</span>).</li>
+    <li><strong>PdS:</strong> produto (AND) de somas (OR). Ex.: <span class="x">(A + ~B)(C + D)F</span>. É menos usada que a SdP.</li>
+    <li><strong>Forma canônica:</strong> todos os termos têm <strong>todas</strong> as variáveis, diretas ou negadas. Ex. SdP canônica: <span class="x">A~BC + ~AB~C</span>; PdS canônica: <span class="x">(A+B+C)(~A+B+~C)</span>.</li>
+  </ul>
+  <p class="src">Os slides citam mintermos e maxtermos como sinônimos de SdP e PdS canônicas.</p>
+
+  <h3>Obtendo a forma canônica por álgebra</h3>
+  <p>Para cada termo que não tem uma variável, multiplique por <span class="x">(V + ~V)</span>, que vale 1. Exemplo com <span class="x">F = A + ~A·B</span>:</p>
+  <ol class="dv">
+    <li><span class="x">A + ~A·B</span><span class="why">T. 2</span></li>
+    <li><span class="x">1·A + ~A·B</span><span class="why">T. 7</span></li>
+    <li><span class="x">(B + ~B)·A + ~A·B</span><span class="why">T. 14</span></li>
+    <li><span class="x">A·B + A·~B + ~A·B</span><span class="why">SdP canônica</span></li>
+  </ol>
+
+  <h3>Obtendo a forma canônica pela tabela-verdade</h3>
+  <p>Muito mais simples. A <strong>SdP</strong> vem das linhas com saída <strong>1</strong>; o <strong>PdS</strong> vem das linhas com saída <strong>0</strong>.</p>
+  <div class="scroll"><table class="props">
+    <thead><tr><th></th><th>Linhas usadas</th><th>Variável = 0</th><th>Variável = 1</th><th>Junta com</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SdP</strong></td><td>saída 1</td><td>entra negada</td><td>entra direta</td><td>+ entre os termos</td></tr>
+      <tr><td><strong>PdS</strong></td><td>saída 0</td><td>entra direta</td><td>entra negada</td><td>· entre os termos</td></tr>
+    </tbody>
+  </table></div>
+  <div class="pair">
+    <div class="fig"><span class="cap">F = A + ~A·B</span><div class="tt" data-v="A,B" data-tt="0111" data-out="F"></div></div>
+    <div style="min-width:0">
+      <p>Linhas com 1: <span class="x">01 → ~AB</span>, <span class="x">10 → A~B</span>, <span class="x">11 → AB</span></p>
+      <p class="x big"><span class="x">SdP = ~AB + A~B + AB</span></p>
+      <p>Linha com 0: <span class="x">00 → (A + B)</span></p>
+      <p class="x big"><span class="x">PdS = A + B</span></p>
+    </div>
+  </div>
+
+  <h3>Caminho contrário: da forma canônica para a tabela</h3>
+  <p>Dada <span class="x">~A~BC + ~A~B~C + ~ABC + ~AB~C + ABC</span>:</p>
+  <ol>
+    <li>Organize os termos na ordem da tabela: <span class="x">~A~B~C (000)</span>, <span class="x">~A~BC (001)</span>, <span class="x">~AB~C (010)</span>, <span class="x">~ABC (011)</span>, <span class="x">ABC (111)</span>.</li>
+    <li>Preencha com 1 essas linhas.</li>
+    <li>Complete o resto com 0.</li>
+  </ol>
+  <p><strong>Exercício dos slides:</strong> mostre que essa expressão é igual a <span class="x">~A + BC</span>.</p>
+  <ol class="dv">
+    <li><span class="x">~A(~BC + ~B~C + BC + B~C) + ABC</span><span class="why">T. 14, evidência ~A</span></li>
+    <li><span class="x">~A(~B(C + ~C) + B(C + ~C)) + ABC</span><span class="why">T. 14, evidência ~B e B</span></li>
+    <li><span class="x">~A(~B + B) + ABC</span><span class="why">T. 7</span></li>
+    <li><span class="x">~A + ABC</span><span class="why">T. 7</span></li>
+    <li><span class="x">~A + BC</span><span class="why">T. 17 com X = A, Y = BC</span></li>
+  </ol>
+  <div class="pair">
+    <div class="fig"><span class="cap">Tabela-verdade</span><div class="tt" data-v="A,B,C" data-tt="11110001"></div></div>
+    <div class="fig"><span class="cap">Mapa K</span><div class="km" data-v="A,B,C" data-tt="11110001" data-g='[{"c":[0,1,2,3],"t":"~A"},{"c":[3,7],"t":"BC"}]'></div></div>
+  </div>
+</section>
+
+<section id="karnaugh">
+  <h2><small>aula: formas canônicas e mapa de Karnaugh</small>Mapa de Karnaugh</h2>
+  <p>O mapa K mostra a relação entre as entradas e a saída de forma sistemática para simplificar. A entrada pode vir de uma SdP ou da tabela-verdade. Funciona até 6 variáveis; na disciplina usamos no máximo 5 (na prática, 2 a 4).</p>
+
+  <h3>A ordem das linhas e colunas</h3>
+  <p>Quando uma linha ou coluna representa duas variáveis, a sequência é <strong>00, 01, 11, 10</strong> (código Gray). As duas últimas ficam "invertidas" em relação à contagem binária. Assim, células vizinhas diferem em apenas uma variável.</p>
+  <div class="pair">
+    <div class="fig"><span class="cap">2 variáveis</span><div class="km" data-v="A,B" data-tt="0000" data-lab="1"></div></div>
+    <div class="fig"><span class="cap">3 variáveis: linhas A, colunas BC</span><div class="km" data-v="A,B,C" data-tt="00000000" data-lab="1"></div></div>
+  </div>
+  <div class="fig"><span class="cap">4 variáveis: linhas AB, colunas CD</span><div class="km" data-v="A,B,C,D" data-tt="0000000000000000" data-lab="1"></div></div>
+  <p>Cada célula mostra a linha da tabela-verdade correspondente (ABCD em binário). Note que o 3 vem antes do 2, e a linha AB = 11 vem antes da AB = 10.</p>
+
+  <h3>Regras de agrupamento</h3>
+  <ul>
+    <li>Os grupos têm <strong>2<sup>n</sup></strong> células: 1, 2, 4, 8 ou 16. O número de linhas e de colunas do grupo também é potência de 2 (ou 1). Grupos são retângulos, nunca em "L" nem em diagonal.</li>
+    <li>Nomes dos grupos: <strong>termo isolado</strong> (1), <strong>par</strong> (2), <strong>quarteto</strong> (4, "quadra" nos slides), <strong>octeto</strong> (8, "oitava" nos slides) e <strong>hexa</strong> (16, mapa inteiro: S = 1).</li>
+    <li>O mapa <strong>curva sobre si mesmo</strong>: a borda esquerda continua na direita e a de cima continua na de baixo. No mapa de 4 variáveis, os <strong>quatro cantos</strong> formam um quarteto.</li>
+    <li>Todos os 1 precisam estar em algum grupo. Um 1 pode estar em mais de um grupo. Nunca inclua um 0.</li>
+    <li>Prefira grupos <strong>maiores</strong> e <strong>menos</strong> grupos: quanto maior o grupo, menos variáveis sobram no termo.</li>
+  </ul>
+  <div class="scroll"><table class="props">
+    <thead><tr><th>Grupo</th><th>Variáveis que somem</th><th>Termo com 3 var.</th><th>Termo com 4 var.</th></tr></thead>
+    <tbody>
+      <tr><td>termo isolado (1)</td><td>0</td><td>3 letras</td><td>4 letras</td></tr>
+      <tr><td>par (2)</td><td>1</td><td>2 letras</td><td>3 letras</td></tr>
+      <tr><td>quarteto (4)</td><td>2</td><td>1 letra</td><td>2 letras</td></tr>
+      <tr><td>octeto (8)</td><td>3</td><td>S = 1</td><td>1 letra</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Passos para simplificar (slide 23)</h3>
+  <ol>
+    <li>Coloque a função na forma de SdP ou use a tabela-verdade diretamente.</li>
+    <li>Desenhe o mapa K para o número de variáveis.</li>
+    <li>Preencha com 1 as células dos termos da SdP (ou das linhas com saída 1).</li>
+    <li>Agrupe os 1 de modo a usar todos.</li>
+    <li>Em cada grupo, mantenha só as variáveis que <strong>não variam</strong>: se dentro do grupo a variável vale sempre 1, ela entra direta; sempre 0, entra negada; se muda, ela some.</li>
+  </ol>
+
+  <h3>Exemplo de 3 variáveis: <span class="x">S = ABC + A~C + A~B</span></h3>
+  <div class="pair">
+    <div class="fig"><span class="cap">Tabela-verdade</span><div class="tt" data-v="A,B,C" data-tt="00001111"></div></div>
+    <div class="fig"><span class="cap">Mapa K</span><div class="km" data-v="A,B,C" data-tt="00001111" data-g='[{"c":[4,5,6,7],"t":"A"}]'></div>
+    <p class="result">Quarteto na linha A = 1: <span class="x box">S = A</span></p></div>
+  </div>
+  <p>É o mesmo resultado da simplificação algébrica de <span class="x">ABC + A~C + A~B</span> feita na seção anterior.</p>
+
+  <h3>Exemplo de 3 variáveis: <span class="x">F = ~AC + A~BC + ABC</span></h3>
+  <div class="pair">
+    <div class="fig"><span class="cap">Mapa K</span><div class="km" data-v="A,B,C" data-tt="01010101" data-g='[{"c":[1,3,5,7],"t":"C"}]'></div></div>
+    <p class="result" style="align-self:center">Quarteto nas colunas com C = 1. A e B variam, só C fica: <span class="x box">F = C</span></p>
+  </div>
+
+  <h3>Exemplos de agrupamentos de 4 variáveis</h3>
+  <div class="pair">
+    <div class="fig"><span class="cap">Quarteto dos cantos</span><div class="km" data-v="A,B,C,D" data-tt="1010000010100000" data-g='[{"c":[0,2,8,10],"t":"~B~D"}]'></div></div>
+    <div class="fig"><span class="cap">Pares (3 neste exemplo)</span><div class="km" data-v="A,B,C,D" data-tt="0100101101000001" data-g='[{"c":[1,9],"t":"~B~CD"},{"c":[4,6],"t":"~AB~D"},{"c":[7,15],"t":"BCD"}]'></div></div>
+  </div>
+
+  <h3>Exemplo completo de 4 variáveis (slide 37)</h3>
+  <div class="pair">
+    <div class="fig"><span class="cap">Tabela-verdade</span><div class="tt" data-v="A,B,C,D" data-tt="0101111100100001"></div></div>
+    <div class="fig"><span class="cap">Mapa K</span><div class="km" data-v="A,B,C,D" data-tt="0101111100100001" data-g='[{"c":[1,3,5,7],"t":"~AD"},{"c":[4,5,6,7],"t":"~AB"},{"c":[7,15],"t":"BCD"},{"c":[10],"t":"A~BC~D"}]'></div>
+    <p class="result"><span class="x box">S = ~AD + ~AB + BCD + A~BC~D</span></p></div>
+  </div>
+</section>
+
+<section id="projetos">
+  <h2><small>prática: projetos combinacionais</small>Projetos combinacionais</h2>
+  <p>Num projeto você transforma um enunciado em circuito. O roteiro das práticas (represa e monitoramento veicular) segue esta ordem:</p>
+  <ol>
+    <li>Identifique as <strong>entradas</strong> (sensores) e a <strong>saída</strong>, e o que significa 0 e 1 em cada uma.</li>
+    <li>Escreva a <strong>expressão direto do enunciado</strong> ("e" vira ·, "ou" vira +, "qualquer um" vira +).</li>
+    <li>Monte a <strong>tabela-verdade</strong>. Marque com X as combinações impossíveis.</li>
+    <li>Escreva a <strong>SdP canônica</strong> pelas linhas com 1.</li>
+    <li><strong>Simplifique pelas propriedades</strong> até chegar na mesma expressão do mapa.</li>
+    <li>Simplifique pelo <strong>mapa K</strong>.</li>
+    <li>Desenhe o <strong>circuito</strong>; se pedido, só com NAND (e AND) ou só com NOR (e OR).</li>
+  </ol>
+
+  <h3>Exemplo: a represa</h3>
+  <p>Entradas: <span class="x">CH</span> (chovendo = 1), <span class="x">N1</span> (água no nível mínimo = 1), <span class="x">N2</span> (água no nível máximo = 1). A comporta abre (S = 1) quando:</p>
+  <ul>
+    <li>(A) está chovendo e qualquer sensor de nível indica água: <span class="x">CH·(N1 + N2)</span></li>
+    <li>(B) N1 e N2 indicam água: <span class="x">N1·N2</span></li>
+    <li>(C) N2 indica água: <span class="x">N2</span></li>
+  </ul>
+  <p><strong>Direto do enunciado:</strong></p>
+  <ol class="dv">
+    <li><span class="x">S = CH·(N1 + N2) + N1·N2 + N2</span><span class="why">T. 14</span></li>
+    <li><span class="x">CH·N1 + CH·N2 + N1·N2 + N2</span><span class="why">T. 14, evidência N2</span></li>
+    <li><span class="x">CH·N1 + N2·(CH + N1 + 1)</span><span class="why">T. 3</span></li>
+    <li><span class="x">CH·N1 + N2·1</span><span class="why">T. 2</span></li>
+    <li><span class="x">CH·N1 + N2</span><span class="why">resultado</span></li>
+  </ol>
+  <div class="pair">
+    <div class="fig"><span class="cap">Tabela-verdade</span><div class="tt" data-v="CH,N1,N2" data-tt="01010111"></div></div>
+    <div class="fig"><span class="cap">Mapa K</span><div class="km" data-v="CH,N1,N2" data-tt="01010111" data-g='[{"c":[1,3,5,7],"t":"N2"},{"c":[6,7],"t":"CH·N1"}]'></div>
+    <p class="result"><span class="x box">S = CH·N1 + N2</span></p></div>
+  </div>
+  <p><strong>SdP canônica</strong> (linhas 001, 011, 101, 110, 111) e simplificação até o mesmo resultado:</p>
+  <ol class="dv">
+    <li><span class="x">~{CH}·~{N1}·N2 + ~{CH}·N1·N2 + CH·~{N1}·N2 + CH·N1·~{N2} + CH·N1·N2</span><span class="why">T. 5 (repete 111)</span></li>
+    <li><span class="x">~{CH}·N2·(~{N1} + N1) + CH·N2·(~{N1} + N1) + CH·N1·(~{N2} + N2)</span><span class="why">T. 7</span></li>
+    <li><span class="x">~{CH}·N2 + CH·N2 + CH·N1</span><span class="why">T. 14</span></li>
+    <li><span class="x">N2·(~{CH} + CH) + CH·N1</span><span class="why">T. 7 e T. 2</span></li>
+    <li><span class="x">N2 + CH·N1</span><span class="why">resultado</span></li>
+  </ol>
+  <p>O termo <span class="x">CH·N1·N2</span> foi usado duas vezes. Isso é permitido porque <span class="x">X + X = X</span> (T. 5): repetir um termo não muda a expressão.</p>
+  <p><strong>Só NAND:</strong> <span class="x">S = ~~{CH·N1 + N2} = ~{~{CH·N1}·~{N2}}</span> (T. 9 e T. 20), com <span class="x">~{N2}</span> feito por uma NAND com as entradas ligadas.</p>
+  <p><strong>Só NOR:</strong> primeiro passe para PdS com a T. 18: <span class="x">CH·N1 + N2 = (N2 + CH)(N2 + N1)</span>. Depois <span class="x">S = ~{~{CH + N2} + ~{N1 + N2}}</span> (T. 9 e T. 21).</p>
+</section>
+
+<section id="dontcare">
+  <h2><small>aula: condição irrelevante</small>Don't care (X)</h2>
+  <p><strong>Condição irrelevante</strong> é uma combinação de entradas em que não importa o valor da saída. Isso acontece principalmente porque é impossível, na prática, essa combinação ocorrer. Na tabela e no mapa ela é marcada com <strong class="x" style="color:var(--dc)">X</strong>.</p>
+  <ul>
+    <li>Cada X pode valer 1 ou 0, o que for mais conveniente.</li>
+    <li>Use o X como 1 <strong>só quando ele ajuda</strong> a formar um grupo maior.</li>
+    <li>Não é preciso usar todos os X. Um grupo só de X não faz sentido: grupos existem para cobrir os 1.</li>
+  </ul>
+
+  <h3>Exemplo do reservatório</h3>
+  <p>A = sensor de nível máximo, B = sensor de nível mínimo, S = bomba. Não tem como dar nível máximo sem o nível mínimo estar ativado, então <span class="x">A = 1, B = 0</span> é X.</p>
+  <div class="pair">
+    <div class="fig"><span class="cap">Tabela-verdade</span><div class="tt" data-v="A,B" data-tt="11X0"></div></div>
+    <div class="fig"><span class="cap">Mapa K</span><div class="km" data-v="A,B" data-tt="11X0" data-g='[{"c":[0,1],"t":"~A"}]'></div>
+    <p class="result"><span class="x box">S = ~A</span></p></div>
+  </div>
+  <p>Aqui o X não precisou ser usado: o par da linha A = 0 já cobre os dois 1.</p>
+
+  <h3>Exemplo 1 (3 variáveis)</h3>
+  <div class="pair">
+    <div class="fig"><span class="cap">Tabela-verdade</span><div class="tt" data-v="A,B,C" data-tt="1X01X1XX"></div></div>
+    <div class="fig"><span class="cap">Mapa K</span><div class="km" data-v="A,B,C" data-tt="1X01X1XX" data-g='[{"c":[0,1,4,5],"t":"~B"},{"c":[1,3,5,7],"t":"C"}]'></div>
+    <p class="result"><span class="x box">S = ~B + C</span></p></div>
+  </div>
+  <p>Sem os X (tratando todos como 0), os três 1 ficariam isolados: <span class="x">~A~B~C + ~ABC + A~BC</span>. Com os X viram dois quartetos.</p>
+
+  <h3>Exercício dos slides (4 variáveis)</h3>
+  <div class="pair">
+    <div class="fig"><span class="cap">Mapa K</span><div class="km" data-v="A,B,C,D" data-tt="1X10111010X1X1X0" data-g='[{"c":[0,2,4,6,8,10,12,14],"t":"~D"},{"c":[4,5,12,13],"t":"B~C"},{"c":[10,11],"t":"A~BC"}]'></div>
+    <p class="result"><span class="x box">S = ~D + B~C + A~BC</span></p></div>
+    <div style="min-width:0">
+      <ul>
+        <li><strong>Octeto</strong> das colunas CD = 00 e CD = 10 (bordas vizinhas!): <span class="x">~D</span>. Usa os X de 1100 e 1110.</li>
+        <li><strong>Quarteto</strong> das linhas AB = 01 e 11 com CD = 00 e 01: <span class="x">B~C</span>.</li>
+        <li><strong>Par</strong> 1010 (X) e 1011: <span class="x">A~BC</span>.</li>
+        <li>O X de 0001 não foi usado.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Prática: monitoramento veicular</h3>
+  <p>R = rotação acima de 2.000 rpm, P = pressão do óleo com anomalia, T8 = água acima de 80 °C, T9 = água acima de 90 °C. O alarme toca com pressão anômala, ou acima de 80 °C com R = 1, ou acima de 90 °C (tolerado até 90 °C com R = 0). Como os sensores nunca erram, <span class="x">T8 = 0</span> com <span class="x">T9 = 1</span> (acima de 90 °C mas não de 80 °C) é impossível: coluna inteira de X.</p>
+  <div class="pair">
+    <div class="fig"><span class="cap">Mapa K (linhas R P, colunas T8 T9)</span><div class="km" data-v="R,P,T8,T9" data-tt="0X011X110X111X11" data-g='[{"c":[4,5,6,7,12,13,14,15],"t":"P"},{"c":[1,3,5,7,9,11,13,15],"t":"T9"},{"c":[10,11,14,15],"t":"R·T8"}]'></div>
+    <p class="result"><span class="x box">S = P + T9 + R·T8</span></p></div>
+    <div style="min-width:0">
+      <p>Dois termos unitários (octetos P e T9) e um com uma dupla (quarteto R·T8), como o roteiro pedia.</p>
+      <p>O octeto T9 só existe porque a coluna 01 é toda X. Sem os X, a SdP canônica simplificada por propriedades dá <span class="x">P·~{T9} + T8·T9 + R·T8</span>: funciona, mas é maior.</p>
+    </div>
+  </div>
+
+  <h3>Exemplo 4.15 do livro: porta do elevador</h3>
+  <p>M = elevador se movendo (1) ou parado (0). F1, F2, F3 indicam o andar e só um pode valer 1 por vez. ABRIR = 1 quando o elevador está parado em algum andar. Qualquer combinação com dois ou mais F em 1 é impossível: X.</p>
+  <div class="pair">
+    <div class="fig"><span class="cap">Mapa K (linhas M F1, colunas F2 F3)</span><div class="km" data-v="M,F1,F2,F3" data-tt="011X1XXX000X0XXX" data-g='[{"c":[1,3,5,7],"t":"~M·F3"},{"c":[2,3,6,7],"t":"~M·F2"},{"c":[4,5,6,7],"t":"~M·F1"}]'></div></div>
+    <p class="result" style="align-self:center"><span class="x">ABRIR = ~M·F1 + ~M·F2 + ~M·F3</span><br><span class="x box">ABRIR = ~M·(F1 + F2 + F3)</span><br><span class="src">(T. 14, evidência ~M)</span></p>
+  </div>
+</section>
+
+<section id="exercicios">
+  <h2><small>para treinar</small>Exercícios</h2>
+  <p>Tente cada um no papel antes de abrir a resolução.</p>
+
+  <h3>Prática de simplificação</h3>
+  <div class="q"><span class="tag">prática · item a</span><p>Simplifique <span class="x">AB + ~AC + A~B + AC</span>.</p></div>
+  <details><summary>Ver resolução</summary><div>
+    <ol class="dv">
+      <li><span class="x">AB + A~B + ~AC + AC</span><span class="why">T. 10</span></li>
+      <li><span class="x">A(B + ~B) + C(~A + A)</span><span class="why">T. 14</span></li>
+      <li><span class="x">A·1 + C·1</span><span class="why">T. 7</span></li>
+      <li><span class="x">A + C</span><span class="why">T. 2</span></li>
+    </ol>
+  </div></details>
+
+  <div class="q"><span class="tag">prática · item b</span><p>Simplifique <span class="x">~{~AB} + ABC</span>.</p></div>
+  <details><summary>Ver resolução</summary><div>
+    <ol class="dv">
+      <li><span class="x">~~A + ~B + ABC</span><span class="why">T. 20</span></li>
+      <li><span class="x">A + ~B + ABC</span><span class="why">T. 9</span></li>
+      <li><span class="x">A + A·BC + ~B</span><span class="why">T. 10</span></li>
+      <li><span class="x">A + ~B</span><span class="why">T. 15 (X = A, Y = BC)</span></li>
+    </ol>
+  </div></details>
+
+  <div class="q"><span class="tag">prática · item c</span><p>Simplifique <span class="x">~{A + C} + ~{A + ~B + C}</span>.</p></div>
+  <details><summary>Ver resolução</summary><div>
+    <ol class="dv">
+      <li><span class="x">~A·~C + ~A·~~B·~C</span><span class="why">T. 21</span></li>
+      <li><span class="x">~A~C + ~AB~C</span><span class="why">T. 9</span></li>
+      <li><span class="x">~A~C(1 + B)</span><span class="why">T. 14</span></li>
+      <li><span class="x">~A~C·1 = ~A~C</span><span class="why">T. 3 e T. 2</span></li>
+    </ol>
+    <p>Também pode ser escrito como <span class="x">~{A + C}</span> (T. 21): uma única porta NOR.</p>
+  </div></details>
+
+  <div class="q"><span class="tag">prática · item d</span><p>Simplifique <span class="x">A ⊕ B + A ⊗ B</span>.</p></div>
+  <details><summary>Ver resolução</summary><div>
+    <ol class="dv">
+      <li><span class="x">(~AB + A~B) + (AB + ~A~B)</span><span class="why">T. 22 e T. 24</span></li>
+      <li><span class="x">~A(B + ~B) + A(~B + B)</span><span class="why">T. 14</span></li>
+      <li><span class="x">~A + A</span><span class="why">T. 7 e T. 2</span></li>
+      <li><span class="x">1</span><span class="why">T. 7</span></li>
+    </ol>
+    <p>Faz sentido: as entradas ou são diferentes (⊕ = 1) ou são iguais (⊗ = 1).</p>
+  </div></details>
+
+  <div class="q"><span class="tag">prática · item e</span><p>Simplifique <span class="x">~{AB + ~{AC} + ABC}</span>.</p></div>
+  <details><summary>Ver resolução</summary><div>
+    <ol class="dv">
+      <li><span class="x">~{AB + ~A + ~C + ABC}</span><span class="why">T. 20 em ~{AC}</span></li>
+      <li><span class="x">~{AB + ~A + ~C}</span><span class="why">T. 15 (AB + AB·C = AB)</span></li>
+      <li><span class="x">~{~A + B + ~C}</span><span class="why">T. 17 (~A + AB = ~A + B)</span></li>
+      <li><span class="x">~~A·~B·~~C</span><span class="why">T. 21</span></li>
+      <li><span class="x">A~BC</span><span class="why">T. 9</span></li>
+    </ol>
+  </div></details>
+
+  <h3>Exercícios dos slides de Don't Care</h3>
+  <div class="q"><span class="tag">slide 10 · circuito</span><p>No circuito, A passa por um NOT e entra numa AND com B; essa saída e C negado entram numa <strong>NOR</strong>; a saída da NOR entra numa AND final junto com uma OR de A e C. Encontre a expressão, simplifique por propriedades, faça a tabela-verdade e o mapa K.</p></div>
+  <details><summary>Ver resolução</summary><div>
+    <p>Expressão lida do circuito: <span class="x">x = ~{~AB + ~C}·(A + C)</span></p>
+    <ol class="dv">
+      <li><span class="x">~{~AB}·~~C·(A + C)</span><span class="why">T. 21</span></li>
+      <li><span class="x">(~~A + ~B)·C·(A + C)</span><span class="why">T. 20 e T. 9</span></li>
+      <li><span class="x">(A + ~B)·(C·A + C·C)</span><span class="why">T. 9 e T. 14</span></li>
+      <li><span class="x">(A + ~B)·(C·A + C)</span><span class="why">T. 6</span></li>
+      <li><span class="x">(A + ~B)·C</span><span class="why">T. 15</span></li>
+      <li><span class="x">AC + ~BC</span><span class="why">T. 14</span></li>
+    </ol>
+    <div class="pair">
+      <div class="fig"><span class="cap">Tabela-verdade</span><div class="tt" data-v="A,B,C" data-tt="01000101" data-out="x"></div></div>
+      <div class="fig"><span class="cap">Mapa K</span><div class="km" data-v="A,B,C" data-tt="01000101" data-g='[{"c":[5,7],"t":"AC"},{"c":[1,5],"t":"~BC"}]'></div>
+      <p class="result"><span class="x box">x = AC + ~BC = C(A + ~B)</span></p></div>
+    </div>
+  </div></details>
+
+  <div class="q"><span class="tag">slide 11 · circuito</span><p>Uma AND de três entradas recebe A, B e C negado; uma <strong>NAND</strong> recebe C e D; as duas saídas entram numa OR; a saída da OR e D entram numa <strong>XNOR</strong> que dá S.</p></div>
+  <details><summary>Ver resolução</summary><div>
+    <p>Expressão lida do circuito: <span class="x">S = (AB~C + ~{CD}) ⊗ D</span></p>
+    <ol class="dv">
+      <li><span class="x">(AB~C + ~C + ~D) ⊗ D</span><span class="why">T. 20</span></li>
+      <li><span class="x">(~C + ~D) ⊗ D</span><span class="why">T. 15 (~C + ~C·AB = ~C)</span></li>
+      <li><span class="x">(~C + ~D)·D + ~{~C + ~D}·~D</span><span class="why">T. 24</span></li>
+      <li><span class="x">~CD + ~DD + C·D·~D</span><span class="why">T. 14, T. 21 e T. 9</span></li>
+      <li><span class="x">~CD + 0 + C·0</span><span class="why">T. 8</span></li>
+      <li><span class="x">~CD</span><span class="why">T. 4 e T. 1</span></li>
+    </ol>
+    <div class="pair">
+      <div class="fig"><span class="cap">Mapa K</span><div class="km" data-v="A,B,C,D" data-tt="0100010001000100" data-g='[{"c":[1,5,9,13],"t":"~CD"}]'></div>
+      <p class="result">Quarteto na coluna CD = 01: <span class="x box">S = ~CD</span></p></div>
+    </div>
+  </div></details>
+
+  <div class="q"><span class="tag">slide 12 · expressão</span><p>Dada <span class="x">S = ~{~{AC} + B + D} + C·~{ACD}</span>, encontre o circuito, a simplificação, a tabela-verdade e o mapa K.</p></div>
+  <details><summary>Ver resolução</summary><div>
+    <ol class="dv">
+      <li><span class="x">~~{AC}·~B·~D + C·(~A + ~C + ~D)</span><span class="why">T. 21 e T. 20</span></li>
+      <li><span class="x">AC~B~D + C~A + C~C + C~D</span><span class="why">T. 9 e T. 14</span></li>
+      <li><span class="x">A~BC~D + ~AC + C~D</span><span class="why">T. 8 e T. 1</span></li>
+      <li><span class="x">C~D(A~B + 1) + ~AC</span><span class="why">T. 14</span></li>
+      <li><span class="x">C~D + ~AC</span><span class="why">T. 3 e T. 2</span></li>
+      <li><span class="x">C(~A + ~D)</span><span class="why">T. 14</span></li>
+    </ol>
+    <div class="pair">
+      <div class="fig"><span class="cap">Mapa K</span><div class="km" data-v="A,B,C,D" data-tt="0011001100100010" data-g='[{"c":[2,3,6,7],"t":"~AC"},{"c":[2,6,10,14],"t":"C~D"}]'></div>
+      <p class="result"><span class="x box">S = C(~A + ~D)</span></p></div>
+    </div>
+    <p>Circuito original: AND de A e C → NOT; OR dessa saída com B e D → NOT (ou uma NOR de 3 entradas); NAND de A, C e D; AND de C com essa NAND; OR final das duas partes.</p>
+  </div></details>
+
+  <div class="q"><span class="tag">slide 15 · prova</span><p>Mostre que <span class="x">~{~AB + A~B} = AB + ~A~B</span>, citando as propriedades.</p></div>
+  <details><summary>Ver resolução</summary><div><p>Está resolvido na seção <a href="#simplificacao">Simplificação algébrica</a> (primeiro exemplo): T. 21, T. 20, T. 9, T. 14 e T. 8.</p></div></details>
+</section>
+
+<section id="lab">
+  <h2><small>ferramenta</small>Treino de mapa K</h2>
+  <p>Clique nas células para alternar entre 0, 1 e X. O treino mostra a menor SdP (menos termos, depois menos letras) e desenha os grupos. Use para conferir seus exercícios. Quando existem duas respostas mínimas igualmente boas, ele mostra só uma delas.</p>
+  <div class="lab">
+    <div class="controls">
+      <label for="lab-n">Variáveis</label>
+      <select id="lab-n"><option value="2">2 (A, B)</option><option value="3">3 (A, B, C)</option><option value="4" selected>4 (A, B, C, D)</option></select>
+      <label for="lab-ex">Exemplo</label>
+      <select id="lab-ex">
+        <option value="">escolher…</option>
+        <option value="4|1X10111010X1X1X0">Exercício dos slides (don't care)</option>
+        <option value="3|1X01X1XX">Exemplo 1 (don't care)</option>
+        <option value="4|0101111100100001">Slide 37</option>
+        <option value="3|01010111">Represa (CH, N1, N2)</option>
+        <option value="4|0X011X110X111X11">Monitoramento (R, P, T8, T9)</option>
+        <option value="4|011X1XXX000X0XXX">Elevador (M, F1, F2, F3)</option>
+      </select>
+      <button type="button" id="lab-clear">Limpar</button>
+    </div>
+    <div class="pair" style="margin:0">
+      <div id="lab-map"></div>
+      <div style="min-width:0"><p class="result" id="lab-out"></p><ul class="legend" id="lab-leg"></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Baseado nos slides "Simplificação Algébrica", "Formas canônicas de funções lógicas e Mapa de Karnaugh" e "Condição irrelevante – Don't Care" do prof. Mateus Clemente de Sousa, e nas práticas de simplificação, represa e monitoramento veicular. Leitura recomendada: Tocci, Widmer e Moss, 11ª ed., tópicos 3.10–3.12, 4.1–4.3 e 4.5.</p>
+</footer>
+</main>
+</div>
+
+<script>
+(function () {
+  // Mini-sintaxe: ~X nega um símbolo; ~{...} nega o grupo; {...} só agrupa.
+  function ex(s) {
+    var i = 0;
+    function esc(c) { return c === "<" ? "&lt;" : c === ">" ? "&gt;" : c === "&" ? "&amp;" : c; }
+    function atom() {
+      if (s[i] === "~") { i++; var r = atom(); return { h: '<span class="ov" style="--d:' + r.d + '">' + r.h + "</span>", d: r.d + 1 }; }
+      if (s[i] === "{") { i++; var g = seq(); i++; return g; }
+      var t = esc(s[i++] || "");
+      while (i < s.length && /[0-9]/.test(s[i])) t += s[i++];
+      return { h: t, d: 0 };
+    }
+    function seq() {
+      var h = "", d = 0;
+      while (i < s.length && s[i] !== "}") {
+        if (s[i] === "~" || s[i] === "{") { var r = atom(); h += r.h; d = Math.max(d, r.d); }
+        else h += esc(s[i++]);
+      }
+      return { h: h, d: d };
+    }
+    return seq().h;
+  }
+  window.boolEx = ex;
+  document.querySelectorAll(".x, .why, .src").forEach(function (el) {
+    if (el.querySelector(".x") || el.textContent.indexOf("~") < 0 && !el.classList.contains("x")) return;
+    el.innerHTML = ex(el.textContent);
+  });
+
+  var GRAY = [0, 1, 3, 2];
+  var GCOL = ["var(--g1)", "var(--g2)", "var(--g3)", "var(--g4)"];
+  function bits(v, n) { var s = v.toString(2); while (s.length < n) s = "0" + s; return s; }
+  function kind(sz) { return { 1: "termo isolado", 2: "par", 4: "quarteto", 8: "octeto", 16: "hexa" }[sz] || ""; }
+
+  function layout(n) {
+    if (n === 2) return { rv: 1, cv: 1, rows: [0, 1], cols: [0, 1], idx: function (r, c) { return r * 2 + c; } };
+    if (n === 3) return { rv: 1, cv: 2, rows: [0, 1], cols: GRAY, idx: function (r, c) { return r * 4 + c; } };
+    return { rv: 2, cv: 2, rows: GRAY, cols: GRAY, idx: function (r, c) { return r * 4 + c; } };
+  }
+
+  function buildKm(vars, tt, groups, opts) {
+    opts = opts || {};
+    var n = vars.length, L = layout(n);
+    var rName = vars.slice(0, L.rv).join(""), cName = vars.slice(L.rv).join("");
+    var tbl = document.createElement("table");
+    tbl.className = "km" + (opts.edit ? " edit" : "");
+    var h = '<thead><tr><th class="corner">' + rName + " \\ " + cName + "</th>";
+    L.cols.forEach(function (c) { h += "<th>" + cName + " = " + bits(c, L.cv) + "</th>"; });
+    h += "</tr></thead><tbody>";
+    L.rows.forEach(function (r) {
+      h += "<tr><th>" + rName + " = " + bits(r, L.rv) + "</th>";
+      L.cols.forEach(function (c) {
+        var k = L.idx(r, c), v = tt[k] || "0";
+        var mine = [];
+        (groups || []).forEach(function (g, gi) { if (g.c.indexOf(k) >= 0) mine.push(gi); });
+        var sh = mine.map(function (gi, j) { return "inset 0 0 0 " + (3 * (j + 1)) + "px " + GCOL[gi % 4]; }).join(",");
+        var bg = mine.length ? "background:color-mix(in srgb," + GCOL[mine[0] % 4] + " 13%, var(--paper));" : "";
+        var txt = opts.lab ? '<span style="font-size:.78rem;color:var(--muted)">' + k + "</span>" : v;
+        h += '<td class="v' + v.toLowerCase() + '" data-k="' + k + '"' + (opts.edit ? ' tabindex="0" role="button" aria-label="célula ' + bits(k, n) + ", valor " + v + '"' : "") +
+          ' style="' + bg + (sh ? "box-shadow:" + sh : "") + '">' + txt + "</td>";
+      });
+      h += "</tr>";
+    });
+    tbl.innerHTML = h + "</tbody>";
+    return tbl;
+  }
+
+  function legend(groups) {
+    var ul = document.createElement("ul");
+    ul.className = "legend";
+    groups.forEach(function (g, gi) {
+      var li = document.createElement("li");
+      li.innerHTML = '<i style="color:' + GCOL[gi % 4] + '"></i><span class="x">' + ex(g.t) + "</span><em>" + kind(g.c.length) + "</em>";
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+
+  document.querySelectorAll("div.km").forEach(function (el) {
+    var vars = el.dataset.v.split(","), tt = el.dataset.tt.replace(/\s/g, "");
+    var groups = el.dataset.g ? JSON.parse(el.dataset.g) : [];
+    var wrap = document.createElement("div");
+    wrap.className = "scroll"; wrap.style.margin = "0";
+    wrap.appendChild(buildKm(vars, tt, groups, { lab: el.dataset.lab }));
+    el.appendChild(wrap);
+    if (groups.length) el.appendChild(legend(groups));
+  });
+
+  document.querySelectorAll("div.tt").forEach(function (el) {
+    var vars = el.dataset.v.split(","), tt = el.dataset.tt, n = vars.length, out = el.dataset.out || "S";
+    var h = "<thead><tr>" + vars.map(function (v) { return "<th>" + v + "</th>"; }).join("") + '<th class="o">' + out + "</th></tr></thead><tbody>";
+    for (var k = 0; k < (1 << n); k++) {
+      var v = tt[k], b = bits(k, n);
+      h += '<tr class="' + (v === "1" ? "h1" : v === "X" ? "hx" : "") + '">' + b.split("").map(function (c) { return "<td>" + c + "</td>"; }).join("") +
+        '<td class="o v' + v.toLowerCase() + '">' + v + "</td></tr>";
+    }
+    var tbl = document.createElement("table");
+    tbl.className = "tt"; tbl.innerHTML = h + "</tbody>";
+    var wrap = document.createElement("div");
+    wrap.className = "scroll"; wrap.style.margin = "0";
+    wrap.appendChild(tbl); el.appendChild(wrap);
+  });
+
+  // Menor soma de produtos: implicantes primos + cobertura mínima.
+  function solve(n, tt) {
+    var N = 1 << n, ones = [], ok = {};
+    for (var k = 0; k < N; k++) { if (tt[k] === "1") ones.push(k); if (tt[k] !== "0") ok[k] = 1; }
+    if (!ones.length) return { expr: "0", groups: [] };
+    var imps = [], total = Math.pow(3, n);
+    for (var p = 0; p < total; p++) {
+      var pat = [], q = p;
+      for (var j = 0; j < n; j++) { pat.push(q % 3); q = Math.floor(q / 3); }
+      var cells = [], good = true;
+      for (var c = 0; c < N && good; c++) {
+        var inside = true;
+        for (var j2 = 0; j2 < n; j2++) { var bit = (c >> (n - 1 - j2)) & 1; if (pat[j2] !== 2 && pat[j2] !== bit) { inside = false; break; } }
+        if (inside) { if (!ok[c]) good = false; else cells.push(c); }
+      }
+      if (good) imps.push({ pat: pat, c: cells, lits: pat.filter(function (x) { return x !== 2; }).length });
+    }
+    var primes = imps.filter(function (a) {
+      if (!a.c.some(function (x) { return tt[x] === "1"; })) return false;
+      return !imps.some(function (b) { return b.c.length > a.c.length && a.c.every(function (x) { return b.c.indexOf(x) >= 0; }); });
+    });
+    var chosen = [], left = ones.slice();
+    var changed = true;
+    while (changed) {
+      changed = false;
+      for (var a = 0; a < left.length; a++) {
+        var cov = primes.filter(function (pr) { return pr.c.indexOf(left[a]) >= 0; });
+        if (cov.length === 1 && chosen.indexOf(cov[0]) < 0) {
+          chosen.push(cov[0]);
+          left = left.filter(function (x) { return cov[0].c.indexOf(x) < 0; });
+          changed = true; break;
+        }
+      }
+    }
+    if (left.length) {
+      var rest = primes.filter(function (pr) { return chosen.indexOf(pr) < 0 && pr.c.some(function (x) { return left.indexOf(x) >= 0; }); });
+      var best = null;
+      for (var size = 1; size <= rest.length && !best; size++) {
+        (function comb(start, pick) {
+          if (pick.length === size) {
+            var cover = left.every(function (x) { return pick.some(function (pr) { return pr.c.indexOf(x) >= 0; }); });
+            if (cover) {
+              var l = pick.reduce(function (s2, pr) { return s2 + pr.lits; }, 0);
+              if (!best || l < best.l) best = { pick: pick.slice(), l: l };
+            }
+            return;
+          }
+          for (var t = start; t < rest.length; t++) { pick.push(rest[t]); comb(t + 1, pick); pick.pop(); }
+        })(0, []);
+      }
+      chosen = chosen.concat(best.pick);
+    }
+    chosen.sort(function (a2, b2) { return b2.c.length - a2.c.length; });
+    var vars = ["A", "B", "C", "D"].slice(0, n);
+    var groups = chosen.map(function (pr) {
+      var t = pr.pat.map(function (x, j3) { return x === 2 ? "" : (x === 1 ? vars[j3] : "~" + vars[j3]); }).join("");
+      return { c: pr.c, t: t || "1" };
+    });
+    return { expr: groups.map(function (g) { return g.t; }).join(" + "), groups: groups };
+  }
+
+  var labN = document.getElementById("lab-n"), labEx = document.getElementById("lab-ex");
+  var labMap = document.getElementById("lab-map"), labOut = document.getElementById("lab-out"), labLeg = document.getElementById("lab-leg");
+  var state = { n: 4, tt: "1X101110" + "10X1X1X0" };
+  function draw() {
+    var r = solve(state.n, state.tt);
+    var vars = ["A", "B", "C", "D"].slice(0, state.n);
+    labMap.innerHTML = "";
+    var wrap = document.createElement("div");
+    wrap.className = "scroll"; wrap.style.margin = "0";
+    wrap.appendChild(buildKm(vars, state.tt, r.groups, { edit: true }));
+    labMap.appendChild(wrap);
+    labOut.innerHTML = 'S = <span class="x box">' + ex(r.expr) + "</span>";
+    labLeg.replaceWith(labLeg = legend(r.groups));
+    labLeg.id = "lab-leg";
+  }
+  function cycle(k) {
+    var nx = { "0": "1", "1": "X", "X": "0" }[state.tt[k]];
+    state.tt = state.tt.slice(0, k) + nx + state.tt.slice(k + 1);
+    draw();
+    var cell = labMap.querySelector('td[data-k="' + k + '"]');
+    if (cell) cell.focus();
+  }
+  labMap.addEventListener("click", function (e) { var td = e.target.closest("td[data-k]"); if (td) cycle(+td.dataset.k); });
+  labMap.addEventListener("keydown", function (e) {
+    var td = e.target.closest("td[data-k]");
+    if (td && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); cycle(+td.dataset.k); }
+  });
+  labN.addEventListener("change", function () { state.n = +labN.value; state.tt = "0".repeat(1 << state.n); labEx.value = ""; draw(); });
+  labEx.addEventListener("change", function () {
+    if (!labEx.value) return;
+    var parts = labEx.value.split("|");
+    state.n = +parts[0]; state.tt = parts[1]; labN.value = parts[0]; draw();
+  });
+  document.getElementById("lab-clear").addEventListener("click", function () { state.tt = "0".repeat(1 << state.n); labEx.value = ""; draw(); });
+  labEx.value = "4|1X10111010X1X1X0";
+  draw();
+
+  // Índice: destaca a seção visível.
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id); });
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    document.querySelectorAll("main section[id]").forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+
+</body></html>
