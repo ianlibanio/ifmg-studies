@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistemas Digitais interativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4F7;--surface:#FFFFFF;--surface2:#E7EBF0;--ink:#14212B;--ink2:#4B5B69;--line:#C9D1DA;
+  --in:#2447D5;--in-bg:#E4EAFC;--on-in:#FFFFFF;--out:#C96A00;--out-ink:#8A4700;--out-bg:#FCEFD9;
+  --ok:#17784D;--ok-bg:#DDF1E7;--bad:#C2244B;--bad-bg:#FBE1E7;--road:#AEB8C3;
+  --f-body:'Barlow','Segoe UI',system-ui,-apple-system,sans-serif;
+  --f-head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1822;--surface:#16222E;--surface2:#1E2D3C;--ink:#E8EEF4;--ink2:#A3B3C2;--line:#34485C;
+    --in:#8FAEFF;--in-bg:#1C2C52;--on-in:#0F1822;--out:#FFB547;--out-ink:#FFC56E;--out-bg:#3B2A0E;
+    --ok:#58C896;--ok-bg:#143326;--bad:#FF8198;--bad-bg:#43192A;--road:#2A3A4A;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1822;--surface:#16222E;--surface2:#1E2D3C;--ink:#E8EEF4;--ink2:#A3B3C2;--line:#34485C;
+  --in:#8FAEFF;--in-bg:#1C2C52;--on-in:#0F1822;--out:#FFB547;--out-ink:#FFC56E;--out-bg:#3B2A0E;
+  --ok:#58C896;--ok-bg:#143326;--bad:#FF8198;--bad-bg:#43192A;--road:#2A3A4A;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 7rem);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+:focus-visible{outline:3px solid var(--in);outline-offset:2px;border-radius:4px}
+a{color:var(--in)}
+b,strong{font-weight:600}
+.mono,.calc,.tt,.km,.bit,.led,.cell,.eqs{font-family:var(--f-mono)}
+.ov{text-decoration:overline}
+sub{font-size:.72em}
+
+/* barra superior */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem;padding:.55rem clamp(1rem,4vw,2rem)}
+.brand{font:700 1.2rem/1 var(--f-head);color:var(--ink);text-decoration:none}
+.prog{margin-left:auto;font-size:.92rem;color:var(--ink2)}
+.tabs{display:flex;gap:.2rem;overflow-x:auto;width:100%;order:3;scrollbar-width:none;margin:0 -.4rem}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:.3rem .65rem;border-radius:6px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:.98rem}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{background:var(--in-bg);color:var(--in);font-weight:600}
+@media (min-width:920px){.tabs{width:auto;order:0;margin:0 0 0 .8rem}}
+
+main{max-width:1000px;margin:0 auto;padding:clamp(1.6rem,4vw,3rem) clamp(1rem,4vw,2rem) 3rem}
+main p,main ul,main ol{max-width:68ch}
+main li{margin:.2rem 0}
+h1{font:700 clamp(2.2rem,6.4vw,3.5rem)/1.03 var(--f-head);letter-spacing:-.012em;margin:0 0 .7rem;max-width:20ch}
+h2{font:600 1.8rem/1.12 var(--f-head);margin:3.4rem 0 .5rem;scroll-margin-top:7rem;padding-top:1rem;border-top:2px solid var(--ink)}
+h3{font:600 1.22rem/1.2 var(--f-head);margin:1.7rem 0 .3rem}
+.ch-n{margin:0 0 .4rem;color:var(--ink2);font-weight:500}
+.lede{font-size:1.2rem;line-height:1.45;color:var(--ink2);max-width:56ch;margin:.2rem 0 0}
+.toc{margin:1.6rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem}
+.toc button{font:500 .95rem var(--f-body);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:.25rem .75rem;cursor:pointer}
+.toc button:hover{border-color:var(--ink)}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;font-size:1rem;line-height:1.45;overflow-x:auto;max-width:max-content;margin:.8rem 0}
+.rules{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.4rem .5rem}
+.rules li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.15rem .6rem;margin:0}
+.aside{border-left:3px solid var(--line);padding:.1rem 0 .1rem 1rem;color:var(--ink2);max-width:66ch}
+.steps{padding-left:1.3rem}
+figure{margin:1.2rem 0}
+figcaption{color:var(--ink2);font-size:.95rem;max-width:68ch;margin-top:.4rem}
+
+/* botões */
+.btn{font:600 1rem var(--f-body);border:1.5px solid var(--in);background:var(--in);color:var(--on-in);border-radius:8px;padding:.5rem 1rem;cursor:pointer;min-height:2.6rem}
+.btn.ghost{background:transparent;color:var(--in)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.9rem}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:500 .98rem var(--f-body);background:var(--surface);color:var(--ink);border:0;border-right:1.5px solid var(--line);padding:.4rem .85rem;cursor:pointer;min-height:2.5rem}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--in);color:var(--on-in);font-weight:600}
+
+/* painéis interativos */
+.w{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem clamp(.8rem,2.5vw,1.3rem) 1.2rem;margin:1.4rem 0}
+.w.ex{border-left:5px solid var(--out)}
+.w-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;margin-bottom:.7rem}
+.w-kind{font-size:.9rem;font-weight:600;color:var(--in)}
+.w-kind.k-ex{color:var(--out-ink)}
+.w-kind.k-demo{color:var(--ink2)}
+.w-title{margin:0;font-size:1.25rem}
+.w-done{margin-left:auto;font-size:.9rem;font-weight:600;color:var(--ok);background:var(--ok-bg);border-radius:999px;padding:.05rem .65rem}
+.w-text p:first-child{margin-top:0}
+.w-note{min-height:1.6em;margin:.8rem 0 0}
+.hint{color:var(--ink2);font-size:.95rem;margin:.4rem 0 0}
+.fb{margin:.8rem 0 0;font-weight:500;min-height:1.6em}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.sol{margin-top:1rem;padding-top:.9rem;border-top:1px dashed var(--line)}
+.sol h4{font:600 1.05rem var(--f-head);margin:0 0 .3rem}
+.notes{padding-left:0;list-style:none}
+.notes li{padding-left:2rem;position:relative;margin:.3rem 0}
+.notes li b:first-child{position:absolute;left:0;font-family:var(--f-mono);color:var(--out-ink)}
+
+.pins{display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end}
+.pin{display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:2.6rem}
+.pin-n{font:500 .92rem var(--f-mono);color:var(--ink2);white-space:nowrap}
+.bit{width:2.7rem;height:2.7rem;border-radius:8px;border:2px solid var(--in);background:var(--surface);color:var(--in);font-size:1.25rem;font-weight:600;cursor:pointer}
+.bit[aria-pressed="true"]{background:var(--in);color:var(--on-in)}
+.led{width:2.7rem;height:2.7rem;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:1.2rem;font-weight:600;color:var(--ink2);background:var(--surface2)}
+.led.on{background:var(--out);border-color:var(--out);color:#1b1200}
+.io{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.8rem 1.1rem}
+.io-arrow{font-size:1.4rem;color:var(--ink2);padding-bottom:.45rem}
+.eqs{list-style:none;padding:0;margin:.9rem 0 0;font-size:1rem}
+.eqs li{margin:.15rem 0}
+.ex-grid{display:grid;gap:1.2rem 2rem;grid-template-columns:1fr;align-items:start}
+@media (min-width:720px){.ex-grid{grid-template-columns:minmax(0,1fr) auto}}
+.tt-wrap{overflow-x:auto}
+
+/* tabelas */
+.tt{border-collapse:collapse;font-size:.98rem}
+.tt th,.tt td{padding:.22rem .7rem;text-align:center;border-bottom:1px solid var(--line)}
+.tt th{font-weight:600;border-bottom:2px solid var(--ink);white-space:nowrap}
+.tt .o{background:var(--out-bg);color:var(--out-ink);font-weight:600}
+.tt th.o{color:var(--ink)}
+.tt tbody tr.cur td{background:var(--in-bg);box-shadow:inset 0 2px 0 var(--in),inset 0 -2px 0 var(--in)}
+.tt.pick tbody tr{cursor:pointer}
+.tt td.txt{text-align:left;font-family:var(--f-body)}
+.tt .asy td{background:var(--surface2)}
+.cell{width:2.2rem;height:1.9rem;border-radius:5px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);font-size:1rem;cursor:pointer}
+.cell.one{border-color:var(--out);background:var(--out-bg);color:var(--out-ink);font-weight:600}
+.cell.bad{border:2px dashed var(--bad);background:var(--bad-bg);color:var(--bad)}
+.cell.good{border-color:var(--ok)}
+.kms{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:1.1rem}
+.km{border-collapse:collapse;font-size:.95rem}
+.km caption{font:600 1rem var(--f-body);text-align:left;padding-bottom:.3rem}
+.km th{font-weight:500;color:var(--ink2);padding:.2rem .5rem;white-space:nowrap}
+.km td{border:1px solid var(--line);width:2.6rem;height:2.2rem;text-align:center}
+.km td.one{background:var(--out-bg);color:var(--out-ink);font-weight:600}
+.km td.cur{outline:3px solid var(--in);outline-offset:-3px}
+
+/* diagramas de tempo */
+.wave-scroll{display:flex;overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-top:.8rem}
+.wave-labels{position:sticky;left:0;z-index:1;flex:none;background:var(--surface);border-right:1px solid var(--line);padding-left:.6rem;padding-right:.6rem}
+.wave-l{display:flex;align-items:center;justify-content:flex-end;font:500 .9rem var(--f-mono);white-space:nowrap}
+.wave-l.l-out,.wave-l.l-user{color:var(--out-ink);font-weight:600}
+.wv{flex:none;display:block}
+.wv-p{fill:none;stroke-width:2;stroke-linejoin:round;pointer-events:none}
+.wv-clk{stroke:var(--ink)} .wv-in{stroke:var(--in)} .wv-out{stroke:var(--out);stroke-width:2.6}
+.wv-base{stroke:var(--line);stroke-width:1}
+.wv-mark{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 4;opacity:.55}
+.wv-mark.hot{stroke:var(--out);stroke-width:2;stroke-dasharray:none;opacity:1}
+.wv-ml{font:500 12px var(--f-mono);fill:var(--ink2)}
+.wv-ml.hot{fill:var(--out-ink);font-weight:700}
+.wv-seg{fill:var(--surface);stroke:var(--line);stroke-width:1;cursor:pointer}
+.wv-seg:hover{fill:var(--out-bg)}
+.wv-seg.bad{fill:var(--bad-bg);stroke:var(--bad);stroke-dasharray:4 3;stroke-width:1.5}
+.wv-seg.good{fill:var(--ok-bg);stroke:var(--ok)}
+.wv-unk{fill:var(--surface2);opacity:.7}
+.wv-hit{fill:transparent;cursor:crosshair}
+.ask{border:0;padding:0;margin:.2rem 0 .6rem}
+.ask legend{font-weight:600;padding:0}
+.ask label{display:block;margin:.25rem 0;cursor:pointer}
+
+/* circuitos */
+.ckt{width:100%;max-width:520px;height:auto;display:block}
+.ckt.wide{max-width:680px}
+.ck-g{fill:var(--surface2);stroke:var(--ink);stroke-width:2}
+.ck-w{fill:none;stroke:var(--ink2);stroke-width:2;stroke-linejoin:round}
+.ck-w.hi{stroke:var(--out);stroke-width:3.2}
+.ck-w.in.hi{stroke:var(--in)}
+.ck-dot{fill:var(--ink)}
+.ck-t{font:500 14px var(--f-mono);fill:var(--ink)}
+.ck-s{font:400 12.5px var(--f-body);fill:var(--ink2)}
+.ck-ov{stroke:var(--ink);stroke-width:1.5}
+.ck-btn{cursor:pointer}
+.ck-btn circle{fill:var(--surface);stroke:var(--in);stroke-width:2.5}
+.ck-btn.on circle{fill:var(--in)}
+.ck-btn text{font:600 17px var(--f-mono);fill:var(--in);pointer-events:none}
+.ck-btn.on text{fill:var(--on-in)}
+.ck-val{font:600 17px var(--f-mono);fill:var(--ink2)}
+.ck-val.on{fill:var(--out-ink)}
+.jk-only{display:none}
+.show-jk .jk-only{display:inline}
+.split{display:grid;gap:1rem 2rem;grid-template-columns:1fr;align-items:start}
+@media (min-width:760px){.split{grid-template-columns:minmax(0,1.5fr) auto}}
+
+/* somador em cadeia */
+.chain{display:flex;align-items:center;gap:.3rem;overflow-x:auto;padding:.4rem 0 .6rem}
+.fa{flex:none;display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.fa-box{border:2px solid var(--ink);border-radius:6px;padding:.3rem .6rem;font-size:.85rem;text-align:center;background:var(--surface2);min-width:6.6rem}
+.fa-x{font:.8rem var(--f-mono);color:var(--ink2)}
+.cy{flex:none;display:flex;flex-direction:column;align-items:center;font:600 1rem var(--f-mono);color:var(--ink2);min-width:2.4rem}
+.cy.on{color:var(--out-ink)}
+.cy small{font:400 .72rem/1.15 var(--f-body);color:var(--ink2);text-align:center;max-width:4.2rem}
+.readout{margin-top:.6rem}
+.readout p{margin:.2rem 0}
+
+/* cruzamento */
+.cross{width:100%;max-width:320px;height:auto;display:block}
+.cr-grass{fill:var(--surface2)} .cr-road{fill:var(--road)} .cr-dash{stroke:var(--surface);stroke-width:2;stroke-dasharray:8 8}
+.cr-lane{fill:transparent;cursor:pointer} .cr-lane:hover{fill:var(--in-bg);opacity:.5}
+.cr-car{fill:var(--in);pointer-events:none} .cr-t{font:600 15px var(--f-mono);fill:var(--ink);pointer-events:none}
+.cr-light{stroke:var(--ink);stroke-width:2;fill:var(--bad)} .cr-light.go{fill:var(--ok)}
+.lights{display:flex;gap:1.2rem;flex-wrap:wrap;margin:.6rem 0 0;font-weight:600}
+.lights span::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:50%;background:var(--bad);margin-right:.4rem}
+.lights span.go::before{background:var(--ok)}
+
+/* formulários */
+.fields{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:flex-end}
+.fields label{display:flex;flex-direction:column;font-size:.92rem;color:var(--ink2);gap:.2rem}
+.fields input,.fields select{font:500 1rem var(--f-mono);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:.4rem .5rem;width:8.5rem;min-height:2.5rem}
+.fields select{width:auto}
+input[type="range"]{accent-color:var(--in);width:min(100%,22rem)}
+.result{font:600 1.15rem var(--f-mono);margin:.8rem 0 0}
+.result small{display:block;font:400 .95rem var(--f-body);color:var(--ink2)}
+.warn{color:var(--bad);font-weight:500}
+.bt{border-collapse:collapse;font-family:var(--f-mono)}
+.bt th{font-weight:500;color:var(--ink2);font-size:.85rem;padding:.1rem .2rem}
+.bt td{border:1.5px solid var(--line);width:2.4rem;height:2.2rem;text-align:center;font-size:1.1rem;font-weight:600}
+.bt td.sgn{background:var(--in-bg);color:var(--in)}
+.reps{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;margin-top:.9rem}
+.reps h4{font:600 1rem var(--f-body);margin:0 0 .3rem}
+.sh-win{fill:var(--ok-bg)} .sh-win.bad{fill:var(--bad-bg)}
+
+/* início */
+.hero{display:grid;gap:1rem}
+.lessons{list-style:none;padding:0;margin:1rem 0 0;max-width:none;display:grid;gap:0}
+.lessons li{margin:0;border-top:1px solid var(--line)}
+.lessons li:last-child{border-bottom:1px solid var(--line)}
+.lessons a{display:grid;grid-template-columns:2.2rem 1fr;gap:.1rem .6rem;padding:1rem .2rem;text-decoration:none;color:var(--ink)}
+.lessons a:hover .l-t{text-decoration:underline}
+.l-n{font:700 1.6rem/1.1 var(--f-head);color:var(--in);grid-row:span 3}
+.l-t{font:600 1.35rem/1.2 var(--f-head)}
+.l-d{color:var(--ink2)}
+.l-p{font-size:.92rem;color:var(--ink2)}
+.l-p.all{color:var(--ok);font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+.pager a{font-weight:600;text-decoration:none}
+.pager a:hover{text-decoration:underline}
+footer{max-width:1000px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2rem) 3rem;color:var(--ink2);font-size:.92rem}
+footer p{max-width:72ch;margin:.3rem 0}
+.link-btn{font:inherit;color:var(--in);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+
+@media (max-width:480px){.tt th,.tt td{padding:.2rem .38rem}.cell{width:2rem}.w-title{font-size:1.15rem}}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="#inicio">Sistemas Digitais</a>
+  <nav class="tabs" aria-label="Aulas">
+    <a href="#inicio">Início</a><a href="#somador">Somador e subtrator</a><a href="#multiplicador">Multiplicador e exercícios</a><a href="#flip-flops">Flip-flops I</a><a href="#flip-flops-2">Flip-flops II</a>
+  </nav>
+  <span class="prog" id="prog"></span>
+</div>
+<main id="app"></main>
+<footer>
+  <p>Material de estudo baseado nos slides de Sistemas Digitais do prof. Mateus Clemente de Sousa (IFMG). As formas de onda foram redesenhadas a partir dos slides.</p>
+  <p>Referências: Tocci, Widmer e Moss, <i>Sistemas digitais: princípios e aplicações</i>, 11ª ed., Pearson Prentice Hall, 2011. Idoeta e Capuano, <i>Elementos de eletrônica digital</i>, 41ª ed., Érica, 2012.</p>
+</footer>
+<script>
+'use strict';
+/* ---------- utilidades ---------- */
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const SVGNS='http://www.w3.org/2000/svg';
+function mk(e,attrs,kids){
+  for(const k in attrs){const v=attrs[k]; if(v==null||v===false) continue;
+    if(k==='class') e.setAttribute('class',v); else if(k==='html') e.innerHTML=v;
+    else if(k.slice(0,2)==='on') e.addEventListener(k.slice(2),v); else e.setAttribute(k,v===true?'':v);}
+  for(const c of kids.flat()){ if(c==null||c===false) continue; e.append(c.nodeType?c:document.createTextNode(String(c))); }
+  return e;
+}
+const h=(tag,attrs={},...kids)=>mk(document.createElement(tag),attrs,kids);
+const s=(tag,attrs={},...kids)=>mk(document.createElementNS(SVGNS,tag),attrs,kids);
+const plain=t=>String(t).replace(/<[^>]+>/g,'');
+const ov=t=>`<span class="ov">${t}</span>`;
+const bits=(n,w)=>Array.from({length:w},(_,i)=>(n>>(w-1-i))&1);
+const fmt=(x,d=3)=>Number(x).toLocaleString('pt-BR',{maximumSignificantDigits:d});
+const L='abcdefghijklmnopqrstuvwxyz';
+const uniq=a=>[...new Set(a)].sort((x,y)=>x-y);
+
+/* ---------- progresso ---------- */
+const EXS=[
+  {id:'c2',ch:'somador'},{id:'somasub',ch:'somador'},
+  {id:'mult',ch:'multiplicador'},{id:'semaforo',ch:'multiplicador'},
+  {id:'nor-latch',ch:'flip-flops'},{id:'sr-clk',ch:'flip-flops'},
+  {id:'jk-pr',ch:'flip-flops-2'},{id:'d-shift',ch:'flip-flops-2'},{id:'t59a',ch:'flip-flops-2'},
+  {id:'t59b',ch:'flip-flops-2'},{id:'jk-neg',ch:'flip-flops-2'},{id:'t53',ch:'flip-flops-2'}
+];
+let done={};
+try{ done=JSON.parse(localStorage.getItem('sd-progresso')||'{}')||{}; }catch(e){ done={}; }
+function saveDone(){ try{ localStorage.setItem('sd-progresso',JSON.stringify(done)); }catch(e){} }
+function countDone(ch){ return EXS.filter(e=>(!ch||e.ch===ch)&&done[e.id]).length; }
+function paintProgress(){
+  const p=$('#prog'); if(p) p.textContent=`${countDone()} de ${EXS.length} resolvidos`;
+  $$('[data-chprog]').forEach(e=>{const ch=e.dataset.chprog, n=countDone(ch), t=EXS.filter(x=>x.ch===ch).length;
+    e.textContent=n===t?`Os ${t} exercícios resolvidos`:`${n} de ${t} exercícios resolvidos`; e.classList.toggle('all',n===t);});
+}
+function markDone(id){ if(!done[id]){ done[id]=1; saveDone(); } $$('.w-done').forEach(b=>{ if(b.dataset.ex===id) b.hidden=false; }); paintProgress(); }
+
+/* ---------- peças de interface ---------- */
+function panel(root,kind,title,exId){
+  root.classList.add('w'); if(kind==='ex') root.classList.add('ex');
+  const names={try:'Experimente',ex:'Exercício',demo:'Exemplo resolvido'};
+  const head=h('div',{class:'w-head'},h('span',{class:'w-kind k-'+kind},names[kind]),h('h3',{class:'w-title',html:title}));
+  if(exId){ const b=h('span',{class:'w-done',hidden:!done[exId]},'Resolvido'); b.dataset.ex=exId; head.append(b); }
+  const body=h('div',{class:'w-body'}); root.append(head,body); return body;
+}
+function pin(label,ctl){ return h('div',{class:'pin'},h('span',{class:'pin-n',html:label}),ctl); }
+function led(label){ const d=h('span',{class:'led'},'0'); const w=pin(label,d);
+  w.set=v=>{d.textContent=v; d.classList.toggle('on',!!v);}; return w; }
+function bitBtn(name,val,cb){
+  const b=h('button',{type:'button',class:'bit'}); const nm=plain(name);
+  const paint=()=>{b.textContent=val; b.setAttribute('aria-pressed',val?'true':'false'); b.setAttribute('aria-label',`${nm}: ${val}`);};
+  paint(); b.addEventListener('click',()=>{val^=1; paint(); cb(val);}); b.set=v=>{val=v; paint();}; return b;
+}
+function segmented(opts,cur,cb,label){
+  const g=h('div',{class:'seg',role:'group','aria-label':label});
+  opts.forEach(([v,t])=>{ const b=h('button',{type:'button','aria-pressed':v===cur?'true':'false'},t);
+    b.addEventListener('click',()=>{ $$('button',g).forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); cb(v); }); g.append(b); });
+  return g;
+}
+
+/* ---------- sinais e diagramas de tempo ---------- */
+const sg=(init,...t)=>({init,t});
+const lvl=(x,t)=>{let v=x.init; for(const e of x.t){ if(e<=t) v^=1; else break; } return v;};
+const before=(x,t)=>lvl(x,t-1e-6);
+function clkEdges(c,dir){ const o=[]; let v=c.init; for(const t of c.t){ v^=1; if(v===dir) o.push(t); } return o; }
+function run(times,init,fn){
+  let st=init.slice(); const outs=init.map(v=>({init:v,t:[]})), notes=[];
+  times.forEach(t=>{ const r=fn(t,st); if(!r) return;
+    r.st.forEach((v,j)=>{ if(v!==st[j]) outs[j].t.push(t); }); st=r.st; notes.push({t,html:r.html}); });
+  return {outs,notes};
+}
+function fin(o,marks){
+  if(marks){ o.marks=marks; o.notes.forEach(n=>{ const m=marks.find(m=>Math.abs(m.t-n.t)<1e-9); n.label=m?m.label:''; }); }
+  else { o.marks=o.notes.map((n,i)=>({t:n.t,label:L[i]})); o.notes.forEach((n,i)=>n.label=L[i]); }
+  return o;
+}
+const qmsg=(q,n,nm='Q')=>q===n?`${nm} continua em ${q}.`:`${nm} vai de ${q} para ${n}.`;
+function srStep(S,R,q){ if(S&&R) return [q,'S = 1 e R = 1: condição ambígua']; if(S) return [1,'S = 1, R = 0 → set'];
+  if(R) return [0,'S = 0, R = 1 → reset']; return [q,'S = 0, R = 0 → não muda']; }
+function jkStep(J,K,q){ if(J&&K) return [q^1,'J = 1, K = 1 → comuta']; if(J) return [1,'J = 1, K = 0 → set'];
+  if(K) return [0,'J = 0, K = 1 → reset']; return [q,'J = 0, K = 0 → não muda']; }
+function sigPath(x,X,yH,yL,to){ let v=x.init, d=`M${X(0)},${v?yH:yL}`;
+  for(const t of x.t){ if(t>=to) break; d+=` H${X(t)} V${v?yL:yH}`; v^=1; } return d+` H${X(to)}`; }
+function arrToSig(a){ const o={init:a[0],t:[]}; for(let i=1;i<a.length;i++) if(a[i]!==a[i-1]) o.t.push(i); return o; }
+
+/* o: {end,unit,rows:[{label,sig,kind,upto}],user:[{label,plain,segs,B,state,onToggle}],marks:[{t,label,hot}],extra} */
+function renderWave(o){
+  const U=o.unit||24, RH=34, GAP=12, TOP=22, PX=8;
+  const all=[...o.rows, ...(o.user||[]).map(u=>Object.assign({kind:'user'},u)), ...(o.outs||[])];
+  const Wd=o.end*U+PX*2, H=TOP+all.length*(RH+GAP)+2, X=t=>+(PX+t*U).toFixed(2);
+  const svg=s('svg',{class:'wv',width:Wd,height:H,viewBox:`0 0 ${Wd} ${H}`,role:'group','aria-label':o.aria||'Diagrama de tempo'});
+  const labels=h('div',{class:'wave-labels',style:`padding-top:${TOP}px`});
+  (o.marks||[]).forEach(m=>{ svg.append(s('line',{class:'wv-mark'+(m.hot?' hot':''),x1:X(m.t),x2:X(m.t),y1:TOP-6,y2:H-6}));
+    if(m.label!=null&&m.label!=='') svg.append(s('text',{class:'wv-ml'+(m.hot?' hot':''),x:X(m.t),y:12,'text-anchor':'middle'},m.label)); });
+  all.forEach((r,i)=>{ const y0=TOP+i*(RH+GAP), yH=y0+5, yL=y0+RH-5;
+    labels.append(h('div',{class:'wave-l l-'+r.kind,style:`height:${RH}px;margin-bottom:${GAP}px`,html:`<span>${r.label}</span>`}));
+    if(r.kind==='user'){
+      r.segs.forEach((v,j)=>{ const x1=X(r.B[j]), x2=X(r.B[j+1]);
+        const rc=s('rect',{class:'wv-seg'+(r.state&&r.state[j]?' '+r.state[j]:''),x:x1+1,y:y0-2,width:Math.max(3,x2-x1-2),height:RH+4,rx:3,tabindex:0,role:'button',
+          'aria-label':`${r.plain}, trecho ${j+1} de ${r.segs.length}, nível ${v}${r.state&&r.state[j]==='bad'?', incorreto':''}`});
+        rc.addEventListener('click',()=>r.onToggle(j));
+        rc.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); r.onToggle(j); } });
+        svg.append(rc); });
+      let d=`M${X(0)},${r.segs[0]?yH:yL}`;
+      r.segs.forEach((v,j)=>{ d+=` H${X(r.B[j+1])}`; if(j+1<r.segs.length&&r.segs[j+1]!==v) d+=` V${r.segs[j+1]?yH:yL}`; });
+      svg.append(s('path',{class:'wv-p wv-out',d}));
+    } else {
+      const to=r.upto==null?o.end:r.upto;
+      svg.append(s('line',{class:'wv-base',x1:X(0),x2:X(o.end),y1:yL+.5,y2:yL+.5}));
+      if(to<o.end) svg.append(s('rect',{class:'wv-unk',x:X(to),y:y0,width:X(o.end)-X(to),height:RH,rx:3}));
+      svg.append(s('path',{class:'wv-p wv-'+r.kind,d:sigPath(r.sig,X,yH,yL,to)}));
+    }
+  });
+  if(o.extra) o.extra(svg,{X,U,TOP,RH,GAP,H,PX});
+  return [labels,svg];
+}
+function mountWave(box,o){
+  const sl=box.scrollLeft, base=o.unit||24;
+  box.replaceChildren(...renderWave(o));
+  if(!o.fixed&&box.clientWidth>0){
+    const avail=box.clientWidth-box.firstChild.offsetWidth-18, unit=Math.min(base*1.9,Math.floor(avail/o.end*10)/10);
+    if(unit>base) box.replaceChildren(...renderWave(Object.assign({},o,{unit})));
+  }
+  box.scrollLeft=sl;
+}
+
+/* ---------- formas de onda dos slides ---------- */
+const R=(label,sig,kind)=>({label,sig,kind});
+const outQ=(sig,label='Q')=>({label,plain:plain(label),sig});
+const CK12=()=>sg(0,2,4,6,8,10,12,14,16,18,20,22,24);
+
+function jkData(dir,q0){
+  const CLK=sg(0,2,4,6,8,10,12,14,16,18,20,22), J=sg(0,3.2,6.7,11.7), K=sg(0,1.4,7.2,15.5), ed=clkEdges(CLK,dir);
+  const r=run(ed,[q0],(t,[q])=>{ const [n,d]=jkStep(before(J,t),before(K,t),q); return {st:[n],html:`${d}. ${qmsg(q,n)}`}; });
+  return fin({end:24,unit:26,rows:[R('CLK',CLK,'clk'),R('J',J,'in'),R('K',K,'in')],outs:[outQ(r.outs[0])],notes:r.notes,bounds:ed},
+    CLK.t.map((t,i)=>({t,label:L[i]})));
+}
+function t59Data(dir){
+  const CLK=sg(0,2,4,6,8,10,12,14,16), S=sg(1,4.6,10.5,11.2,13.2), Rr=sg(0,7.3,9.3,16.5,17.1), ed=clkEdges(CLK,dir);
+  const r=run(ed,[0],(t,[q])=>{ const [n,d]=srStep(before(S,t),before(Rr,t),q); return {st:[n],html:`${d}. ${qmsg(q,n)}`}; });
+  return fin({end:18,unit:34,rows:[R('S',S,'in'),R('R',Rr,'in'),R('CLK',CLK,'clk')],outs:[outQ(r.outs[0])],notes:r.notes,bounds:ed});
+}
+const WV={
+  'demo-sr':{kind:'demo',title:'S-R com clock, disparo na borda de subida',
+    text:'<p>Avance uma borda de subida por vez. Em cada uma, o flip-flop lê S e R <b>imediatamente antes</b> da borda e decide o novo Q. As bordas de descida não fazem nada.</p>',
+    start:'Q começa em 0. Avance para ver a primeira borda de subida.',
+    data(){ const CLK=sg(0,2,4,6,8,10,12,14,16,18,20), S=sg(0,3.7,8.4,12.6), Rr=sg(0,8.4,12.6), ed=clkEdges(CLK,1);
+      const r=run(ed,[0],(t,[q])=>{ const [n,d]=srStep(before(S,t),before(Rr,t),q); return {st:[n],html:`${d}. ${qmsg(q,n)}`}; });
+      return fin({end:22,unit:28,rows:[R('CLK',CLK,'clk'),R('S',S,'in'),R('R',Rr,'in')],outs:[outQ(r.outs[0])],notes:r.notes,bounds:ed},
+        CLK.t.map((t,i)=>({t,label:L[i]}))); }},
+  'demo-jk':{kind:'demo',title:'J-K disparado na borda de subida',
+    text:'<p>Mesmas formas de onda do slide, com Q começando em 1. Observe as bordas <b>c</b>, <b>i</b> e <b>k</b>: com J = K = 1 a saída comuta.</p>',
+    start:'Q começa em 1. Avance para a borda a.', data:()=>jkData(1,1)},
+  'demo-d':{kind:'demo',title:'Flip-flop D na borda de subida',
+    text:'<p>Em cada borda de subida, Q copia o valor que D tinha naquele instante e o guarda até a próxima borda. As mudanças de D entre as bordas não aparecem na saída.</p>',
+    start:'Q começa em 1. Avance para a borda a.',
+    data(){ const CLK=sg(0,2,3,5,6,8,9,11,12,14,15,17,18,20,21), D=sg(0,3.7,7.2,10.3,15.95,21.4), ed=clkEdges(CLK,1);
+      const r=run(ed,[1],(t,[q])=>{ const d=before(D,t); return {st:[d],html:`D = ${d} → Q copia D. ${qmsg(q,d)}`}; });
+      return fin({end:23,unit:27,rows:[R('D',D,'in'),R('CLK',CLK,'clk')],outs:[outQ(r.outs[0])],notes:r.notes,bounds:ed},ed.map((t,i)=>({t,label:L[i]}))); }},
+
+  'nor-latch':{kind:'ex',title:'Identifique R e S e desenhe Q',evt:'Instante',hideMarks:true,
+    text:`<p>No latch NOR do slide, a entrada <b>A</b> entra na porta cuja saída é Q, e a entrada <b>B</b> entra na porta cuja saída é ${ov('Q')}. Primeiro diga qual delas é SET e qual é RESET. Depois desenhe Q: clique em cada trecho da linha Q para alternar entre 0 e 1. (${ov('Q')} é sempre o inverso.)</p>`,
+    ask:{q:'Quem é quem?',opts:['A = SET e B = RESET','A = RESET e B = SET'],ok:1,
+      why:'Em uma NOR, qualquer entrada em 1 força a saída para 0. A está na porta que gera Q, então A = 1 zera Q: A é o RESET. B está na porta que gera Q̄, então B = 1 zera Q̄ e faz Q = 1: B é o SET.'},
+    pre:'No início A = 1 (RESET ativo), então Q começa em 0.',
+    data(){ const A=sg(1,1,6.5,7.5,8.5,9.5,13.5,14.5), B=sg(0,2,4,10.5,12.5), times=uniq([...A.t,...B.t]);
+      const r=run(times,[0],(t,[q])=>{ if(lvl(B,t)&&!before(B,t)) return {st:[1],html:`B sobe (SET = 1). ${qmsg(q,1)}`};
+        if(lvl(A,t)&&!before(A,t)) return {st:[0],html:`A sobe (RESET = 1). ${qmsg(q,0)}`}; return null; });
+      return fin({end:16,unit:40,rows:[R('A',A,'in'),R('B',B,'in')],outs:[outQ(r.outs[0])],notes:r.notes,bounds:times}); }},
+  'sr-clk':{kind:'ex',title:'S-R com clock: desenhe Q',
+    text:`<p>Flip-flop S-R disparado na <b>borda de subida</b>. Considere Q = 0 no início e desenhe Q clicando nos trechos (${ov('Q')} é o inverso). Atenção aos pulsos de S e R que acontecem longe das bordas de subida.</p>`,
+    pre:'Q começa em 0. Só importam os valores de S e R no instante de cada borda de subida de CK.',
+    data(){ const CK=sg(1,5,9,11,18,20,26,30,33,44,48), S=sg(0,7,13,22,24,27,29,37,38,46), Rr=sg(1,4,16,20,32,35,41,42), ed=clkEdges(CK,1);
+      const r=run(ed,[0],(t,[q])=>{ const [n,d]=srStep(before(S,t),before(Rr,t),q); return {st:[n],html:`${d}. ${qmsg(q,n)}`}; });
+      return fin({end:52,unit:14,rows:[R('CK',CK,'clk'),R('S',S,'in'),R('R',Rr,'in')],outs:[outQ(r.outs[0])],notes:r.notes,bounds:ed}); }},
+  'jk-pr':{kind:'ex',title:'J-K com Preset e Clear: desenhe Q',
+    text:`<p>O flip-flop do slide dispara na <b>borda de descida</b> (bolinha na entrada de clock) e tem ${ov('PR')} e ${ov('CLR')} ativos em BAIXO. Desenhe Q clicando nos trechos.</p>`,
+    pre:'No início CLR está em BAIXO, então Q começa em 0 (clear assíncrono).',
+    data(){ const CK=CK12(), PR=sg(1,14,15,22,23), CLR=sg(0,2), J=sg(1,6,18), K=sg(0,2,6,10,14,18,22), fe=clkEdges(CK,0);
+      const times=uniq([...fe,...PR.t,...CLR.t]);
+      const r=run(times,[0],(t,[q])=>{ const pr=lvl(PR,t), cl=lvl(CLR,t), isE=fe.includes(t);
+        if(!cl) return isE?{st:[0],html:'CLR em BAIXO: a borda é ignorada e Q fica em 0.'}:null;
+        if(!pr) return {st:[1],html:isE?'PR em BAIXO: a borda é ignorada e Q fica em 1.':`PR cai para BAIXO → preset assíncrono, sem esperar o clock. ${qmsg(q,1)}`};
+        if(!isE) return null;
+        const [n,d]=jkStep(before(J,t),before(K,t),q); return {st:[n],html:`${d}. ${qmsg(q,n)}`}; });
+      const bounds=uniq([...PR.t,...CLR.t,...fe.filter(t=>lvl(PR,t)&&lvl(CLR,t))]);
+      return fin({end:26,unit:26,rows:[R('CK',CK,'clk'),R(ov('PR'),PR,'in'),R(ov('CLR'),CLR,'in'),R('J',J,'in'),R('K',K,'in')],outs:[outQ(r.outs[0])],notes:r.notes,bounds}); }},
+  'd-shift':{kind:'ex',title:'Dois flip-flops D em série: desenhe Q1 e Q0',
+    text:`<p>No circuito do slide, D entra no primeiro flip-flop e a saída Q1 alimenta a entrada do segundo (D0 = Q1). Os dois compartilham o clock (disparo na <b>borda de descida</b>), ${ov('PR')} e ${ov('CLR')}, ativos em BAIXO. Desenhe Q1 e Q0.</p>`,
+    pre:'No início PR está em BAIXO, então Q1 = Q0 = 1 (preset assíncrono). Em cada borda, o segundo flip-flop lê o valor de Q1 de antes da borda.',
+    data(){ const CK=CK12(), PR=sg(0,1), CLR=sg(1,9.5,10.5,19.5,20.5), D=sg(0,6,14,18,22), fe=clkEdges(CK,0);
+      const times=uniq([...fe,...CLR.t]);
+      const r=run(times,[1,1],(t,[q1,q0])=>{ const cl=lvl(CLR,t), isE=fe.includes(t);
+        if(!cl) return {st:[0,0],html:isE?'CLR está em BAIXO nesta borda: o clear tem prioridade, e Q1 = Q0 = 0.':'CLR cai para BAIXO → clear assíncrono nos dois flip-flops: Q1 = 0 e Q0 = 0.'};
+        if(!isE) return null;
+        const d=before(D,t); return {st:[d,q1],html:`D = ${d} → Q1 = ${d}. Q0 copia o valor que Q1 tinha antes da borda (${q1}).`}; });
+      const bounds=uniq([...CLR.t,...fe.filter(t=>lvl(CLR,t))]);
+      return fin({end:26,unit:26,rows:[R('CK',CK,'clk'),R(ov('PR'),PR,'in'),R(ov('CLR'),CLR,'in'),R('D',D,'in')],
+        outs:[outQ(r.outs[0],'Q1'),outQ(r.outs[1],'Q0')],notes:r.notes,bounds}); }},
+  't59a':{kind:'ex',title:'Tocci 5.9, parte 1: S-R na borda de subida',
+    text:'<p>Aplique as formas de onda S, R e CLK a um flip-flop S-R que dispara na <b>borda de subida</b>. Considere Q = 0 no início e desenhe Q.</p>',
+    pre:'Q começa em 0.', data:()=>t59Data(1)},
+  't59b':{kind:'ex',title:'Tocci 5.9, parte 2: S-R na borda de descida',
+    text:'<p>Repita com as mesmas formas de onda, agora para o flip-flop que dispara na <b>borda de descida</b>. Considere Q = 0 no início.</p>',
+    pre:'Q começa em 0. As entradas são as mesmas, mas agora são lidas nas bordas de descida, e o resultado muda bastante.', data:()=>t59Data(0)},
+  'jk-neg':{kind:'ex',title:'J-K na borda de descida',
+    text:'<p>Aplique as formas de onda J, K e CLK (as mesmas do exemplo resolvido) a um flip-flop J-K que dispara na <b>borda de descida</b>. Considere Q = 1 no início e desenhe Q.</p>',
+    pre:'Q começa em 1. As bordas de descida são b, d, f, h e j.', data:()=>jkData(0,1)},
+  't53':{kind:'ex',title:'Tocci 5.3: latch com portas de habilitação',evt:'Instante',hideMarks:true,
+    text:`<p>As entradas x, y e z passam por duas portas antes de chegar a um latch com entradas ${ov('S')} e ${ov('R')} ativas em BAIXO. Pelo circuito do slide, ${ov('S')} = x + z e ${ov('R')} = y + z. Ou seja: o latch só é setado quando <b>x = 0 e z = 0</b>, e só é resetado quando <b>y = 0 e z = 0</b>. Considere Q = 0 no início e desenhe Q.</p>`,
+    pre:'Q começa em 0. O sinal z funciona como habilitação: enquanto z = 1, os pulsos em x e y são bloqueados.',
+    data(){ const x=sg(1,4.5,6,16.8,18.2), y=sg(1,8.2,10,12.2,13.8,21.2,22.6), z=sg(1,3,7.2,11,15.5,19.7,24), times=uniq([...x.t,...y.t,...z.t]);
+      const r=run(times,[0],(t,[q])=>{ const X=lvl(x,t),Y=lvl(y,t),Z=lvl(z,t),xb=before(x,t),yb=before(y,t),zb=before(z,t);
+        if(!X&&!Z&&(xb||zb)) return {st:[1],html:`x = 0 e z = 0 → SET. ${qmsg(q,1)}`};
+        if(!Y&&!Z&&(yb||zb)) return {st:[0],html:`y = 0 e z = 0 → RESET. ${qmsg(q,0)}`};
+        if(!X&&xb) return {st:[q],html:'x cai, mas z = 1 bloqueia o pulso: nada muda.'};
+        if(!Y&&yb) return {st:[q],html:'y cai, mas z = 1 bloqueia o pulso: nada muda.'};
+        return null; });
+      return fin({end:27,unit:26,rows:[R('x',x,'in'),R('y',y,'in'),R('z',z,'in')],outs:[outQ(r.outs[0])],notes:r.notes,bounds:times}); }}
+};
+
+function waveWidget(root,id){
+  const c=WV[id], d=c.data(), isEx=c.kind==='ex', evt=c.evt||'Borda';
+  const body=panel(root,c.kind,c.title,isEx?id:null);
+  if(c.text) body.append(h('div',{class:'w-text',html:c.text}));
+  const box=h('div',{class:'wave-scroll'});
+  if(!isEx){
+    let k=0; const N=d.notes.length;
+    const note=h('p',{class:'w-note','aria-live':'polite'});
+    const bNext=h('button',{type:'button',class:'btn'},'Avançar uma borda'), bAll=h('button',{type:'button',class:'btn ghost'},'Mostrar tudo'), bRe=h('button',{type:'button',class:'btn ghost'},'Recomeçar');
+    const draw=()=>{ const upto=k<N?d.notes[k].t:d.end, hot=k>0?d.notes[k-1].t:-1;
+      mountWave(box,{end:d.end,unit:d.unit,rows:d.rows,outs:d.outs.map(o=>({label:o.label,sig:o.sig,kind:'out',upto})),marks:d.marks.map(m=>({t:m.t,label:m.label,hot:m.t===hot}))});
+      note.innerHTML=k===0?c.start:`<b>${evt} ${d.notes[k-1].label}:</b> ${d.notes[k-1].html}`; bNext.disabled=k>=N; };
+    bNext.addEventListener('click',()=>{ if(k<N){k++; draw();} }); bAll.addEventListener('click',()=>{k=N; draw();}); bRe.addEventListener('click',()=>{k=0; draw();});
+    body.append(box,note,h('div',{class:'btn-row'},bNext,bAll,bRe)); draw(); return;
+  }
+  const B=[0,...d.bounds.filter(t=>t>0&&t<d.end),d.end], nSeg=B.length-1;
+  const user=d.outs.map(()=>Array(nSeg).fill(0)), state=d.outs.map(()=>Array(nSeg).fill(null));
+  const want=d.outs.map(o=>B.slice(0,-1).map((b,j)=>lvl(o.sig,(b+B[j+1])/2)));
+  let shown=false, pick=null;
+  if(c.ask){ const fs=h('fieldset',{class:'ask'},h('legend',{},c.ask.q));
+    c.ask.opts.forEach((t,i)=>{ const r=h('input',{type:'radio',name:'ask-'+id,value:i}); r.addEventListener('change',()=>{pick=i;}); fs.append(h('label',{},r,' '+t)); });
+    body.append(fs); }
+  const fb=h('p',{class:'fb','aria-live':'polite'}), sol=h('div',{class:'sol',hidden:true});
+  const draw=(focus)=>{
+    mountWave(box,{end:d.end,unit:d.unit,rows:d.rows,
+      user:d.outs.map((o,i)=>({label:o.label,plain:o.plain,segs:user[i],B,state:state[i],onToggle:j=>{user[i][j]^=1; state[i][j]=null; draw(i*nSeg+j);}})),
+      outs:shown?d.outs.map(o=>({label:o.label+' certo',sig:o.sig,kind:'out'})):[],
+      marks:(shown||!c.hideMarks)?d.marks.map(m=>({t:m.t,label:shown||!c.hideMarks?m.label:''})):[]});
+    if(focus!=null){ const el=$$('.wv-seg',box)[focus]; if(el) el.focus({preventScroll:true}); }
+  };
+  const showSol=()=>{ shown=true;
+    sol.replaceChildren(...[h('h4',{},'Passo a passo'),
+      c.ask?h('p',{html:`<b>${c.ask.opts[c.ask.ok]}.</b> ${c.ask.why}`}):null,
+      c.pre?h('p',{html:c.pre}):null,
+      h('ol',{class:'notes'},...d.notes.map(n=>h('li',{html:`<b>${n.label}</b> ${n.html}`})))].filter(Boolean));
+    sol.hidden=false; draw(); };
+  const bCheck=h('button',{type:'button',class:'btn'},'Verificar'), bSol=h('button',{type:'button',class:'btn ghost'},'Ver solução'), bClr=h('button',{type:'button',class:'btn ghost'},'Limpar');
+  bCheck.addEventListener('click',()=>{ let ok=0;
+    user.forEach((u,i)=>u.forEach((v,j)=>{ const g=v===want[i][j]; state[i][j]=g?'good':'bad'; ok+=g; }));
+    const tot=nSeg*user.length, askOk=!c.ask||pick===c.ask.ok;
+    if(ok===tot&&askOk){ fb.className='fb ok'; fb.textContent='Correto: a forma de onda está toda certa.'; markDone(id); showSol(); }
+    else { fb.className='fb no';
+      fb.textContent=(c.ask&&!askOk?(pick==null?'Escolha quem é SET e quem é RESET. ':'A identificação de SET e RESET está trocada. '):'')+
+        (ok===tot?'A forma de onda está certa.':`${ok} de ${tot} trechos corretos. Os trechos tracejados em vermelho estão errados.`); draw(); } });
+  bSol.addEventListener('click',()=>{ fb.className='fb'; fb.textContent='A resposta aparece na linha “certo”, abaixo do seu desenho.'; showSol(); });
+  bClr.addEventListener('click',()=>{ user.forEach(u=>u.fill(0)); state.forEach(x=>x.fill(null)); shown=false; sol.hidden=true; fb.textContent=''; fb.className='fb'; draw(); });
+  body.append(box,h('p',{class:'hint'},'Clique em um trecho (ou use Tab e Enter) para alternar entre nível 0 e nível 1.'),h('div',{class:'btn-row'},bCheck,bSol,bClr),fb,sol);
+  draw();
+}
+
+/* ---------- explorador de tabela verdade ---------- */
+const maj=(a,b,c)=>(a&b)|(a&c)|(b&c);
+const EXP={
+  half:{title:'Meio somador',ins:[{k:'A',l:'A'},{k:'B',l:'B'}],
+    outs:[{l:'Vai 1',fn:v=>v.A&v.B},{l:'S',fn:v=>v.A^v.B}],
+    note:v=>`${v.A} + ${v.B} = ${v.A+v.B} em decimal, que em binário é <b class="mono">${v.A&v.B}${v.A^v.B}</b> (Vai 1 e S).`,
+    eq:['Vai 1 = A · B','S = A ⊕ B']},
+  full:{title:'Somador completo',ins:[{k:'C',l:'Vem 1'},{k:'A',l:'A'},{k:'B',l:'B'}],
+    outs:[{l:'Vai 1',fn:v=>maj(v.A,v.B,v.C)},{l:'S',fn:v=>v.A^v.B^v.C}],
+    note:v=>`${v.C} + ${v.A} + ${v.B} = ${v.A+v.B+v.C} em decimal, que em binário é <b class="mono">${maj(v.A,v.B,v.C)}${v.A^v.B^v.C}</b>.`,
+    eq:['S = Vem 1 ⊕ A ⊕ B','Vai 1 = Vem 1·B + Vem 1·A + A·B'],
+    kmaps:[{o:1,rv:['C'],cv:['A','B'],t:'Mapa de S'},{o:0,rv:['C'],cv:['A','B'],t:'Mapa de Vai 1'}]},
+  hsub:{title:'Meio subtrator',ins:[{k:'A',l:'A'},{k:'B',l:'B'}],
+    outs:[{l:'T<sub>S</sub>',fn:v=>(v.A^1)&v.B},{l:'S',fn:v=>v.A^v.B}],
+    note:v=>v.A<v.B?'0 − 1 não dá: a coluna “empresta 1” da vizinha (T<sub>S</sub> = 1) e a conta vira 10 − 1 = 1.':`${v.A} − ${v.B} = ${v.A-v.B}, sem precisar emprestar.`,
+    eq:[`T<sub>S</sub> = ${ov('A')} · B`,'S = A ⊕ B']},
+  fsub:{title:'Subtrator completo',ins:[{k:'T',l:'T<sub>E</sub>'},{k:'A',l:'A'},{k:'B',l:'B'}],
+    outs:[{l:'T<sub>S</sub>',fn:v=>maj(v.A^1,v.B,v.T)},{l:'S',fn:v=>v.A^v.B^v.T}],
+    note:v=>{const r=v.A-v.B-v.T; return `A − B − T<sub>E</sub> = ${v.A} − ${v.B} − ${v.T} = ${r}.`+(r<0?` Negativo: empresta 1 da próxima coluna (T<sub>S</sub> = 1) e sobra S = ${r+2}.`:'');},
+    eq:['S = T<sub>E</sub> ⊕ A ⊕ B',`T<sub>S</sub> = ${ov('A')}·B + ${ov('A')}·T<sub>E</sub> + B·T<sub>E</sub>`]},
+  mult:{title:'Multiplicador de 2 bits',ins:[{k:'x1',l:'x<sub>1</sub>',init:1},{k:'x0',l:'x<sub>0</sub>',init:1},{k:'y1',l:'y<sub>1</sub>',init:1},{k:'y0',l:'y<sub>0</sub>'}],
+    outs:[3,2,1,0].map(i=>({l:`z<sub>${i}</sub>`,fn:v=>(((v.x1*2+v.x0)*(v.y1*2+v.y0))>>i)&1})),
+    note:v=>{const x=v.x1*2+v.x0,y=v.y1*2+v.y0; return `${x} × ${y} = ${x*y}, que em binário é <b class="mono">${(x*y).toString(2).padStart(4,'0')}</b>.`;}}
+};
+function kmap(ins,fn,rv,cv,title){
+  const gray=n=>n===1?[0,1]:[0,1,3,2], lab=ks=>ks.map(k=>ins.find(i=>i.k===k).l).join(''), cells=[];
+  const head=h('tr',{},h('th',{html:`${lab(rv)} / ${lab(cv)}`}),...gray(cv.length).map(g=>h('th',{},g.toString(2).padStart(cv.length,'0'))));
+  const rows=gray(rv.length).map(gr=>h('tr',{},h('th',{},gr.toString(2).padStart(rv.length,'0')),...gray(cv.length).map(gc=>{
+    const vv={}; rv.forEach((k,i)=>vv[k]=(gr>>(rv.length-1-i))&1); cv.forEach((k,i)=>vv[k]=(gc>>(cv.length-1-i))&1);
+    const val=fn(vv), td=h('td',{class:val?'one':''},val); td.dataset.r=ins.reduce((a,i)=>a*2+vv[i.k],0); cells.push(td); return td; })));
+  const t=h('table',{class:'km'},h('caption',{html:title}),h('thead',{},head),h('tbody',{},...rows)); t.kcells=cells; return t;
+}
+function explorer(root,id){
+  const c=EXP[id], body=panel(root,'try',c.title), n=c.ins.length, v={}, btns={}, leds=[], trs=[], kc=[];
+  c.ins.forEach(i=>v[i.k]=i.init||0);
+  const inRow=h('div',{class:'pins'}), outRow=h('div',{class:'pins'});
+  c.ins.forEach(i=>{ btns[i.k]=bitBtn(i.l,v[i.k],x=>{v[i.k]=x; sync();}); inRow.append(pin(i.l,btns[i.k])); });
+  c.outs.forEach(o=>{ const l=led(o.l); leds.push(l); outRow.append(l); });
+  const note=h('p',{class:'w-note','aria-live':'polite'});
+  const left=h('div',{},h('div',{class:'io'},inRow,h('span',{class:'io-arrow','aria-hidden':'true'},'→'),outRow),note);
+  if(c.eq) left.append(h('ul',{class:'eqs'},...c.eq.map(e=>h('li',{html:e}))));
+  const tb=h('tbody');
+  for(let r=0;r<1<<n;r++){ const vv={}; c.ins.forEach((i,j)=>vv[i.k]=(r>>(n-1-j))&1);
+    const tr=h('tr',{},...c.ins.map(i=>h('td',{},vv[i.k])),...c.outs.map(o=>h('td',{class:'o'},o.fn(vv))));
+    tr.addEventListener('click',()=>{ Object.assign(v,vv); c.ins.forEach(i=>btns[i.k].set(v[i.k])); sync(); }); trs.push(tr); tb.append(tr); }
+  const tbl=h('table',{class:'tt pick'},h('thead',{},h('tr',{},...c.ins.map(i=>h('th',{html:i.l})),...c.outs.map(o=>h('th',{class:'o',html:o.l})))),tb);
+  body.append(h('div',{class:'ex-grid'},left,h('div',{class:'tt-wrap'},tbl)));
+  if(c.kmaps){ const wrap=h('div',{class:'kms'}); c.kmaps.forEach(k=>{ const t=kmap(c.ins,c.outs[k.o].fn,k.rv,k.cv,k.t); kc.push(...t.kcells); wrap.append(t); }); body.append(wrap); }
+  function sync(){ const r=c.ins.reduce((a,i)=>a*2+v[i.k],0); trs.forEach((t,i)=>t.classList.toggle('cur',i===r));
+    c.outs.forEach((o,i)=>leds[i].set(o.fn(v))); if(c.note) note.innerHTML=c.note(v); kc.forEach(td=>td.classList.toggle('cur',+td.dataset.r===r)); }
+  sync();
+}
+
+/* ---------- exercício de preencher tabela verdade ---------- */
+const nsGreen=([A,B,C,D])=>(A&B&((C&D)^1))|((C|D)^1)&(A|B);
+const TT={
+  somasub:{title:'Complete a tabela do somador/subtrator',ins:['M','T<sub>E</sub>','A','B'],
+    outs:[{l:'T<sub>S</sub>',fn:([M,T,A,B])=>maj(M?A^1:A,B,T)},{l:'S',fn:([M,T,A,B])=>A^B^T}],
+    text:'<p>O último slide junta os dois circuitos em um só, com uma entrada de modo <b>M</b>. Use a convenção: <b>M = 0 soma</b> (A + B + T<sub>E</sub>) e <b>M = 1 subtrai</b> (A − B − T<sub>E</sub>). T<sub>E</sub> é o transporte de entrada e T<sub>S</sub> o de saída. Clique nas células para alternar entre 0 e 1.</p>',
+    sol:`<p>As oito primeiras linhas (M = 0) repetem a tabela do somador completo, e as oito últimas (M = 1), a do subtrator completo.</p>
+      <ul class="eqs"><li>S = T<sub>E</sub> ⊕ A ⊕ B</li><li>T<sub>S</sub> = B·T<sub>E</sub> + (M ⊕ A)·(B + T<sub>E</sub>)</li></ul>
+      <p>S não depende de M: somar ou subtrair um bit dá o mesmo resto. A diferença está só no transporte: na soma aparece A, na subtração aparece ${ov('A')}. Como M ⊕ A vale A quando M = 0 e ${ov('A')} quando M = 1, uma XOR controlada por M resolve os dois casos com o mesmo circuito.</p>`},
+  mult:{title:'Tocci 4.26: tabela do multiplicador',ins:['x<sub>1</sub>','x<sub>0</sub>','y<sub>1</sub>','y<sub>0</sub>'],
+    outs:[3,2,1,0].map(i=>({l:`z<sub>${i}</sub>`,fn:([a,b,c,d])=>(((a*2+b)*(c*2+d))>>i)&1})),
+    text:'<p>O circuito recebe dois números binários de 2 bits, x<sub>1</sub>x<sub>0</sub> e y<sub>1</sub>y<sub>0</sub>, e gera z<sub>3</sub>z<sub>2</sub>z<sub>1</sub>z<sub>0</sub> igual ao produto dos dois. Preencha a tabela verdade e depois compare as expressões.</p>',
+    sol:`<ul class="eqs"><li>z<sub>0</sub> = x<sub>0</sub>·y<sub>0</sub></li><li>z<sub>1</sub> = x<sub>1</sub>·y<sub>0</sub> ⊕ x<sub>0</sub>·y<sub>1</sub></li>
+      <li>z<sub>2</sub> = x<sub>1</sub>·y<sub>1</sub>·${ov('x<sub>0</sub>·y<sub>0</sub>')}</li><li>z<sub>3</sub> = x<sub>1</sub>·x<sub>0</sub>·y<sub>1</sub>·y<sub>0</sub></li></ul>
+      <p>z<sub>0</sub> é o produto parcial da direita. z<sub>1</sub> é a soma dos dois produtos parciais do meio, feita por um meio somador. O vai 1 dessa soma só existe quando os quatro bits valem 1; ele é somado a x<sub>1</sub>·y<sub>1</sub> por outro meio somador, que entrega z<sub>2</sub> e z<sub>3</sub>. O maior resultado possível é 3 × 3 = 9 = 1001.</p>`},
+  semaforo:{title:'Tocci 4.30: tabela do semáforo',ins:['A','B','C','D'],
+    outs:[{l:'N-S',fn:nsGreen},{l:'L-O',fn:v=>nsGreen(v)^1}],
+    text:'<p>Preencha as saídas para as 16 combinações dos sensores (1 = sinal verde). Use o simulador acima para conferir cada regra.</p>',
+    sol:()=>{ const d=h('div',{html:`<p>Marcando no mapa de Karnaugh os casos em que N-S fica verde:</p>`});
+      d.append(kmap(['A','B','C','D'].map(k=>({k,l:k})),v=>nsGreen([v.A,v.B,v.C,v.D]),['A','B'],['C','D'],'Mapa de N-S'));
+      d.append(h('div',{html:`<p>Quatro pares de 1s vizinhos cobrem o mapa:</p>
+        <ul class="eqs"><li>N-S = A·B·${ov('C')} + A·B·${ov('D')} + A·${ov('C')}·${ov('D')} + B·${ov('C')}·${ov('D')}</li>
+        <li>N-S = A·B·(${ov('C')} + ${ov('D')}) + ${ov('C')}·${ov('D')}·(A + B)</li><li>L-O = ${ov('N-S')}</li></ul>
+        <p>Um dos dois sinais precisa estar sempre verde, então L-O é simplesmente o inverso de N-S: basta um inversor. Isso também resolve os quatro casos que as regras não citam (uma pista ocupada em cada via): neles a rodovia fica com o verde.</p>`}));
+      return d; }}
+};
+function ttEx(root,id){
+  const c=TT[id], body=panel(root,'ex',c.title,id), n=c.ins.length, N=1<<n, ans=[], cells=[];
+  body.append(h('div',{class:'w-text',html:c.text}));
+  const tb=h('tbody');
+  for(let r=0;r<N;r++){ const iv=bits(r,n); ans[r]=c.outs.map(o=>o.fn(iv));
+    cells[r]=c.outs.map(o=>{ const b=h('button',{type:'button',class:'cell'},'0'); b.v=0;
+      const lab=()=>b.setAttribute('aria-label',`Linha ${iv.join('')}, ${plain(o.l)}: ${b.v}`); lab();
+      b.addEventListener('click',()=>{ b.v^=1; b.textContent=b.v; b.className='cell'+(b.v?' one':''); lab(); }); return b; });
+    tb.append(h('tr',{},...iv.map(x=>h('td',{},x)),...cells[r].map(b=>h('td',{},b)))); }
+  const tbl=h('table',{class:'tt'},h('thead',{},h('tr',{},...c.ins.map(l=>h('th',{html:l})),...c.outs.map(o=>h('th',{class:'o',html:o.l})))),tb);
+  const fb=h('p',{class:'fb','aria-live':'polite'}), sol=h('div',{class:'sol',hidden:true});
+  const showSol=()=>{ if(!sol.firstChild){ sol.append(h('h4',{},'Solução')); sol.append(typeof c.sol==='function'?c.sol():h('div',{html:c.sol})); } sol.hidden=false; };
+  const setCell=(b,v)=>{ b.v=v; b.textContent=v; b.className='cell'+(v?' one':''); };
+  const bC=h('button',{type:'button',class:'btn'},'Verificar'), bS=h('button',{type:'button',class:'btn ghost'},'Ver solução'), bL=h('button',{type:'button',class:'btn ghost'},'Limpar');
+  bC.addEventListener('click',()=>{ let ok=0;
+    for(let r=0;r<N;r++){ let rowOk=true; cells[r].forEach((b,j)=>{ const g=b.v===ans[r][j]; b.classList.toggle('bad',!g); b.classList.toggle('good',g); if(!g) rowOk=false; }); ok+=rowOk; }
+    if(ok===N){ fb.className='fb ok'; fb.textContent=`Correto: as ${N} linhas estão certas.`; markDone(id); showSol(); }
+    else { fb.className='fb no'; fb.textContent=`${ok} de ${N} linhas corretas. As células tracejadas em vermelho estão erradas.`; } });
+  bS.addEventListener('click',()=>{ cells.forEach((row,r)=>row.forEach((b,j)=>setCell(b,ans[r][j]))); fb.className='fb'; fb.textContent='Tabela preenchida com a resposta.'; showSol(); });
+  bL.addEventListener('click',()=>{ cells.forEach(row=>row.forEach(b=>setCell(b,0))); fb.textContent=''; fb.className='fb'; sol.hidden=true; });
+  body.append(h('div',{class:'tt-wrap'},tbl),h('div',{class:'btn-row'},bC,bS,bL),fb,sol);
+}
+
+/* ---------- somador / subtrator de 4 bits ---------- */
+function adder4(root,withSub){
+  const body=panel(root,'try',withSub?'Somador/subtrator de 4 bits':'Somador de 4 bits em cadeia');
+  const A=[0,1,0,1], B=[0,0,1,1]; let sub=withSub?1:0;
+  const chain=h('div',{class:'chain'}), read=h('div',{class:'readout','aria-live':'polite'}), calc=h('pre',{class:'calc'});
+  const xs=[], cins=[], sleds=[], cys=[];
+  const cy=(lab)=>{ const v=h('span',{},'0'), e=h('div',{class:'cy'},v,h('span',{'aria-hidden':'true'},'←'),h('small',{},lab)); e.set=x=>{v.textContent=x; e.classList.toggle('on',!!x);}; return e; };
+  const cOut=cy('Vai 1'); chain.append(cOut);
+  for(let i=0;i<4;i++){ const n=3-i;
+    const a=bitBtn('A'+n,A[i],v=>{A[i]=v; sync();}), b=bitBtn('B'+n,B[i],v=>{B[i]=v; sync();});
+    const x=h('div',{class:'fa-x'}), sl=led(`S<sub>${n}</sub>`); xs.push(x); sleds.push(sl);
+    chain.append(h('div',{class:'fa'},h('div',{class:'pins'},pin(`A<sub>${n}</sub>`,a),pin(`B<sub>${n}</sub>`,b)),withSub?x:null,h('div',{class:'fa-box'},'somador completo'),sl));
+    const c=cy(i<3?'vai 1 vira vem 1':(withSub?'Vem 1 = Subtrair':'Vem 1 = 0')); cys.push(c); chain.append(c); }
+  if(withSub){ const sb=bitBtn('Subtrair',sub,v=>{sub=v; sync();});
+    body.append(h('div',{class:'io'},pin('Subtrair',sb),h('p',{class:'hint'},'0 faz A + B. 1 inverte B nas portas XOR e põe 1 no Vem 1 do primeiro bit: A − B.'))); }
+  body.append(chain,calc,read);
+  const sgn=b=>{const u=parseInt(b.join(''),2); return u>7?u-16:u;};
+  function sync(){
+    const bx=B.map(b=>b^sub), c=[sub,0,0,0,0], S=[];
+    for(let n=0;n<4;n++){ const a=A[3-n], b=bx[3-n]; S[3-n]=a^b^c[n]; c[n+1]=maj(a,b,c[n]); }
+    S.forEach((v,i)=>sleds[i].set(v)); cOut.set(c[4]); cys.forEach((e,i)=>e.set(c[3-i]));
+    xs.forEach((x,i)=>x.textContent=`B${3-i} ⊕ ${sub} = ${bx[i]}`);
+    calc.textContent=`vem 1   ${c[4]} ${c[3]} ${c[2]} ${c[1]} ${c[0]}\nA         ${A.join(' ')}\n${sub?'B inv.  ':'B       '}+ ${bx.join(' ')}\n        ---------\nS       ${c[4]} ${S.join(' ')}`;
+    const ua=parseInt(A.join(''),2), ub=parseInt(B.join(''),2), Ss=S.join('');
+    if(!sub) read.innerHTML=`<p><b>${ua} + ${ub} = ${ua+ub}</b>. Saída: Vai 1 = ${c[4]} e S = <span class="mono">${Ss}</span>.</p>`+(c[4]?'<p>O resultado passou de 15: ele só cabe em 5 bits, com o Vai 1 final como bit mais significativo.</p>':'');
+    else { const a=sgn(A), b=sgn(B), r=a-b;
+      read.innerHTML=`<p>Lendo A e B em complemento de 2 (de −8 a +7): <b>(${a}) − (${b}) = ${r}</b>.</p>`+
+        (r<-8||r>7?`<p class="warn">Estouro: ${r} não cabe em 4 bits com sinal, então S = <span class="mono">${Ss}</span> não representa o resultado.</p>`
+          :`<p>S = <span class="mono">${Ss}</span>, que em complemento de 2 vale ${r}. O Vai 1 final (${c[4]}) é ignorado.</p>`); }
+  }
+  sync();
+}
+
+/* ---------- complemento de 2 ---------- */
+function bitTable(b,sign=true){ return h('table',{class:'bt'},h('thead',{},h('tr',{},...['±','2²','2¹','2⁰'].map(t=>h('th',{},t)))),
+  h('tbody',{},h('tr',{},...b.map((v,i)=>h('td',{class:sign&&i===0?'sgn':''},v))))); }
+function c2Widget(root){
+  const body=panel(root,'try','Duas formas de escrever um número negativo'); let n=-5;
+  const rng=h('input',{type:'range',min:-8,max:7,step:1,value:n,id:'c2-rng'}), out=h('div',{'aria-live':'polite'});
+  rng.addEventListener('input',()=>{n=+rng.value; sync();});
+  body.append(h('label',{for:'c2-rng',class:'hint'},'Escolha um número de −8 a +7'),h('div',{},rng),out);
+  function sync(){
+    const c2=bits((n+16)&15,4), sm=n===-8?null:[n<0?1:0,...bits(Math.abs(n),3)], str=(n>0?'+':'')+n;
+    const reps=h('div',{class:'reps'},
+      h('div',{},h('h4',{},`Sinal e módulo: ${str}`),sm?bitTable(sm):h('p',{class:'hint'},'−8 não cabe em sinal e módulo com 4 bits.')),
+      h('div',{},h('h4',{},`Complemento de 2: ${str}`),bitTable(c2)));
+    let steps;
+    if(n<0){ const mag=bits(-n,4), inv=mag.map(b=>b^1);
+      steps=h('ol',{class:'steps'},h('li',{html:`Escreva o módulo ${-n} em binário: <b class="mono">${mag.join(' ')}</b>`}),
+        h('li',{html:`Inverta todos os bits: <b class="mono">${inv.join(' ')}</b>`}),h('li',{html:`Some 1: <b class="mono">${inv.join(' ')} + 1 = ${c2.join(' ')}</b>`})); }
+    else steps=h('p',{},'Número positivo ou zero: as duas representações são iguais ao binário comum, com o bit de sinal em 0.');
+    out.replaceChildren(reps,steps);
+  }
+  sync();
+}
+function c2Ex(root){
+  const body=panel(root,'ex','Pratique o complemento de 2','c2'); let n, v=[0,0,0,0], streak=0;
+  const q=h('p',{class:'w-text'}), row=h('div',{class:'pins'}), fb=h('p',{class:'fb','aria-live':'polite'}), btns=[];
+  ['±','2²','2¹','2⁰'].forEach((l,i)=>{ const b=bitBtn('Bit '+l,0,x=>{v[i]=x;}); btns.push(b); row.append(pin(l,b)); });
+  const next=()=>{ let m; do{ m=Math.random()<.75?-(1+Math.floor(Math.random()*8)):1+Math.floor(Math.random()*7); }while(m===n); n=m;
+    v=[0,0,0,0]; btns.forEach(b=>b.set(0)); q.innerHTML=`Escreva <b>${n>0?'+':''}${n}</b> em complemento de 2 com 4 bits. Acertos seguidos: ${streak} de 3.`; };
+  const bC=h('button',{type:'button',class:'btn'},'Verificar'), bN=h('button',{type:'button',class:'btn ghost'},'Outro número');
+  bC.addEventListener('click',()=>{ const ans=bits((n+16)&15,4);
+    if(v.join('')===ans.join('')){ streak++; fb.className='fb ok';
+      if(streak>=3){ fb.textContent='Correto. Três seguidos: exercício resolvido.'; markDone('c2'); } else fb.textContent='Correto. Tente o próximo.';
+      next(); }
+    else { streak=0; fb.className='fb no'; fb.textContent=n<0?`Ainda não. Escreva ${-n} em binário, inverta os quatro bits e some 1.`:'Ainda não. Número positivo: é o binário comum, com o bit de sinal em 0.';
+      q.innerHTML=q.innerHTML.replace(/Acertos seguidos: \d/,'Acertos seguidos: 0'); } });
+  bN.addEventListener('click',()=>{ fb.textContent=''; next(); });
+  body.append(q,row,h('div',{class:'btn-row'},bC,bN),fb); next();
+}
+
+/* ---------- semáforo ---------- */
+function semRule(a,b,c,d){
+  if(!a&&!b&&!c&&!d) return [0,'Regra 5: nenhum veículo presente, L-O fica verde.'];
+  if(c&&d) return [0,'Regra 1: C e D ocupadas, L-O fica verde.'];
+  if((c||d)&&!a&&!b) return [0,'Regra 2: há veículo na rodovia e a via de acesso está vazia, L-O fica verde.'];
+  if(a&&b) return [1,'Regra 3: A e B ocupadas, e C e D não estão ambas ocupadas, N-S fica verde.'];
+  if((a||b)&&!c&&!d) return [1,'Regra 4: há veículo na via de acesso e a rodovia está vazia, N-S fica verde.'];
+  return [0,'Caso que as regras não citam (uma pista ocupada em cada via). Como L-O é o inverso de N-S, a rodovia fica com o verde.'];
+}
+function semaforo(root){
+  const body=panel(root,'try','Simulador do cruzamento'); const v={A:0,B:0,C:0,D:0}, btns={}, cars={}, lights={};
+  const svg=s('svg',{class:'cross',viewBox:'0 0 320 320',role:'group','aria-label':'Cruzamento: via de acesso na vertical, rodovia na horizontal'});
+  svg.append(s('rect',{class:'cr-grass',width:320,height:320,rx:10}),s('rect',{class:'cr-road',x:120,y:0,width:80,height:320}),s('rect',{class:'cr-road',x:0,y:120,width:320,height:80}),
+    s('line',{class:'cr-dash',x1:160,y1:0,x2:160,y2:120}),s('line',{class:'cr-dash',x1:160,y1:200,x2:160,y2:320}),s('line',{class:'cr-dash',x1:0,y1:160,x2:120,y2:160}),s('line',{class:'cr-dash',x1:200,y1:160,x2:320,y2:160}));
+  const lanes={A:[120,0,40,120,128,58,24,42,140,26],B:[160,200,40,120,168,220,24,42,180,304],C:[200,120,120,40,220,128,42,24,300,145],D:[0,160,120,40,58,168,42,24,20,185]};
+  const lpos={A:[106,106],B:[214,214],C:[214,106],D:[106,214]};
+  const tog=k=>{ v[k]^=1; btns[k].set(v[k]); sync(); };
+  for(const k in lanes){ const [x,y,w,hh,cx,cyy,cw,ch,tx,ty]=lanes[k];
+    const lane=s('rect',{class:'cr-lane',x,y,width:w,height:hh}); lane.addEventListener('click',()=>tog(k));
+    cars[k]=s('rect',{class:'cr-car',x:cx,y:cyy,width:cw,height:ch,rx:6});
+    lights[k]=s('circle',{class:'cr-light',cx:lpos[k][0],cy:lpos[k][1],r:8});
+    svg.append(lane,cars[k],s('text',{class:'cr-t',x:tx,y:ty,'text-anchor':'middle'},k),lights[k]); }
+  svg.append(s('text',{class:'ck-s',x:40,y:30,'text-anchor':'middle'},'N ↑'));
+  const pins=h('div',{class:'pins'}); for(const k in v){ btns[k]=bitBtn('Sensor '+k,0,x=>{v[k]=x; sync();}); pins.append(pin(k,btns[k])); }
+  const ls=h('p',{class:'lights'}), msg=h('p',{class:'w-note','aria-live':'polite'});
+  body.append(h('div',{class:'split'},svg,h('div',{},h('p',{class:'hint'},'Coloque ou tire veículos tocando nas pistas ou nos sensores.'),pins,ls,msg)));
+  function sync(){ const [ns,why]=semRule(v.A,v.B,v.C,v.D);
+    for(const k in cars){ cars[k].style.display=v[k]?'':'none'; lights[k].setAttribute('class','cr-light'+(((k==='A'||k==='B')?ns:!ns)?' go':'')); }
+    ls.replaceChildren(h('span',{class:ns?'go':''},`N-S ${ns?'verde':'vermelho'}`),h('span',{class:ns?'':'go'},`L-O ${ns?'vermelho':'verde'}`)); msg.textContent=why; }
+  sync();
+}
+
+/* ---------- latches ---------- */
+function svgLabel(x,y,txt,over,anchor='middle'){ const g=s('g'); g.append(s('text',{class:'ck-t',x,y,'text-anchor':anchor},txt));
+  if(over){ const w=txt.length*8.5, x0=anchor==='middle'?x-w/2:(anchor==='end'?x-w:x); g.append(s('line',{class:'ck-ov',x1:x0,x2:x0+w,y1:y-13,y2:y-13})); } return g; }
+const nandD=(x,y)=>`M${x},${y} h30 a25,25 0 0 1 0,50 h-30 z`, norD=(x,y)=>`M${x-6},${y} q16,25 0,50 q40,0 61,-25 q-21,-25 -61,-25 z`;
+function latch(root,type){
+  const nand=type==='nand', body=panel(root,'try',nand?'Latch NAND':'Latch NOR');
+  let S=nand?1:0, Rr=nand?1:0, q=0, qn=1, busy=false;
+  const svg=s('svg',{class:'ckt',viewBox:'0 0 440 250',role:'group','aria-label':nand?'Latch com duas portas NAND cruzadas':'Latch com duas portas NOR cruzadas'});
+  const gd=nand?nandD:norD;
+  const wS=s('path',{class:'ck-w in',d:'M58,52 H190'}), wR=s('path',{class:'ck-w in',d:'M58,198 H190'});
+  const wT=s('path',{class:'ck-w',d:'M255,65 H330 M290,65 V95 L160,135 V172 H190'}), wB=s('path',{class:'ck-w',d:'M255,185 H330 M290,185 V155 L160,115 V78 H190'});
+  svg.append(wS,wR,wT,wB,s('path',{class:'ck-g',d:gd(190,40)}),s('circle',{class:'ck-g',cx:250,cy:65,r:5}),s('path',{class:'ck-g',d:gd(190,160)}),s('circle',{class:'ck-g',cx:250,cy:185,r:5}),
+    s('circle',{class:'ck-dot',cx:290,cy:65,r:4}),s('circle',{class:'ck-dot',cx:290,cy:185,r:4}));
+  const mkBtn=(y,name,get,set)=>{ const t=s('text',{x:40,y:y+6,'text-anchor':'middle'}), g=s('g',{class:'ck-btn',tabindex:0,role:'button'},s('circle',{cx:40,cy:y,r:17}),t);
+    const f=()=>{ if(busy) return; set(get()^1); sync(); }; g.addEventListener('click',f); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); f();} });
+    g.paint=()=>{ t.textContent=get(); g.setAttribute('class','ck-btn'+(get()?' on':'')); g.setAttribute('aria-label',`${name}: ${get()}`); }; return g; };
+  const bS=mkBtn(52,'SET',()=>S,v=>S=v), bR=mkBtn(198,'RESET',()=>Rr,v=>Rr=v);
+  const vT=s('text',{class:'ck-val',x:392,y:71}), vB=s('text',{class:'ck-val',x:392,y:191});
+  svg.append(bS,bR,svgLabel(40,22,'SET',nand),svgLabel(40,240,'RESET',nand),svgLabel(340,70,'Q',!nand,'start'),svgLabel(340,190,'Q',nand,'start'),
+    s('text',{class:'ck-t',x:358,y:70},'='),s('text',{class:'ck-t',x:358,y:190},'='),vT,vB);
+  const rows=nand?[[1,1,'Não muda'],[0,1,'Q = 1'],[1,0,'Q = 0'],[0,0,'Inválida*']]:[[0,0,'Não muda'],[1,0,'Q = 1'],[0,1,'Q = 0'],[1,1,'Inválida*']];
+  const trs=rows.map(r=>h('tr',{},h('td',{},r[0]),h('td',{},r[1]),h('td',{class:'txt'},r[2])));
+  const tbl=h('table',{class:'tt'},h('thead',{},h('tr',{},h('th',{},'Set'),h('th',{},'Reset'),h('th',{},'Saída'))),h('tbody',{},...trs));
+  const msg=h('p',{class:'w-note','aria-live':'polite'});
+  const pulse=(which)=>{ if(busy) return; const act=nand?0:1; if(which==='S') S=act; else Rr=act; sync(); busy=true; pS.disabled=pR.disabled=true;
+    setTimeout(()=>{ if(which==='S') S=act^1; else Rr=act^1; busy=false; pS.disabled=pR.disabled=false; sync(); },900); };
+  const pS=h('button',{type:'button',class:'btn ghost'},'Pulsar SET'), pR=h('button',{type:'button',class:'btn ghost'},'Pulsar RESET');
+  pS.addEventListener('click',()=>pulse('S')); pR.addEventListener('click',()=>pulse('R'));
+  body.append(h('div',{class:'split'},h('div',{},svg,h('div',{class:'btn-row'},pS,pR)),
+    h('div',{},h('div',{class:'tt-wrap'},tbl),h('p',{class:'hint',html:`*Produz Q = ${ov('Q')} = ${nand?1:0}.`}))),msg);
+  function sync(){
+    for(let i=0;i<4;i++){ if(nand){ q=+!(S&&qn); qn=+!(Rr&&q); } else { qn=+!(S||q); q=+!(Rr||qn); } }
+    const top=nand?q:qn, bot=nand?qn:q;
+    wS.setAttribute('class','ck-w in'+(S?' hi':'')); wR.setAttribute('class','ck-w in'+(Rr?' hi':''));
+    wT.setAttribute('class','ck-w'+(top?' hi':'')); wB.setAttribute('class','ck-w'+(bot?' hi':''));
+    vT.textContent=top; vB.textContent=bot; vT.setAttribute('class','ck-val'+(top?' on':'')); vB.setAttribute('class','ck-val'+(bot?' on':''));
+    bS.paint(); bR.paint();
+    trs.forEach((t,i)=>t.classList.toggle('cur',rows[i][0]===S&&rows[i][1]===Rr));
+    const sA=nand?!S:!!S, rA=nand?!Rr:!!Rr, lv=nand?'BAIXO':'ALTO';
+    msg.textContent=sA&&rA?`Condição inválida: SET e RESET ativos ao mesmo tempo. As duas saídas ficam em ${nand?1:0} e deixam de ser opostas.`
+      :sA?`SET em nível ${lv}: Q vai para 1.`:rA?`RESET em nível ${lv}: Q vai para 0.`:`Repouso: nenhuma entrada ativa. O latch não muda e guarda Q = ${q}.`;
+  }
+  sync();
+}
+
+/* ---------- circuito interno S-R / J-K ---------- */
+function ffCircuit(root){
+  const body=panel(root,'try','Por dentro do flip-flop com clock');
+  const N=(x,y,n)=>`<path class="ck-g" d="${nandD(x,y)}"/><circle class="ck-g" cx="${x+60}" cy="${y+25}" r="5"/><text class="ck-t" x="${x+24}" y="${y+30}" text-anchor="middle">${n}</text>`;
+  const wrap=h('div',{html:`<svg class="ckt wide" viewBox="0 0 620 300" role="img" aria-label="Detector de borda, duas portas NAND direcionadoras de pulsos e um latch NAND">
+    <path class="ck-w" d="M50,80 H240 M50,220 H240 M50,150 H90 M176,150 H210 M210,97 V203 M210,97 H240 M210,203 H240 M305,80 H350 V67 H400 M305,220 H350 V233 H400 M465,80 H580 M465,220 H580 M490,80 V108 L380,172 V207 H400 M490,220 V192 L380,128 V93 H400"/>
+    <g class="jk-only"><path class="ck-w hi" d="M520,220 V28 H222 V63 H240 M545,80 V272 H222 V237 H240"/><circle class="ck-dot" cx="520" cy="220" r="4"/><circle class="ck-dot" cx="545" cy="80" r="4"/></g>
+    <rect class="ck-g" x="90" y="130" width="86" height="40" rx="4"/><text class="ck-s" x="133" y="147" text-anchor="middle">Detector</text><text class="ck-s" x="133" y="162" text-anchor="middle">de borda</text>
+    <text class="ck-s" x="217" y="146">CLK*</text>
+    ${N(240,55,1)}${N(240,195,2)}${N(400,55,3)}${N(400,195,4)}
+    <circle class="ck-dot" cx="210" cy="150" r="4"/><circle class="ck-dot" cx="490" cy="80" r="4"/><circle class="ck-dot" cx="490" cy="220" r="4"/>
+    <text class="ck-t" x="40" y="85" text-anchor="end" data-a></text><text class="ck-t" x="40" y="225" text-anchor="end" data-b></text><text class="ck-t" x="46" y="155" text-anchor="end">CLK</text>
+    <text class="ck-s" x="312" y="58">SET</text><line class="ck-ov" x1="312" x2="335" y1="46" y2="46"/><text class="ck-s" x="308" y="250">RESET</text><line class="ck-ov" x1="308" x2="346" y1="238" y2="238"/>
+    <text class="ck-t" x="590" y="85">Q</text><text class="ck-t" x="590" y="225">Q</text><line class="ck-ov" x1="590" x2="599" y1="212" y2="212"/>
+    <text class="ck-s" x="270" y="294" text-anchor="middle">Circuito direcionador de pulsos</text><text class="ck-s" x="432" y="294" text-anchor="middle">Latch NAND</text></svg>`});
+  const cap=h('p',{class:'w-note','aria-live':'polite'}), svg=wrap.firstChild;
+  const set=jk=>{ svg.classList.toggle('show-jk',jk); $('[data-a]',svg).textContent=jk?'J':'S'; $('[data-b]',svg).textContent=jk?'K':'R';
+    cap.innerHTML=jk?`No J-K, ${ov('Q')} volta para a NAND 1 e Q volta para a NAND 2 (fios em destaque). Assim, com J = K = 1, só passa o pulso que <b>inverte</b> o estado atual: se Q = 0 passa o SET, se Q = 1 passa o RESET. O resultado é a comutação.`
+      :`O detector de borda transforma a transição do clock em um pulso estreito CLK*. Só durante esse pulso as NAND 1 e 2 deixam S e R chegarem ao latch, já invertidos, como ${ov('SET')} e ${ov('RESET')}. Se S = R = 1, os dois pulsos passam juntos: daí a saída ambígua.`; };
+  body.append(segmented([[false,'S-R com clock'],[true,'J-K']],false,set,'Tipo de flip-flop'),wrap,cap); set(false);
+}
+
+/* ---------- detector de borda ---------- */
+function edgeDemo(root){
+  const body=panel(root,'try','Detector de borda'), box=h('div',{class:'wave-scroll'}), cap=h('p',{class:'w-note'});
+  const CLK=sg(0,4,12,20,28), NCLK=sg(1,5,13,21,29);
+  const draw=up=>{ mountWave(box,{end:32,unit:17,rows:[R('CLK',CLK,'clk'),R(ov('CLK')+' atrasado',NCLK,'in')],
+      outs:[{label:'CLK*',sig:up?sg(0,4,5,20,21):sg(0,12,13,28,29),kind:'out'}],marks:(up?[4,20]:[12,28]).map(t=>({t}))});
+    cap.innerHTML=up?`Borda de subida: CLK* = CLK · ${ov('CLK')}. Logo depois que CLK sobe, ${ov('CLK')} ainda não caiu por causa do atraso do inversor. Nesse instante os dois estão em 1 e a AND solta um pulso.`
+      :`Borda de descida: a AND recebe os dois sinais invertidos. Logo depois que CLK desce, ${ov('CLK')} ainda está em 0. Nesse instante os dois estão em 0 e sai o pulso CLK*.`; };
+  body.append(segmented([[true,'Borda de subida'],[false,'Borda de descida']],true,draw,'Tipo de borda'),box,cap); draw(true);
+}
+
+/* ---------- setup e hold ---------- */
+function setupHold(root){
+  const body=panel(root,'try','Tempos de setup e hold'); const tS=4, tH=2; let x=-7;
+  const rng=h('input',{type:'range',min:-10,max:10,step:.5,value:x,id:'sh-rng'}), msg=h('p',{class:'w-note','aria-live':'polite'});
+  const svg=s('svg',{class:'ckt',viewBox:'0 0 520 190',role:'img','aria-label':'Entrada síncrona e clock em torno da borda ativa'});
+  const X=n=>260+n*22, win=s('rect',{class:'sh-win',x:X(-tS),y:26,width:(tS+tH)*22,height:134,rx:4}), dp=s('path',{class:'wv-p wv-in'});
+  svg.append(win,s('line',{class:'wv-mark',x1:260,x2:260,y1:20,y2:164}),dp,s('path',{class:'wv-p wv-clk',d:'M20,150 H254 L266,110 H500'}),
+    s('text',{class:'ck-s',x:20,y:98},'Entrada síncrona'),s('text',{class:'ck-s',x:20,y:170},'CLK'),
+    s('text',{class:'ck-s',x:254,y:180,'text-anchor':'end'},`setup: ${tS} ns`),s('text',{class:'ck-s',x:266,y:180},`hold: ${tH} ns`));
+  rng.addEventListener('input',()=>{x=+rng.value; sync();});
+  body.append(h('p',{class:'hint'},'Os valores de 4 ns e 2 ns são só ilustrativos. Arraste para escolher quando a entrada muda em relação à borda do clock.'),svg,h('div',{},rng),msg);
+  function sync(){ const xd=X(x); dp.setAttribute('d',`M20,80 H${xd-6} L${xd+6},40 H500`); const bad=x>-tS&&x<tH; win.setAttribute('class','sh-win'+(bad?' bad':''));
+    const when=x<0?`${fmt(-x)} ns antes da borda`:x>0?`${fmt(x)} ns depois da borda`:'exatamente na borda';
+    rng.setAttribute('aria-label',`Instante em que a entrada muda: ${when}`);
+    msg.innerHTML=`A entrada muda <b>${when}</b>. `+(!bad?(x<0?'Ela já está estável durante toda a janela: o flip-flop lê o valor novo com segurança.':'Ela ficou estável durante toda a janela: o flip-flop leu o valor antigo com segurança.')
+      :`<span class="warn">${x<0?`Violou o tempo de setup: precisava estar estável pelo menos ${tS} ns antes.`:`Violou o tempo de hold: precisava continuar estável por ${tH} ns depois.`} A resposta do flip-flop não é confiável.</span>`); }
+  sync();
+}
+
+/* ---------- bancada de flip-flops ---------- */
+const FFT={JK:{ins:['J','K'],rows:[[0,0,'Q₀ (não muda)'],[1,0,'1'],[0,1,'0'],[1,1,`${ov('Q')}₀ (comuta)`]]},
+  SR:{ins:['S','R'],rows:[[0,0,'Q₀ (não muda)'],[1,0,'1'],[0,1,'0'],[1,1,'Ambíguo']]},
+  D:{ins:['D'],rows:[[0,'0'],[1,'1']]},T:{ins:['T'],rows:[[0,'Q₀ (não muda)'],[1,`${ov('Q')}₀ (comuta)`]]}};
+function bench(root,opt={}){
+  const body=panel(root,'try',opt.title||'Bancada de flip-flops'); let type=opt.type||'JK', v, q, log, msg;
+  const ctl=h('div',{class:'io'}), tblBox=h('div',{class:'tt-wrap'}), box=h('div',{class:'wave-scroll'}), note=h('p',{class:'w-note','aria-live':'polite'});
+  const lq=led('Q'), lqn=led(ov('Q')); let trs=[];
+  const push=(clk)=>{ log.clk.push(clk); log.a.push(v[0]); log.b.push(v[1]||0); log.q.push(q); };
+  const reset=()=>{ v=type==='JK'||type==='T'?[1,1]:[type==='D'?1:0,0]; q=0; log={clk:[],a:[],b:[],q:[]}; for(let i=0;i<6;i++) push(0);
+    if(type==='JK'||type==='T') for(let i=0;i<3;i++){ q^=1; push(1); push(1); push(0); push(0); }
+    msg=type==='JK'?'Com J = K = 1, Q comuta a cada borda de subida. Mude J e K e dê mais um pulso de clock.':type==='T'?'Com T = 1, Q comuta a cada borda de subida: metade da frequência do clock.':'Escolha as entradas e dê um pulso de clock. O disparo é na borda de subida.'; build(); draw(); };
+  const touch=()=>{ const i=log.q.length-1; log.a[i]=v[0]; log.b[i]=v[1]||0; log.q[i]=q; };
+  function build(){ const f=FFT[type];
+    const pins=h('div',{class:'pins'}); f.ins.forEach((n,i)=>pins.append(pin(n,bitBtn(n,v[i],x=>{v[i]=x; touch(); draw();}))));
+    const bClk=h('button',{type:'button',class:'btn'},'Pulso de clock'), bP=h('button',{type:'button',class:'btn ghost'},'Preset'), bC=h('button',{type:'button',class:'btn ghost'},'Clear');
+    bClk.addEventListener('click',()=>{ const [a,b]=v; let n,d;
+      if(type==='JK') [n,d]=jkStep(a,b,q); else if(type==='SR') [n,d]=srStep(a,b,q);
+      else if(type==='D'){ n=a; d=`D = ${a} → Q copia D`; } else { n=a?q^1:q; d=a?'T = 1 → comuta':'T = 0 → não muda'; }
+      msg=`${d}. ${qmsg(q,n)}`+(type==='SR'&&a&&b?' Evite essa combinação.':''); q=n; push(1); push(1); push(0); push(0);
+      if(log.q.length>62) for(const k in log) log[k]=log[k].slice(-62); draw(true); });
+    bP.addEventListener('click',()=>{ q=1; touch(); msg='Preset assíncrono: Q vai para 1 na hora, sem esperar o clock.'; draw(); });
+    bC.addEventListener('click',()=>{ q=0; touch(); msg='Clear assíncrono: Q vai para 0 na hora, sem esperar o clock.'; draw(); });
+    ctl.replaceChildren(pins,h('div',{class:'btn-row',style:'margin:0'},bClk,bP,bC),h('div',{class:'pins'},lq,lqn));
+    trs=f.rows.map(r=>h('tr',{},...r.slice(0,-1).map(x=>h('td',{},x)),h('td',{},'↑'),h('td',{class:'txt',html:r[r.length-1]})));
+    tblBox.replaceChildren(h('table',{class:'tt'},h('thead',{},h('tr',{},...f.ins.map(n=>h('th',{},n)),h('th',{},'CLK'),h('th',{},'Q'))),h('tbody',{},...trs))); }
+  function draw(scroll){ const f=FFT[type], rows=[R('CLK',arrToSig(log.clk),'clk'),R(f.ins[0],arrToSig(log.a),'in')];
+    if(f.ins[1]) rows.push(R(f.ins[1],arrToSig(log.b),'in'));
+    mountWave(box,{end:log.q.length,unit:13,fixed:true,rows,outs:[{label:'Q',sig:arrToSig(log.q),kind:'out'}],aria:'Histórico dos sinais da bancada'});
+    if(scroll) box.scrollLeft=box.scrollWidth;
+    lq.set(q); lqn.set(q^1); note.innerHTML=msg;
+    trs.forEach((t,i)=>t.classList.toggle('cur',f.rows[i].slice(0,-1).every((x,j)=>x===v[j]))); }
+  if(!opt.only) body.append(segmented([['JK','J-K'],['SR','S-R'],['D','D'],['T','T']],type,t=>{type=t; reset();},'Tipo de flip-flop'));
+  body.append(h('div',{class:'ex-grid',style:'margin-top:.9rem'},ctl,tblBox),box,note); reset();
+}
+
+/* ---------- monoestável ---------- */
+function mono(root){
+  const body=panel(root,'try','Monoestável: com e sem redisparo'); let tp=2, trig=[1,5,6]; const END=13;
+  const box=h('div',{class:'wave-scroll'}), rng=h('input',{type:'range',min:.5,max:4,step:.5,value:tp,id:'mono-tp'}), lab=h('label',{for:'mono-tp',class:'hint'});
+  const pulses=(retrig)=>{ const iv=[]; let end=-1; trig.slice().sort((a,b)=>a-b).forEach(t=>{
+      if(iv.length&&t<=end){ if(retrig){ end=t+tp; iv[iv.length-1][1]=end; } else if(t===end){ end=t+tp; iv[iv.length-1][1]=end; } }
+      else { end=t+tp; iv.push([t,end]); } });
+    const o=sg(0); iv.forEach(([a,b])=>{ o.t.push(a); if(b<END) o.t.push(b); }); return o; };
+  const draw=()=>{ lab.innerHTML=`Duração do pulso: t<sub>p</sub> = ${fmt(tp)} ms`;
+    const T=sg(0); trig.slice().sort((a,b)=>a-b).forEach(t=>T.t.push(t,t+.3));
+    mountWave(box,{end:END,unit:44,rows:[R('T',T,'clk')],outs:[{label:'Q não redisp.',sig:pulses(false),kind:'out'},{label:'Q redisp.',sig:pulses(true),kind:'out'}],
+      marks:Array.from({length:END+1},(_,i)=>({t:i,label:i})),aria:'Disparos em T e saídas dos dois monoestáveis, eixo em milissegundos',
+      extra:(svg,g)=>{ const hit=s('rect',{class:'wv-hit',x:g.PX,y:g.TOP-4,width:END*g.U,height:g.RH+8});
+        hit.addEventListener('click',e=>{ const r=svg.getBoundingClientRect(); let t=Math.round(((e.clientX-r.left)-g.PX)/g.U*2)/2; t=Math.max(0,Math.min(END-.5,t));
+          trig=trig.includes(t)?trig.filter(x=>x!==t):[...trig,t]; draw(); }); svg.append(hit); }}); };
+  rng.addEventListener('input',()=>{tp=+rng.value; draw();});
+  const pre=(t,p)=>()=>{ trig=t; tp=p; rng.value=p; draw(); };
+  const b1=h('button',{type:'button',class:'btn ghost'},'Exemplo (a) do slide'), b2=h('button',{type:'button',class:'btn ghost'},'Exemplo (b) do slide'), b3=h('button',{type:'button',class:'btn ghost'},'Limpar disparos');
+  b1.addEventListener('click',pre([1,5,6],2)); b2.addEventListener('click',pre([1,2,3,4,5,6,7,8],2)); b3.addEventListener('click',()=>{trig=[]; draw();});
+  body.append(h('p',{class:'hint'},'Toque na linha T para criar ou remover um disparo. O eixo está em milissegundos.'),box,lab,h('div',{},rng),h('div',{class:'btn-row'},b1,b2,b3)); draw();
+}
+function numField(label,val,step){ const i=h('input',{type:'number',value:val,min:0,step:step||'any',inputmode:'decimal'}); const l=h('label',{},h('span',{html:label}),i); l.inp=i; return l; }
+function tpCalc(root){
+  const body=panel(root,'try','Calcule a duração do pulso'); const r=numField('R<sub>T</sub> (kΩ)',10), c=numField('C<sub>T</sub> (µF)',0.1), out=h('p',{class:'result','aria-live':'polite'});
+  const sync=()=>{ const R=+r.inp.value, C=+c.inp.value; out.innerHTML=R>0&&C>0?`t<sub>p</sub> = 0,693 × ${fmt(R)} kΩ × ${fmt(C)} µF = ${fmt(.693*R*C)} ms`:'Digite valores maiores que zero.'; };
+  r.inp.addEventListener('input',sync); c.inp.addEventListener('input',sync); body.append(h('div',{class:'fields'},r,c),out); sync();
+}
+const fHz=f=>f>=1e6?`${fmt(f/1e6)} MHz`:f>=1e3?`${fmt(f/1e3)} kHz`:`${fmt(f)} Hz`;
+const fSec=t=>t>=1?`${fmt(t)} s`:t>=1e-3?`${fmt(t*1e3)} ms`:t>=1e-6?`${fmt(t*1e6)} µs`:`${fmt(t*1e9)} ns`;
+function astable(root){
+  const body=panel(root,'try','Oscilador com inversor Schmitt-trigger');
+  const CI={'7414':[.8,.5,'500 Ω'],'74LS14':[.8,2,'2 kΩ'],'74HC14':[1.2,10000,'10 MΩ']};
+  const sel=h('select',{},...Object.keys(CI).map(k=>h('option',{value:k},k))), sl=h('label',{},'CI',sel), r=numField('R (kΩ)',1), c=numField('C (nF)',100), out=h('p',{class:'result','aria-live':'polite'});
+  sel.value='74LS14';
+  const sync=()=>{ const [k,max,txt]=CI[sel.value], R=+r.inp.value, C=+c.inp.value; if(!(R>0&&C>0)){ out.textContent='Digite valores maiores que zero.'; return; }
+    const f=k/(R*1e3*C*1e-9);
+    out.innerHTML=`f ≈ ${fmt(k,2)} / (R·C) = ${fHz(f)}<small>Período de aproximadamente ${fSec(1/f)}.</small>`+(R>max?`<small class="warn">Para o ${sel.value} a fórmula vale com R ≤ ${txt}. Diminua R e aumente C.</small>`:''); };
+  [sel,r.inp,c.inp].forEach(e=>e.addEventListener('input',sync)); body.append(h('div',{class:'fields'},sl,r,c),out); sync();
+}
+function calc555(root){
+  const body=panel(root,'try','555 como astável'); const ra=numField('R<sub>A</sub> (kΩ)',1), rb=numField('R<sub>B</sub> (kΩ)',10), c=numField('C (µF)',1), out=h('p',{class:'result','aria-live':'polite'});
+  const sync=()=>{ const A=+ra.inp.value*1e3, B=+rb.inp.value*1e3, C=+c.inp.value*1e-6; if(!(A>0&&B>0&&C>0)){ out.textContent='Digite valores maiores que zero.'; return; }
+    const tH=.693*(A+B)*C, tL=.693*B*C, T=tH+tL;
+    out.innerHTML=`f = ${fHz(1/T)}<small>Tempo em ALTO: 0,693·(R<sub>A</sub> + R<sub>B</sub>)·C = ${fSec(tH)}. Tempo em BAIXO: 0,693·R<sub>B</sub>·C = ${fSec(tL)}. Ciclo de trabalho: ${fmt(100*tH/T)}%.</small>`; };
+  [ra.inp,rb.inp,c.inp].forEach(e=>e.addEventListener('input',sync));
+  body.append(h('p',{class:'hint',html:'Complemento aos slides: nesta ligação o capacitor carrega por R<sub>A</sub> + R<sub>B</sub> e descarrega só por R<sub>B</sub>, por isso a saída fica mais tempo em ALTO do que em BAIXO.'}),h('div',{class:'fields'},ra,rb,c),out); sync();
+}
+function pin555(root){
+  const body=panel(root,'try','Pinos do temporizador 555');
+  const P=[[1,'GND','Terra: referência de 0 V.'],[2,'TRIG','Disparo: quando a tensão aqui cai abaixo de 1/3 de VCC, a saída vai para ALTO.'],[3,'OUT','Saída do temporizador.'],
+    [4,'RESET','Ativo em BAIXO: força a saída para BAIXO. Fica ligado a VCC quando não é usado.'],[5,'CONT','Controle: dá acesso à referência interna de 2/3 de VCC. Em geral vai a um pequeno capacitor ligado ao terra.'],
+    [6,'THRES','Limiar: quando a tensão aqui passa de 2/3 de VCC, a saída vai para BAIXO.'],[7,'DISCH','Descarga: transistor interno que descarrega o capacitor de temporização.'],[8,'VCC','Alimentação positiva.']];
+  const svg=s('svg',{class:'ckt',style:'max-width:340px',viewBox:'0 0 340 210',role:'group','aria-label':'Encapsulamento de 8 pinos do 555'}), msg=h('p',{class:'w-note','aria-live':'polite'},'Toque em um pino para ver a função.');
+  svg.append(s('rect',{class:'ck-g',x:100,y:20,width:140,height:170,rx:8}),s('path',{class:'ck-w',d:'M155,20 a15,15 0 0 0 30,0'}));
+  const gs=[];
+  P.forEach(([n,name,desc],i)=>{ const left=i<4, y=48+(left?i:7-i)*38, x=left?70:240;
+    const g=s('g',{class:'ck-btn',tabindex:0,role:'button','aria-label':`Pino ${n}, ${name}`},s('circle',{cx:left?70:270,cy:y,r:15}),s('text',{x:left?70:270,y:y+6,'text-anchor':'middle'},n));
+    const f=()=>{ gs.forEach(o=>o.setAttribute('class','ck-btn')); g.setAttribute('class','ck-btn on'); msg.innerHTML=`<b>Pino ${n}, ${name}.</b> ${desc}`; };
+    g.addEventListener('click',f); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); f();} }); gs.push(g);
+    svg.append(s('path',{class:'ck-w',d:left?`M85,${y} H100`:`M240,${y} H255`}),g,s('text',{class:'ck-t',x:left?110:230,y:y+5,'text-anchor':left?'start':'end'},name)); });
+  body.append(svg,msg);
+}
+
+/* ---------- conteúdo das aulas ---------- */
+const READ5='<p>Tocci, Widmer e Moss (11ª ed.), tópicos 5.1 a 5.10, 5.20, 5.21 e 5.22. Ao final de cada tópico, faça os exemplos e as Questões para Revisão, e depois os exercícios do livro que têm resposta.</p>';
+const READ6='<p>Tocci, Widmer e Moss (11ª ed.), tópicos 6.9, 6.10, 6.11, 6.13 e 6.15.</p>';
+const W=(w,id)=>`<div data-w="${w}"${id?` data-id="${id}"`:''}></div>`;
+const LESSONS=[
+  ['somador','Somador e subtrator','Soma binária, meio somador, somador completo, complemento de 2 e o somador/subtrator de 4 bits.'],
+  ['multiplicador','Multiplicador e exercícios','Multiplicador de 2 bits e o projeto do semáforo, do enunciado ao circuito simplificado.'],
+  ['flip-flops','Flip-flops I','Latches NAND e NOR, pulsos digitais, bordas de clock e o flip-flop S-R com clock.'],
+  ['flip-flops-2','Flip-flops II','Flip-flops J-K, D e T, Preset e Clear, multivibradores e geradores de clock.']
+];
+const head=(i,lede)=>`<header><p class="ch-n">Aula ${i+1} de 4</p><h1>${LESSONS[i][1]}</h1><p class="lede">${lede}</p></header><nav class="toc" aria-label="Seções desta aula"></nav>`;
+const pager=i=>`<nav class="pager" aria-label="Outras aulas">${i>0?`<a href="#${LESSONS[i-1][0]}">Aula anterior: ${LESSONS[i-1][1]}</a>`:'<a href="#inicio">Início</a>'}${i<3?`<a href="#${LESSONS[i+1][0]}">Próxima aula: ${LESSONS[i+1][1]}</a>`:'<a href="#inicio">Voltar ao início</a>'}</nav>`;
+
+const VIEWS={
+inicio:()=>`<header><h1>Somadores e flip-flops que respondem ao seu clique</h1>
+<p class="lede">Quatro aulas interativas de Sistemas Digitais. Cada circuito dos slides pode ser acionado, e cada exercício tem correção passo a passo.</p></header>
+${W('bench','hero')}
+<h2>As aulas</h2>
+<ol class="lessons">${LESSONS.map((l,i)=>`<li><a href="#${l[0]}"><span class="l-n">${i+1}</span><span class="l-t">${l[1]}</span><span class="l-d">${l[2]}</span><span class="l-p" data-chprog="${l[0]}"></span></a></li>`).join('')}</ol>
+<p class="hint">Seu progresso fica salvo neste navegador. <button type="button" class="link-btn" id="reset-prog">Zerar progresso</button></p>`,
+
+somador:()=>`${head(0,'Como somar e subtrair em binário, e como transformar essas contas em circuitos: do meio somador ao somador/subtrator de 4 bits.')}
+<h2>Soma binária</h2>
+<p>A soma em binário segue o mesmo procedimento da soma decimal: coluna por coluna, da direita para a esquerda. Como só existem dois algarismos, o “vai 1” aparece bem mais cedo.</p>
+<ul class="rules mono"><li>0 + 0 = 0</li><li>0 + 1 = 1</li><li>1 + 1 = 10</li><li>1 + 1 + 1 = 11</li></ul>
+<p>O exemplo dos slides, 6 + 2 = 8:</p>
+<pre class="calc">vai 1   1 1
+        0 1 1 0   (6)
+      + 0 0 1 0   (2)
+      ---------
+        1 0 0 0   (8)</pre>
+
+<h2>Meio somador</h2>
+<p>O circuito que soma dois bits, A e B, tem duas saídas: a soma <b>S</b> e o transporte <b>Vai 1</b>. Altere as entradas ou clique em uma linha da tabela.</p>
+${W('explorer','half')}
+<p>Vai 1 só vale 1 quando os dois bits valem 1: é uma porta AND. S vale 1 quando os bits são diferentes: é uma porta XOR.</p>
+
+<h2>O problema do vai 1</h2>
+<p>Para somar dois números de 2 bits (A<sub>1</sub>A<sub>0</sub> + B<sub>1</sub>B<sub>0</sub>), parece bastar um bloco somador por coluna. Veja o que acontece em 1 + 3:</p>
+<pre class="calc">vai 1  1 1
+         0 1   (1)
+       + 1 1   (3)
+       -----
+       1 0 0   (4)</pre>
+<p>A coluna da direita gera um Vai 1 que precisa ser somado na coluna seguinte. Mas o meio somador só tem duas entradas, e não há onde ligar esse transporte. A solução é criar uma terceira entrada, <b>Vem 1</b>, que recebe o Vai 1 do bit à direita. No primeiro dígito nada chega, então ali Vem 1 = 0.</p>
+
+<h2>Somador completo</h2>
+<p>O circuito com a entrada Vem 1 é o somador completo. Ele soma três bits, e sua tabela verdade tem oito linhas.</p>
+${W('explorer','full')}
+<p>No mapa de S, os 1s ficam em diagonal, sem nenhum vizinho: é o padrão do OU-exclusivo de três variáveis. No mapa de Vai 1, três pares de 1s vizinhos geram os três termos da expressão. O circuito usa três portas AND e uma OR para o Vai 1, e duas XOR em sequência para S.</p>
+
+<h2>Somador de 4 bits</h2>
+<p>Ligando o Vai 1 de cada bloco ao Vem 1 do bloco à esquerda, dá para somar números de qualquer tamanho. Quatro somadores completos em sequência somam números de 4 bits. O CI <b>74HC283</b> já traz esse somador de 4 bits pronto.</p>
+${W('adder4')}
+
+<h2>Números negativos</h2>
+<p>Há duas maneiras de representar números negativos. Em <b>sinal e módulo</b>, o bit mais à esquerda indica o sinal (0 para positivo, 1 para negativo) e os demais guardam o módulo. Em <b>complemento de 2</b>, o negativo é obtido invertendo todos os bits do número e somando 1.</p>
+${W('c2w')}
+<p>Com 4 bits, +5 é 0101 nas duas representações. Já −5 é 1101 em sinal e módulo e 1011 em complemento de 2.</p>
+${W('c2ex')}
+
+<h2>Subtração em complemento de 2</h2>
+<p>A grande vantagem do complemento de 2 é que subtrair vira somar. Para calcular A − B:</p>
+<ol class="steps"><li>Troque B pelo seu complemento de 2.</li><li>Some com A e ignore o Vai 1 final.</li></ol>
+<p>Com A = 5 (0101) e B = 3 (0011): o complemento de 2 de B é 1100 + 1 = 1101.</p>
+<pre class="calc">        0 1 0 1   (5)
+      + 1 1 0 1   (−3)
+      ---------
+      1 0 0 1 0   ignorando o vai 1: 0010 (2)</pre>
+
+<h2>Subtrator partindo do somador</h2>
+<p>Dá para aproveitar o mesmo somador de 4 bits. Uma porta XOR funciona como inversor controlado: B ⊕ 0 = B e B ⊕ 1 = ${ov('B')}. Colocando uma XOR em cada bit de B, controlada por um sinal <b>Subtrair</b>, e ligando esse mesmo sinal ao Vem 1 do primeiro bit, o circuito inverte B e soma 1 de uma vez só.</p>
+${W('adder4','sub')}
+
+<h2>Subtrator bit a bit</h2>
+<p>Também é possível montar a subtração direto da tabela verdade, como foi feito com a soma. No lugar do vai 1 aparece o “empresta 1”: o transporte de saída <b>T<sub>S</sub></b>.</p>
+${W('explorer','hsub')}
+<p>O subtrator completo recebe ainda o transporte de entrada <b>T<sub>E</sub></b>, que é o empréstimo pedido pela coluna à direita.</p>
+${W('explorer','fsub')}
+<p>O exemplo dos slides, 12 − 3 = 9, com o T<sub>S</sub> de cada coluna:</p>
+<pre class="calc">        1 1 0 0   (12)
+      − 0 0 1 1   (3)
+      ---------
+        1 0 0 1   (9)
+TS      0 0 1 1</pre>
+
+<h2>Somador/subtrator completo</h2>
+${W('tt','somasub')}
+<h2>Leitura e exercícios recomendados</h2>${READ6}${pager(0)}`,
+
+multiplicador:()=>`${head(1,'Dois projetos completos de circuito combinacional: o multiplicador de 2 bits e o controle de um semáforo.')}
+<h2>Multiplicação binária</h2>
+<p>A multiplicação em binário acontece exatamente como no sistema decimal, só que a tabuada é mínima:</p>
+<ul class="rules mono"><li>0 × 0 = 0</li><li>0 × 1 = 0</li><li>1 × 0 = 0</li><li>1 × 1 = 1</li></ul>
+<p>Multiplicar dois bits é, portanto, uma porta AND. Para dois números de 2 bits, cada bit de y multiplica x inteiro, e os produtos parciais são somados com um deslocamento:</p>
+<pre class="calc">              x1    x0
+        ×     y1    y0
+        --------------
+            x1·y0  x0·y0
+     x1·y1  x0·y1
+     -----------------
+ z3    z2    z1    z0</pre>
+${W('explorer','mult')}
+
+<h2>Projeto do multiplicador</h2>
+${W('tt','mult')}
+
+<h2>Projeto do semáforo</h2>
+<p>O problema 4.30 do Tocci descreve o cruzamento de uma rodovia (pistas <b>C</b> e <b>D</b>, sentido leste-oeste) com uma via de acesso (pistas <b>A</b> e <b>B</b>, sentido norte-sul). Cada pista tem um sensor que vai para 1 quando há veículo. O semáforo obedece a cinco regras:</p>
+<ol class="steps">
+<li>L-O fica verde quando C e D estão ambas ocupadas.</li>
+<li>L-O fica verde quando C ou D está ocupada e A e B estão ambas vazias.</li>
+<li>N-S fica verde quando A e B estão ambas ocupadas, desde que C e D não estejam ambas ocupadas.</li>
+<li>N-S fica verde quando A ou B está ocupada e C e D estão ambas vazias.</li>
+<li>L-O fica verde quando não há nenhum veículo.</li>
+</ol>
+<p>O circuito tem as entradas A, B, C e D e duas saídas, N-S e L-O, que valem 1 quando o sinal correspondente está verde. O enunciado pede a simplificação máxima, mostrando todos os passos.</p>
+<p class="aside">A tradução da regra 3 no livro em português pode ser lida como “C e D desocupadas”. Aqui vale o sentido do original em inglês, “C e D não estão ambas ocupadas”, que é o que diferencia a regra 3 da regra 4.</p>
+${W('semaforo')}
+${W('tt','semaforo')}
+<h2>Leitura e exercícios recomendados</h2>${READ6}${pager(1)}`,
+
+'flip-flops':()=>`${head(2,'De onde vem a memória de um circuito digital: latches NAND e NOR, pulsos, bordas de clock e o flip-flop S-R com clock.')}
+<h2>Circuitos com memória</h2>
+<p>Os circuitos lógicos vistos até aqui são <b>combinacionais</b>: em qualquer instante, os níveis de saída dependem apenas dos valores presentes nas entradas naquele mesmo instante.</p>
+<p>Um <b>flip-flop</b> (FF) é um conjunto de portas lógicas ligadas entre si com <b>realimentação</b>: a saída de uma porta volta para a entrada de outra. É essa volta que permite armazenar informação. A saída passa a depender também do que aconteceu antes.</p>
+
+<h2>Latch NAND</h2>
+<p>Os flip-flops mais simples usam duas portas NAND ou duas portas NOR cruzadas. Com NAND, é o nível <b>0</b> que provoca a mudança de estado: SET e RESET ficam em repouso em 1 e agem quando vão para BAIXO. As saídas Q e ${ov('Q')} assumem valores opostos.</p>
+${W('latch','nand')}
+<p>Use os botões de pulso para repetir o que os slides mostram. Pulsando SET para 0, Q termina em ALTO tanto se estava em 0 quanto se já estava em 1. Pulsando RESET para 0, Q termina em BAIXO nos dois casos. Quando as duas entradas voltam para 1, o latch guarda o último estado.</p>
+<h3>Representação equivalente</h3>
+<p>Pelo teorema de De Morgan, ${ov('A · B')} = ${ov('A')} + ${ov('B')}: uma NAND é o mesmo que uma OR com as entradas invertidas. Por isso o latch NAND costuma ser desenhado com bolinhas nas entradas, chamadas ${ov('SET')} e ${ov('RESET')}. A barra e a bolinha dizem a mesma coisa: essas entradas são <b>ativas em nível BAIXO</b>.</p>
+
+<h2>Latch NOR</h2>
+<p>Com portas NOR tudo se inverte: o repouso é 0, e é o nível <b>1</b> que faz o SET ou o RESET. Repare também na posição das saídas: a porta que recebe SET tem como saída ${ov('Q')}, e a porta que recebe RESET tem como saída Q.</p>
+${W('latch','nor')}
+${W('wave','nor-latch')}
+
+<h2>Pulsos digitais</h2>
+<p>Um pulso real não muda de nível instantaneamente, e isso define três medidas:</p>
+<ul><li><b>Tempo de subida (t<sub>r</sub>)</b>: tempo para o sinal ir de 10% a 90% do nível.</li>
+<li><b>Tempo de descida (t<sub>f</sub>)</b>: tempo para ir de 90% a 10%.</li>
+<li><b>Largura do pulso (t<sub>W</sub>)</b>: tempo entre os pontos de 50% das duas bordas.</li></ul>
+<figure><svg class="ckt wide" viewBox="0 0 520 215" role="img" aria-label="Pulso positivo com os níveis de 10, 50 e 90 por cento e as medidas de tempo de subida, de descida e largura">
+<line class="wv-mark" x1="60" x2="500" y1="52" y2="52"/><line class="wv-mark" x1="60" x2="500" y1="100" y2="100"/><line class="wv-mark" x1="60" x2="500" y1="148" y2="148"/>
+<text class="ck-s" x="52" y="56" text-anchor="end">90%</text><text class="ck-s" x="52" y="104" text-anchor="end">50%</text><text class="ck-s" x="52" y="152" text-anchor="end">10%</text>
+<path class="wv-mark" d="M126,148 V192 M174,52 V192 M346,52 V192 M394,148 V192" fill="none"/>
+<path class="wv-p wv-in" d="M60,160 H120 L180,40 H340 L400,160 H500"/>
+<path class="ck-w hi" d="M150,100 H370"/><text class="ck-t" x="260" y="92" text-anchor="middle">largura (tW)</text>
+<path class="ck-w" d="M126,188 H174 M346,188 H394"/><text class="ck-t" x="150" y="208" text-anchor="middle">subida (tr)</text><text class="ck-t" x="370" y="208" text-anchor="middle">descida (tf)</text>
+</svg><figcaption>Em um pulso negativo é o contrário: a primeira borda é a de descida e a segunda é a de subida. Some a isso os atrasos de propagação das portas internas do circuito.</figcaption></figure>
+<p>Para um flip-flop com clock, importam ainda dois intervalos em torno da transição ativa do clock:</p>
+<ul><li><b>Tempo de setup (t<sub>S</sub>)</b>: intervalo imediatamente antes da transição ativa, durante o qual a entrada de controle (R ou S, por exemplo) precisa ser mantida no nível adequado.</li>
+<li><b>Tempo de hold (t<sub>H</sub>)</b>: intervalo imediatamente depois da transição ativa, durante o qual a entrada de controle síncrona precisa continuar no nível adequado.</li></ul>
+${W('setuphold')}
+
+<h2>Clock e bordas</h2>
+<p>O sinal de clock (escrito CLK, CK ou CP) é uma onda quadrada de frequência definida, usada para sincronizar os circuitos digitais. Um flip-flop com clock só olha para as entradas em um instante preciso: a <b>borda de subida</b> (de 0 para 1) ou a <b>borda de descida</b> (de 1 para 0).</p>
+<p>Para reagir só à borda, o flip-flop usa um detector de borda, que aproveita o atraso de um inversor para gerar um pulso estreito chamado CLK*.</p>
+${W('edge')}
+
+<h2>Flip-flop S-R com clock</h2>
+<p>No flip-flop S-R com clock, os sinais de S e R só são transferidos para a saída quando ocorre a borda ativa do clock. No símbolo, o triângulo na entrada CLK indica disparo por borda. Sem bolinha, a borda ativa é a de subida. Com bolinha antes do triângulo, é a de descida.</p>
+<div class="tt-wrap"><table class="tt"><thead><tr><th>S</th><th>R</th><th>CLK</th><th>Q</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>↑</td><td class="txt">Q<sub>0</sub> (não muda)</td></tr><tr><td>1</td><td>0</td><td>↑</td><td class="txt">1</td></tr>
+<tr><td>0</td><td>1</td><td>↑</td><td class="txt">0</td></tr><tr><td>1</td><td>1</td><td>↑</td><td class="txt">Ambíguo</td></tr></tbody></table></div>
+<p class="hint">Q<sub>0</sub> é o nível da saída antes da borda ↑ de CLK. A borda ↓ não produz mudança em Q.</p>
+${W('ffcircuit')}
+${W('wave','demo-sr')}
+${W('wave','sr-clk')}
+
+<h2>O próximo passo</h2>
+<p>O S-R com clock ainda tem um caso ruim: S = R = 1 produz uma saída ambígua. O flip-flop <b>J-K</b> resolve isso: com J = K = 1 ele simplesmente inverte a saída. Ele abre a próxima aula.</p>
+<h2>Leitura e exercícios recomendados</h2>${READ5}${pager(2)}`,
+
+'flip-flops-2':()=>`${head(3,'Os flip-flops J-K, D e T, as entradas assíncronas Preset e Clear, e os multivibradores que geram pulsos e sinais de clock.')}
+<h2>Flip-flop J-K</h2>
+<p>O J-K funciona como o S-R com clock (J faz o papel de SET, K faz o de RESET), com uma diferença importante: ele não produz saída ambígua quando J = K = 1. Nessa condição a saída <b>comuta</b>, ou seja, passa para o nível oposto ao que tinha.</p>
+<div class="tt-wrap"><table class="tt"><thead><tr><th>J</th><th>K</th><th>CLK</th><th>Q</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>↑</td><td class="txt">Q<sub>0</sub> (não muda)</td></tr><tr><td>1</td><td>0</td><td>↑</td><td class="txt">1</td></tr>
+<tr><td>0</td><td>1</td><td>↑</td><td class="txt">0</td></tr><tr><td>1</td><td>1</td><td>↑</td><td class="txt">${ov('Q')}<sub>0</sub> (comuta)</td></tr></tbody></table></div>
+<p>Por dentro, o circuito é o mesmo do S-R com clock, com as saídas realimentadas para as portas direcionadoras de pulsos: ${ov('Q')} entra na NAND de J, e Q entra na NAND de K. O diagrama está na aula anterior, na seção do S-R com clock.</p>
+${W('wave','demo-jk')}
+
+<h2>Preset e Clear</h2>
+<p>Muitos flip-flops têm duas entradas extras, que agem sem esperar o clock: são entradas <b>assíncronas</b>.</p>
+<ul><li><b>Preset</b> leva a saída para o nível 1, independentemente do que está nas outras entradas.</li>
+<li><b>Clear</b> leva a saída para o nível 0, independentemente do que está nas outras entradas.</li></ul>
+<p>No símbolo dos slides, as duas têm bolinha: são ativas em nível BAIXO e ficam em 1 quando não são usadas. A tabela abaixo é de um J-K disparado na borda de descida.</p>
+<div class="tt-wrap"><table class="tt"><thead><tr><th>J</th><th>K</th><th>Clk</th><th>${ov('PRE')}</th><th>${ov('CLR')}</th><th>Q</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>↓</td><td>1</td><td>1</td><td class="txt">Q (não muda)</td></tr>
+<tr><td>0</td><td>1</td><td>↓</td><td>1</td><td>1</td><td class="txt">0 (reset síncrono)</td></tr>
+<tr><td>1</td><td>0</td><td>↓</td><td>1</td><td>1</td><td class="txt">1 (set síncrono)</td></tr>
+<tr><td>1</td><td>1</td><td>↓</td><td>1</td><td>1</td><td class="txt">${ov('Q')} (comutação síncrona, ou toggle)</td></tr>
+<tr class="asy"><td>x</td><td>x</td><td>x</td><td>1</td><td>0</td><td class="txt">0 (clear assíncrono)</td></tr>
+<tr class="asy"><td>x</td><td>x</td><td>x</td><td>0</td><td>1</td><td class="txt">1 (preset assíncrono)</td></tr>
+<tr class="asy"><td>x</td><td>x</td><td>x</td><td>0</td><td>0</td><td class="txt">Inválido</td></tr></tbody></table></div>
+${W('wave','jk-pr')}
+
+<h2>Flip-flop D</h2>
+<p>O flip-flop D tem apenas uma entrada de controle síncrona, D, de <i>data</i> (dado). Na borda ativa, Q recebe o valor de D e o guarda até a próxima borda: é uma célula de <b>memória</b> de 1 bit. Ele pode ser montado a partir de um J-K, ligando D direto em J e, por um inversor, em K. Assim J e K são sempre opostos, e só sobram as linhas de set e de reset da tabela.</p>
+<div class="tt-wrap"><table class="tt"><thead><tr><th>D</th><th>CLK</th><th>Q</th></tr></thead><tbody><tr><td>0</td><td>↑</td><td>0</td></tr><tr><td>1</td><td>↑</td><td>1</td></tr></tbody></table></div>
+${W('wave','demo-d')}
+${W('wave','d-shift')}
+
+<h2>Flip-flop T</h2>
+<p>Ligando J e K juntos em uma única entrada <b>T</b>, sobram as outras duas linhas da tabela do J-K. Com T = 0 a saída não muda. Com T = 1 ela comuta a cada borda ativa, e por isso Q fica com metade da frequência do clock.</p>
+<div class="tt-wrap"><table class="tt"><thead><tr><th>T</th><th>CLK</th><th>Q</th></tr></thead><tbody><tr><td>0</td><td>↑</td><td class="txt">Q<sub>0</sub> (não muda)</td></tr><tr><td>1</td><td>↑</td><td class="txt">${ov('Q')}<sub>0</sub> (comuta)</td></tr></tbody></table></div>
+${W('bench','full')}
+
+<h2>Multivibradores</h2>
+<p>Os flip-flops fazem parte de uma família maior, classificada pelo número de estados estáveis:</p>
+<ul><li><b>Biestáveis</b>: dois estados estáveis. São os flip-flops.</li>
+<li><b>Monoestáveis</b>: um único estado estável.</li>
+<li><b>Astáveis</b>: nenhum estado estável. A saída alterna entre dois estados instáveis.</li></ul>
+
+<h2>Multivibrador monoestável</h2>
+<p>O monoestável (em inglês, <i>one-shot</i>) tem um único estado de saída estável, Q = 0 ou Q = 1. Um sinal na entrada de disparo T leva a saída para o estado oposto, chamado quase estável, onde ela fica por um período fixo t<sub>p</sub> antes de voltar sozinha. Esse tempo é determinado pelos componentes externos R<sub>T</sub> e C<sub>T</sub>: t<sub>p</sub> é proporcional a R<sub>T</sub>·C<sub>T</sub>.</p>
+<ul><li><b>Não redisparável</b>: disparos que chegam durante o período t<sub>p</sub> não têm efeito. Nos slides, t<sub>p</sub> = 0,693·R<sub>T</sub>·C<sub>T</sub>.</li>
+<li><b>Redisparável</b>: um disparo durante o estado quase estável reinicia a temporização, e a saída só volta depois de um novo intervalo t<sub>p</sub> completo.</li></ul>
+${W('mono')}
+${W('tpcalc')}
+
+<h2>Multivibrador astável</h2>
+<p>O astável não tem estado estável: a saída fica comutando sozinha entre dois estados instáveis. É exatamente o que se quer de um gerador de sinal de clock.</p>
+<p>Uma forma simples usa um <b>inversor Schmitt-trigger</b> como oscilador, com um resistor R e um capacitor C. A frequência depende do CI:</p>
+<div class="tt-wrap"><table class="tt"><thead><tr><th>CI</th><th>Frequência</th><th>Condição</th></tr></thead><tbody>
+<tr><td>7414</td><td>≈ 0,8/RC</td><td>R ≤ 500 Ω</td></tr><tr><td>74LS14</td><td>≈ 0,8/RC</td><td>R ≤ 2 kΩ</td></tr><tr><td>74HC14</td><td>≈ 1,2/RC</td><td>R ≤ 10 MΩ</td></tr></tbody></table></div>
+${W('astable')}
+<p>Outra opção muito usada é o <b>temporizador 555</b> ligado como multivibrador astável.</p>
+${W('pin555')}
+${W('calc555')}
+
+<h2>Outros geradores de clock</h2>
+<ul><li><b>Circuitos RC</b>: usam a carga e a descarga de um capacitor, combinado com transistor ou portas lógicas. O ponto fraco é que o capacitor degrada com o tempo e com a temperatura, e a frequência varia junto.</li>
+<li><b>Cristais de quartzo</b>: podem ser cortados em formas e tamanhos específicos para vibrar (ressoar) em uma frequência estável e precisa, mesmo com variação de temperatura e com o envelhecimento do circuito.</li></ul>
+
+<h2>Exercícios do livro</h2>
+<p>Os três exercícios finais dos slides, do capítulo 5 do Tocci.</p>
+${W('wave','t59a')}
+${W('wave','t59b')}
+${W('wave','jk-neg')}
+${W('wave','t53')}
+<h2>Leitura e exercícios recomendados</h2>${READ5}${pager(3)}`
+};
+
+/* ---------- montagem e rotas ---------- */
+const MOUNT={
+  explorer:(e,id)=>explorer(e,id), tt:(e,id)=>ttEx(e,id), wave:(e,id)=>waveWidget(e,id),
+  adder4:(e,id)=>adder4(e,id==='sub'), c2w:e=>c2Widget(e), c2ex:e=>c2Ex(e), semaforo:e=>semaforo(e),
+  latch:(e,id)=>latch(e,id), ffcircuit:e=>ffCircuit(e), edge:e=>edgeDemo(e), setuphold:e=>setupHold(e),
+  bench:(e,id)=>bench(e,id==='hero'?{title:'Comece por aqui: um flip-flop J-K',type:'JK',only:true}:{}),
+  mono:e=>mono(e), tpcalc:e=>tpCalc(e), astable:e=>astable(e), pin555:e=>pin555(e), calc555:e=>calc555(e)
+};
+const ROUTES=Object.keys(VIEWS);
+function render(){
+  let r=location.hash.slice(1); if(!ROUTES.includes(r)) r='inicio';
+  const app=$('#app'); app.innerHTML=VIEWS[r]();
+  $$('[data-w]',app).forEach(e=>{ try{ MOUNT[e.dataset.w](e,e.dataset.id); }catch(err){ e.textContent='Não foi possível carregar este bloco interativo.'; console.error(err); } });
+  const toc=$('.toc',app);
+  if(toc) $$('h2',app).forEach(h2=>{ const b=h('button',{type:'button'},h2.textContent);
+    b.addEventListener('click',()=>h2.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})); toc.append(b); });
+  const rp=$('#reset-prog'); if(rp) rp.addEventListener('click',()=>{ done={}; saveDone(); paintProgress(); });
+  $$('.tabs a').forEach(a=>{ if(a.getAttribute('href')==='#'+r) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  const cur=$('.tabs a[aria-current]'); if(cur&&cur.scrollIntoView) cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  document.title=(r==='inicio'?'':LESSONS.find(l=>l[0]===r)[1]+' | ')+'Sistemas Digitais interativo';
+  paintProgress(); window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);
+render();
+
+</script>
+</body>
+</html>
